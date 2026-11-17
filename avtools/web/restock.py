@@ -16,7 +16,7 @@ import zipfile
 from flask import Blueprint, Response, jsonify, request
 
 from avtools.merchants import MERCHANT_CONFIGS, SETTINGS_SCHEMA, TRAVELING_FILE, merchant_slug, normalize_settings
-from avtools.web.core import DATA_DIR, PROJECT_ROOT, gm_write, json_body, markdown_page
+from avtools.web.core import DATA_DIR, PROJECT_ROOT, gm_write, is_gm, json_body, markdown_page, write_json_atomic
 
 bp = Blueprint('restock', __name__)
 
@@ -107,6 +107,18 @@ PROGRESS_LINE = re.compile(r'^\[(\d+)/(\d+)\] Generating (.+?)\.\.\.$')
 merchant_job = None
 merchant_job_lock = threading.Lock()
 
+# The last restock's settings, so the form (and the GM's never-stock list)
+# comes back the same in any browser
+SETTINGS_PATH = os.path.join(DATA_DIR, 'state', 'restock_settings.json')
+
+
+def saved_settings():
+    try:
+        with open(SETTINGS_PATH, encoding='utf-8') as f:
+            return normalize_settings(json.load(f))
+    except (OSError, ValueError):
+        return None
+
 
 def run_merchant_job(job):
     """Run the generator script, recording its output and progress on the job."""
@@ -161,6 +173,7 @@ def merchant_generator_config():
             for c in MERCHANT_CONFIGS if not c.get('optional')  # those have their own setting
         ],
         'job': merchant_job_view(merchant_job) if merchant_job else None,
+        'saved': saved_settings() if is_gm() else None,  # the never-stock list can itself spoil
     })
 
 
@@ -188,6 +201,7 @@ def start_merchant_job():
             'log': [],
         }
         merchant_job = job
+        write_json_atomic(SETTINGS_PATH, settings)
         threading.Thread(target=run_merchant_job, args=(job,), daemon=True).start()
 
     return jsonify(merchant_job_view(job))

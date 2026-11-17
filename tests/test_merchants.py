@@ -89,3 +89,40 @@ def test_talisman_shop_opens_with_talismans_in_reach_and_closes_again(tmp_path, 
 def test_optional_shops_stay_out_of_the_shop_checklist():
     assert 'the_knotted_charm' not in g.normalize_settings({'merchants': ['the_knotted_charm']})['merchants']
     assert 'the_knotted_charm' not in g.REGULAR_SLUGS
+
+
+def stocked_names(root):
+    names = set()
+    for folder in ('players', 'gm'):
+        for name in os.listdir(root / folder):
+            text = (root / folder / name).read_text()
+            names |= {m.strip().lower() for m in re.findall(r'^\| (?:SCROLL OF )?([^|]+?) \|', text, re.M)}
+    return names
+
+
+def test_spoilers_and_the_gms_list_are_never_stocked(tmp_path):
+    spoilers = g.load_equipment_json(os.path.join(g.PROJECT_ROOT, 'etc', 'spoilers.json'))
+    banned = {n.lower() for n in spoilers['items'] + spoilers['spells']} | {'healing potion (minor)', 'longsword'}
+    for level in (4, 12, 20):
+        restock(tmp_path, level, random_merchants=2, talisman_shop=True,
+                excluded_items=['Healing Potion (Minor)', 'longsword', 'Scroll of Fireball'])
+        assert not stocked_names(tmp_path) & (banned | {'fireball'})
+
+
+def test_spoilers_can_be_let_back_in():
+    on = g.left_out(g.normalize_settings({}))
+    off = g.left_out(g.normalize_settings({'hide_spoilers': False}))
+    assert 'lantern of empty light' in on and not off
+
+
+def test_the_never_stock_list_is_cleaned_up():
+    settings = g.normalize_settings({'excluded_items': '  Longsword \n\nlongsword\nLongsword\n  Rope  '})
+    assert settings['excluded_items'] == ['Longsword', 'longsword', 'Rope']
+    assert g.normalize_settings({'excluded_items': 7})['excluded_items'] == []
+
+
+def test_crooks_nook_always_has_lockpicks_at_the_aon_price(tmp_path):
+    restock(tmp_path, 4, merchants=['crooks_nook'], random_merchants=0)
+    text = (tmp_path / 'players' / 'crooks_nook.md').read_text()
+    assert "| Thieves' Toolkit (Replacement Picks) | 0 | 3 sp | Common | Unlimited |" in text
+    assert text.count("| Thieves' Toolkit (Replacement Picks) |") == 1

@@ -396,7 +396,7 @@ def stack(items):
     return [tuple(pair) for pair in counts.values()]
 
 
-def write_merchant_with_header(merchant_name, description, proprietor, specialties, inventory, services=None, spell_inventory=None, rune_inventory=None, potion_inventory=None, output_dir='players', portrait=None, filename=None, talisman_inventory=None):
+def write_merchant_with_header(merchant_name, description, proprietor, specialties, inventory, services=None, spell_inventory=None, rune_inventory=None, potion_inventory=None, output_dir='players', portrait=None, filename=None, talisman_inventory=None, always_stocked=None):
     """Write merchant file with header, proprietor portrait, and full item details"""
     filename = filename or merchant_name.lower().replace(' ', '_').replace("'", '') + '.md'
     filepath = os.path.join(output_dir, filename)
@@ -507,8 +507,17 @@ def write_merchant_with_header(merchant_name, description, proprietor, specialti
             f.write("---\n\n")
 
         # Regular items section
-        if inventory['common'] or inventory['uncommon'] or inventory['rare']:
+        if inventory['common'] or inventory['uncommon'] or inventory['rare'] or always_stocked:
             f.write("# REGULAR ITEMS\n\n")
+        if always_stocked:
+            f.write(f"## Always in Stock ({len(always_stocked)})\n\n")
+            f.write("*These never run out: buy as many as you like.*\n\n")
+            f.write("| Name | Level | Price | Rarity | Stock | Link |\n")
+            f.write("|------|-------|-------|--------|-------|------|\n")
+            for item in always_stocked:
+                f.write(f"| {item['name']} | {item['level']} | {fix_price(item['price'])} "
+                        f"| {capitalize_field(item['rarity'])} | Unlimited | {_item_link(item['name'])} |\n")
+            f.write("\n")
         for rarity in ('common', 'uncommon', 'rare'):
             if inventory[rarity]:
                 _write_item_table(f, f"{rarity.capitalize()} Items", inventory[rarity])
@@ -629,6 +638,8 @@ MERCHANT_CONFIGS = [
     {
         'name': "Crook's Nook",
         'categories': ['adventuring', 'alchemical'],
+        # Never runs out. Price from AoN (equipment.json has the picks at 3 gp, wrongly)
+        'always_stocked': [{'name': "Thieves' Toolkit (Replacement Picks)", 'price': '3 sp'}],
         'item_filter': lambda item: (
             category(item, 'Snares')
             or named(item, "thieves' toolkit", 'thieves', 'lockpick', 'poison', 'caltrop', 'smoke', 'disguise kit', 'manacle', 'grappling hook')
@@ -724,6 +735,18 @@ SETTINGS_SCHEMA = [
     {'group': 'Shops to restock', 'key': 'merchants', 'type': 'merchants',
      'default': REGULAR_SLUGS,
      'label': 'Shops', 'help': 'Unchecked shops keep their current stock.'},
+    {'group': 'Shops to restock', 'key': 'talisman_shop', 'type': 'bool', 'default': False,
+     'label': "Open The Knotted Charm (Krev's talisman shop)",
+     'help': 'For party 2 only. On: every restock restocks it with talismans. Off: a restock closes it '
+             'and players no longer see it. Talisman counts are at the bottom.'},
+    {'group': 'Leave out of the campaign', 'key': 'hide_spoilers', 'type': 'bool', 'default': True,
+     'label': 'Leave out Abomination Vaults spoilers',
+     'help': 'Items and spells the Archives of Nethys marks as spoilers for this adventure path '
+             '(etc/spoilers.json) are never stocked.'},
+    {'group': 'Leave out of the campaign', 'key': 'excluded_items', 'type': 'list', 'default': [],
+     'label': 'Never stock these',
+     'help': 'One item or spell per line, named as it shows in the shops. Takes effect on the next '
+             'restock of each shop.'},
     {'group': 'Shop stock', 'key': 'common', 'type': 'range', 'default': [9, 45], 'min': 0, 'max': 150,
      'label': 'Common items per shop'},
     {'group': 'Shop stock', 'key': 'uncommon', 'type': 'range', 'default': [3, 9], 'min': 0, 'max': 100,
@@ -761,10 +784,6 @@ SETTINGS_SCHEMA = [
      'label': 'Uncommon items'},
     {'group': TRAVELING, 'key': 'random_rare', 'type': 'range', 'default': [0, 6], 'min': 0, 'max': 20,
      'label': 'Rare items'},
-    {'group': TALISMANS, 'key': 'talisman_shop', 'type': 'bool', 'default': False,
-     'label': 'Open The Knotted Charm',
-     'help': 'For party 2 only. On: every restock restocks it with talismans. Off: a restock closes it '
-             'and players no longer see it.'},
     {'group': TALISMANS, 'key': 'talisman_common', 'type': 'range', 'default': [12, 24], 'min': 0, 'max': 80,
      'label': 'Common talismans'},
     {'group': TALISMANS, 'key': 'talisman_uncommon', 'type': 'range', 'default': [4, 9], 'min': 0, 'max': 40,
@@ -772,6 +791,19 @@ SETTINGS_SCHEMA = [
     {'group': TALISMANS, 'key': 'talisman_rare', 'type': 'range', 'default': [0, 1], 'min': 0, 'max': 5,
      'label': 'Rare talismans'},
 ]
+
+MAX_LIST, MAX_NAME = 500, 120
+
+
+def left_out(settings):
+    """Lowercased names a restock must not stock: the GM's list, plus spoilers when hidden.
+    A spell can be named with or without 'Scroll of'."""
+    names = list(settings['excluded_items'])
+    if settings['hide_spoilers']:
+        spoilers = load_equipment_json(os.path.join(PROJECT_ROOT, 'etc', 'spoilers.json'))
+        names += spoilers['items'] + spoilers['spells']
+    return {re.sub(r'^scroll of\s+', '', name.strip().lower()) for name in names}
+
 
 def normalize_settings(raw=None):
     """Fill in defaults and clamp every value to its schema bounds"""
@@ -792,6 +824,12 @@ def normalize_settings(raw=None):
                 if not isinstance(value, list):
                     raise TypeError(value)
                 value = [slug for slug in known_merchants if slug in value]
+            elif field['type'] == 'list':  # names, one per line or as a list
+                lines = value.splitlines() if isinstance(value, str) else value
+                if not isinstance(lines, list):
+                    raise TypeError(value)
+                cleaned = (' '.join(str(line).split())[:MAX_NAME] for line in lines)
+                value = list(dict.fromkeys(line for line in cleaned if line))[:MAX_LIST]
         except (TypeError, ValueError):
             value = field['default']
         settings[field['key']] = value
@@ -844,6 +882,14 @@ def generate_all(settings, output_root=PROJECT_ROOT):
     spells = prepare_spells(load_spells_json(os.path.join(PROJECT_ROOT, 'etc', 'spells.json')))
     print(f"  Loaded {len(spells)} spells")
 
+    # Items and spells left out of the campaign (spoilers, the GM's own list)
+    banned = left_out(settings)
+    stockable = lambda entry: entry['name'].lower() not in banned
+    before = len(equipment) + len(spells)
+    equipment = [e for e in equipment if stockable(e)]
+    spells = [s for s in spells if stockable(s)]
+    print(f"  Left out {before - len(equipment) - len(spells)} spoiler or excluded items and spells")
+
     # Create output directories
     players_dir = os.path.join(output_root, 'players')
     gm_dir = os.path.join(output_root, 'gm')
@@ -859,7 +905,8 @@ def generate_all(settings, output_root=PROJECT_ROOT):
 
     talismans = None
     if any(c.get('sells_talismans') for c in selected):
-        talismans = load_equipment_json(os.path.join(PROJECT_ROOT, 'etc', 'talismans.json'))['talismans']
+        talismans = [t for t in load_equipment_json(os.path.join(PROJECT_ROOT, 'etc', 'talismans.json'))['talismans']
+                     if stockable(t)]
         print(f"  Loaded {len(talismans)} talismans")
 
     # Pick which shops get a rare item (Otari Market rolls its own; service-only shops can't stock one)
@@ -906,6 +953,12 @@ def generate_all(settings, output_root=PROJECT_ROOT):
                     print(f"  * Added {len(inventory['rare'])} rare item(s)")
         else:
             inventory = {'common': [], 'uncommon': [], 'rare': []}
+
+        # Items the shop never runs out of, listed once on their own rather than rolled
+        by_name = {e['name']: e for e in equipment}
+        always = [{**by_name[a['name']], **a} for a in config.get('always_stocked', []) if a['name'] in by_name]
+        for rarity in ('common', 'uncommon', 'rare'):
+            inventory[rarity] = [e for e in inventory[rarity] if e['name'] not in {a['name'] for a in always}]
 
         # Spell scrolls for Wrin's Wonders and Odd Stories
         spell_inventory = None
@@ -958,7 +1011,8 @@ def generate_all(settings, output_root=PROJECT_ROOT):
             potion_inventory,
             output_dir=players_dir,
             portrait=shop_portrait(config),
-            talisman_inventory=talisman_inventory
+            talisman_inventory=talisman_inventory,
+            always_stocked=always
         )
 
     # Generate random merchants for GM

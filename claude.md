@@ -47,6 +47,8 @@ Data the tools read, in `etc/`:
   the Ruins of Gauntlight cover into `static/art/portraits/`)
 - **`talismans.json`** - talismans and fulu from AoN, for the talisman shop
   (`bin/data_management/fetch_talismans.py`; `equipment.json` has none)
+- **`spoilers.json`** - items and spells AoN marks as Abomination Vaults spoilers;
+  restocks leave them out (`bin/data_management/fetch_spoilers.py`)
 - **`dieties.json`** - deities (read by the integrity checker)
 - **`room_encounters.json`** - the creatures in each keyed room (A1-J20), by AoN
   page and count, for the combat tracker. Hand-built from the floor docs' "Creatures
@@ -91,6 +93,15 @@ Defaults (all adjustable from the GM page's Restock panel):
   shop and Ostrin Vael are invented for this campaign, not from the books. Its
   file is git- and docker-ignored so it only ever exists on the server that
   opened it.
+- Left out of the campaign: spoilers (`hide_spoilers`, on by default, reads
+  `etc/spoilers.json`) and the GM's "Never stock these" list (`excluded_items`)
+  are dropped from every shop, scroll list, talisman list and traveling merchant
+  on the next restock. The server keeps the last restock's settings in
+  `DATA_DIR/state/restock_settings.json` and shows them to the GM only (the list
+  itself can spoil).
+- Always in stock: a shop's `always_stocked` items are listed once, Unlimited,
+  outside the random roll. Crook's Nook: Thieves' Toolkit (Replacement Picks) at
+  3 sp (AoN's price; `equipment.json` wrongly says 3 gp).
 
 ### Dungeon Turn (`avtools/dungeon_turn.py`, `avtools/ecology.py`)
 - 5d20. Extreme rolls (5-15, 90-100) are always combat at a Severe or Extreme

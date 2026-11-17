@@ -16,7 +16,8 @@ async function loadRestockForm() {
         const data = await api('/api/merchant-generator');
         restockSchema = data.schema;
         restockMerchants = data.merchants;
-        renderRestockForm(savedRestockSettings());
+        // The server keeps the last restock's settings; this browser's copy is the fallback
+        renderRestockForm(data.saved || savedRestockSettings());
         // Pick up a run that is still going (page reload, another tab)
         if (data.job && data.job.status === 'running') followRestock();
     } catch (error) {
@@ -80,6 +81,14 @@ function restockFieldHTML(field, value) {
             ${help}
         </div>`;
     }
+    if (field.type === 'list') {
+        const lines = Array.isArray(value) ? value.join('\n') : '';
+        return `<div class="mb-3">
+            <label for="${id}" class="block text-sm mb-1">${esc(field.label)}</label>
+            <textarea id="${id}" rows="5" spellcheck="false" placeholder="Lantern of Empty Light" class="w-full font-mono ${inputClass}">${esc(lines)}</textarea>
+            ${help}
+        </div>`;
+    }
     if (field.type === 'merchants') {
         const chosen = Array.isArray(value) ? value : field.default;
         const boxes = restockMerchants.map(m => `
@@ -116,6 +125,7 @@ function readRestockForm() {
         if (field.type === 'bool') settings[field.key] = $(id).checked;
         else if (field.type === 'int') settings[field.key] = number(id);
         else if (field.type === 'range') settings[field.key] = [number(`${id}-min`), number(`${id}-max`)];
+        else if (field.type === 'list') settings[field.key] = $(id).value.split('\n').map(line => line.trim()).filter(Boolean);
         else if (field.type === 'merchants') {
             settings[field.key] = [...document.querySelectorAll(`input[name="${id}"]:checked`)].map(box => box.value);
         }

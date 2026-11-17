@@ -107,3 +107,23 @@ def test_restock_form_offers_the_talisman_shop_as_a_setting(client):
     data = client.get('/api/merchant-generator').get_json()
     assert 'the_knotted_charm' not in [m['slug'] for m in data['merchants']]
     assert any(f['key'] == 'talisman_shop' and f['default'] is False for f in data['schema'])
+
+
+def test_restock_settings_are_remembered_for_the_gm_only(client, monkeypatch):
+    import avtools.web.restock as restock
+    monkeypatch.setattr(restock.threading, 'Thread', lambda **kwargs: type('T', (), {'start': lambda self: None})())
+    restock.merchant_job = None
+    assert client.post('/api/merchant-generator/run',
+                       json={'merchants': ['otari_market'], 'excluded_items': ['Longsword']}).status_code == 200
+    restock.merchant_job = None
+    assert client.get('/api/merchant-generator').get_json()['saved']['excluded_items'] == ['Longsword']
+    monkeypatch.setattr(restock, 'is_gm', lambda: False)
+    assert client.get('/api/merchant-generator').get_json()['saved'] is None
+
+
+def test_crooks_nook_lockpicks_show_as_unlimited():
+    from avtools.web.render import parse_shop
+    text = ("# Crook's Nook\n\n# REGULAR ITEMS\n\n## Always in Stock (1)\n\n| Name | Level | Price | Rarity | Stock | Link |\n"
+            "|---|---|---|---|---|---|\n| Thieves' Toolkit (Replacement Picks) | 0 | 3 sp | Common | Unlimited | [View](https://2e.aonprd.com/x) |\n")
+    item = parse_shop(text)[0]['groups'][0]['entries'][0]
+    assert ('Stock', 'Unlimited') in item['facts'] and item['price'] == '3 sp'
