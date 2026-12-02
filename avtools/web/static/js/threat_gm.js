@@ -88,7 +88,7 @@
             return;
         }
         if (c.status === 'avoided') {
-            $('played').innerHTML = `<div class="tb-status avoided"><b>The players sneaked past the ${esc(c.label.toLowerCase())}.</b>
+            $('played').innerHTML = `<div class="tb-status avoided"><b>${c.downgraded ? `The players downgraded the ${esc(c.label.toLowerCase())}: it fizzles out.` : `The players sneaked past the ${esc(c.label.toLowerCase())}.`}</b>
                 It never happens; the ${esc(c.cost)} beads are gone. <span class="muted">(It was: ${esc(c.event.title)})</span>
                 <div class="tb-row mt-2"><button type="button" class="btn" id="done-btn">Clear</button></div></div>`;
             return;
@@ -96,10 +96,10 @@
         const head = c.status === 'incoming'
             ? `<div class="tb-status incoming"><b>Incoming: the players see a warning.</b>
                 <p class="tb-sign mt-1">"${esc(c.sign)}"</p>
-                <p class="text-xs muted mt-1">Give them a moment to sneak past or brace, then reveal.${c.braced ? ' They braced.' : ''}</p>
+                <p class="text-xs muted mt-1">Give them a moment to sneak past or downgrade it, then reveal.${c.downgraded ? ` They downgraded it from a ${esc(String(c.was || '').toLowerCase())}.` : ''}</p>
                 <div class="tb-row mt-2"><button type="button" class="btn btn-primary" id="reveal-btn">Reveal it</button></div></div>`
             : '';
-        const label = `${c.label}, ${c.cost} beads${c.tier ? `, ${c.tier}` : ''}${c.braced ? ' (braced)' : ''}`;
+        const label = `${c.label}, ${c.cost} beads${c.tier ? `, ${c.tier}` : ''}${c.downgraded ? ' (downgraded)' : ''}`;
         $('played').innerHTML = head + encounterCardHTML(c.event, label)
             + (c.status === 'revealed' ? '<div class="tb-row mt-2"><button type="button" class="btn btn-primary" id="done-btn">Done with this card</button></div>' : '');
     }
@@ -132,7 +132,7 @@
             await api('/api/combat', { method: 'POST', body: { op: 'add_event', event: view.card.event } });
             window.location.href = '/gm/combat';
         } catch (error) {
-            alert(`Could not start the fight: ${error.message}`);
+            uiAlert({ title: 'Could not start the fight', body: error.message });
         }
     };
 
@@ -144,6 +144,10 @@
         if (ability && !ability.disabled) return send({ op: 'play', ability: ability.dataset.ability });
         if (t.closest('#reveal-btn')) return send({ op: 'reveal' });
         if (t.closest('#done-btn')) return send({ op: 'done' });
+        if (t.closest('#reset-btn')) {
+            return uiConfirm({ title: 'Empty the bowl?', body: 'Back to Otari: every bead goes, and any card in play is dropped.',
+                ok: 'Empty bowl', danger: true }).then(yes => { if (yes) send({ op: 'reset' }); });
+        }
         if (t.closest('#clear-opening')) return send({ op: 'clear_opening' });
         const step = t.closest('[data-step]');
         if (step) {

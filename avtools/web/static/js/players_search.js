@@ -133,7 +133,9 @@
     });
     $('wish-export').addEventListener('click', () =>
         exportItems(Wishlist.all().filter(w => byKey[w.key]).map(w => `${byKey[w.key][0].slug}|${w.key}`)));
-    $('wish-clear').addEventListener('click', () => { if (confirm('Clear your whole wishlist?')) Wishlist.clear(); });
+    $('wish-clear').addEventListener('click', async () => {
+        if (await uiConfirm({ title: 'Clear your wishlist?', body: 'Every starred item on this phone is removed.', ok: 'Clear it', danger: true })) Wishlist.clear();
+    });
     Wishlist.onChange(() => { renderWishlist(); render(); });
 
     // ?q=... from a link

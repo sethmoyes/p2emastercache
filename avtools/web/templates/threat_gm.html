@@ -88,8 +88,11 @@
             <div class="tb-row">
                 <button type="button" class="btn btn-danger" data-beads="1" data-reason="10 minutes">+1 &middot; 10 min</button>
                 <button type="button" class="btn btn-danger" data-beads="2" data-reason="noise">+2 &middot; Noise</button>
-                <button type="button" class="btn" data-beads="6" data-reason="long rest">+6 &middot; Long rest</button>
                 <button type="button" class="btn btn-ghost" data-beads="-1" data-reason="GM">&minus;1</button>
+            </div>
+            <div class="tb-row">
+                <button type="button" class="btn" data-beads="-4" data-reason="slept overnight" title="A night in a barricaded room: 4 beads out">&minus;4 &middot; Slept overnight</button>
+                <button type="button" class="btn btn-ghost" id="reset-btn" title="Back to Otari: empty the bowl and drop the card in play">Empty bowl</button>
             </div>
             <div id="full" class="tb-full" hidden>The bowl is full. More beads spill and are lost: spend some.</div>
         </section>

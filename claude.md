@@ -149,8 +149,9 @@ An alternative to the dice jar, run on phones; the jar still works alongside it.
   rest and all templates get a generic clue). Then the GM reveals it, then marks it done.
 - Prepared tokens buy `TOKEN_USES`, one list rendered on both screens: remove a
   bead (1); sneak past an incoming card (ALL the party's tokens, at least `SNEAK_MIN` = 4:
-  the counterspell); brace for an incoming fight (2: big
-  fight drops to Low, a Low fight loses its surprise); find an opening (1: draw an
+  the counterspell); downgrade an incoming card (2, once per card: it becomes the
+  ability before it in `ABILITIES`, a big fight keeping its creatures at a Low budget;
+  a complication fizzles out); find an opening (1: draw an
   OPPORTUNITY from the floor). There is no search roll.
 - Players earn tokens themselves (`EARN_WAYS`, the rules from
   `docs/DUNGEON_EXPLORATION_GUIDE.md`: Scout, Cover Tracks, Track, Tactical Preparation
@@ -188,6 +189,16 @@ An alternative to the dice jar, run on phones; the jar still works alongside it.
   to be met through the adventure's own story. Use them in lore, flavor and GM
   notes, or when an event specifically leads to meeting them as a designed
   encounter.
+- The two parties share one event deck at different points in the story, so no
+  event may need a named NPC alive or a quest still open. Text the table sees
+  uses the generic member of the faction ("the morlock king", "an outcast
+  ghoul", "the Mud Lickers' boss"); GM notes may name the canon NPC and say what
+  happens if they're gone. `tests/test_data.py` checks the table-facing fields.
+- Events happen in passing: never move the party into, or assume it stands in, a
+  keyed room. Something from a keyed room may reach the whole floor (a Gauntlight
+  surge, drifting spores, a sound).
+- Every confirm, alert and prompt uses `static/js/dialog.js` (`uiConfirm`,
+  `uiAlert`, `uiPrompt`), styled by the page's own tokens; never the browser's.
 
 ### Creature Encounters
 - Use exact creature names from `creatures.json`, with counts and level:
@@ -200,7 +211,8 @@ An alternative to the dice jar, run on phones; the jar still works alongside it.
 ### Time and Movement
 - **Moving between floors**: 10 minutes (ADD 1 DIE TO JAR)
 - **Exploring within a floor**: varies by action (see each event's time cost)
-- **Resting**: short rest (10 min) = 1 die, long rest (1 hour) = 6 dice
+- **Resting**: short rest (10 min) = 1 die. A night in a barricaded room takes 4 beads out of the threat bowl
+  (GM-only "Slept overnight"); back in Otari the GM empties the bowl ("Empty bowl", op `reset`)
 
 ### Dice Jar
 - Each die in the jar is 10 minutes of dungeon time.

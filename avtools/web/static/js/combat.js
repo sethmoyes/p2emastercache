@@ -427,11 +427,13 @@ $('hero-list').addEventListener('change', e => {
     if (name !== undefined && e.target.value.trim()) saveHeroes(heroes.map((h, i) => i === +name ? { ...h, name: e.target.value.trim() } : h));
 });
 
-$('hero-list').addEventListener('click', e => {
+$('hero-list').addEventListener('click', async e => {
     const del = e.target.closest('[data-hero-del]');
     const join = e.target.closest('[data-hero-add]');
-    if (del && confirm(`Remove ${heroes[+del.dataset.heroDel].name} from the party?`)) {
-        saveHeroes(heroes.filter((_, i) => i !== +del.dataset.heroDel));
+    if (del) {
+        const i = +del.dataset.heroDel;
+        if (await uiConfirm({ title: `Remove ${heroes[i].name}?`, body: 'They leave the saved party.', ok: 'Remove', danger: true }))
+            saveHeroes(heroes.filter((_, n) => n !== i));
     }
     if (join) send({ op: 'add_hero', hero: heroes[+join.dataset.heroAdd].id });
 });
@@ -619,7 +621,8 @@ $('order').addEventListener('click', e => {
     else if (d.move) send({ op: 'move', slot: d.slot, by: parseInt(d.move, 10) });
     else if (d.remove) {
         const slot = fight.slots.find(s => s.id === d.remove);
-        if (confirm(`Remove ${slotLabel(slot)} from the fight?`)) send({ op: 'remove', slot: d.remove });
+        uiConfirm({ title: `Remove ${slotLabel(slot)}?`, body: 'They leave the initiative order.', ok: 'Remove', danger: true })
+            .then(yes => { if (yes) send({ op: 'remove', slot: d.remove }); });
     }
     else if (d.removeMember !== undefined) send({ op: 'remove_member', member: d.removeMember });
     else if (d.reroll) send({ op: 'roll', slots: [d.reroll] });
@@ -670,9 +673,9 @@ $('turn-notes').addEventListener('click', e => {
     if (e.target.closest('#notes-close')) showNotes([]);
 });
 
-function rollMonsters() {
+async function rollMonsters() {
     const unrolled = fight.slots.some(s => s.side === 'monster' && s.init == null);
-    if (!unrolled && !confirm('Every monster has initiative. Reroll them all?')) return;
+    if (!unrolled && !await uiConfirm({ title: 'Reroll every monster?', body: 'Every monster already has initiative.', ok: 'Reroll all' })) return;
     send({ op: 'roll', all: !unrolled });
 }
 
@@ -684,9 +687,12 @@ function nextTurn() {
 $('roll-btn').addEventListener('click', rollMonsters);
 $('next-btn').addEventListener('click', nextTurn);
 $('undo-btn').addEventListener('click', () => send({ op: 'undo' }));
-$('end-btn').addEventListener('click', () => { if (confirm('End combat? The combatants stay until New fight.')) send({ op: 'end' }); });
-$('new-btn').addEventListener('click', () => {
-    if (fight.slots.some(s => s.side === 'monster') && !confirm('Start a new fight? This clears every monster.')) return;
+$('end-btn').addEventListener('click', async () => {
+    if (await uiConfirm({ title: 'End combat?', body: 'The combatants stay until New fight.', ok: 'End combat' })) send({ op: 'end' });
+});
+$('new-btn').addEventListener('click', async () => {
+    if (fight.slots.some(s => s.side === 'monster') &&
+        !await uiConfirm({ title: 'Start a new fight?', body: 'This clears every monster.', ok: 'New fight', danger: true })) return;
     showNotes([]);
     send({ op: 'new' });
 });

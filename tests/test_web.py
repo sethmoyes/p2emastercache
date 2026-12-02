@@ -61,7 +61,7 @@ def test_cross_site_form_posts_are_refused(client):
 
 def test_session_jar_and_rolls(client):
     client.post('/api/session', json={'set': {'dice_jar': 0, 'floor': 3}, 'clear_history': True})
-    client.post('/api/session', json={'add': {'dice_jar': 6}})  # a long rest
+    client.post('/api/session', json={'add': {'dice_jar': 6}})
     assert client.get('/api/session').get_json()['dice_jar'] == 6
     event = client.post('/api/encounter', json={'sum': 50, 'use_jar': True}).get_json()
     state = client.get('/api/session').get_json()

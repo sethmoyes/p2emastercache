@@ -20,10 +20,10 @@
           "max_count": 5,
           "weight": 3,
           "book_source": "A8 (four Mud Lickers sent to gather mushrooms and grubs)",
-          "why_here": "Skrawng sends his mitflits out to forage for mushrooms and grubs, and they bicker the whole way.",
+          "why_here": "The Mud Lickers' boss sends its mitflits out to forage for mushrooms and grubs, and they bicker the whole way.",
           "description": "Shrill Undercommon squabbling echoes off wet stone. A knot of blue-gray mitflits is wrestling over a fat, glowing blue grub, and none of them is watching the hall.",
-          "tactics": "They roll Perception for initiative at -2 while they squabble, unless the heroes announce themselves. They hurl darts from range. Any mitflit that runs out of darts or takes damage tries to run to Boss Skrawng (A10) to warn him.",
-          "lore_hook": "'For the Sky King!' A captured mitflit brags that Skrawng will soon ride a giant fly war-steed to rule Otari."
+          "tactics": "They roll Perception for initiative at -2 while they squabble, unless the heroes announce themselves. They hurl darts from range. Any mitflit that runs out of darts or takes damage tries to run to their boss (A10) to warn it.",
+          "lore_hook": "'For the Sky King!' A captured mitflit brags that their boss will soon ride a giant fly war-steed to rule Otari."
         },
         {
           "id": "f1-maggot-training",
@@ -41,10 +41,10 @@
           ],
           "weight": 3,
           "book_source": "A4 (three mitflits training the first giant maggot)",
-          "why_here": "Skrawng ordered the Mud Lickers to train and breed the maggots they found in A5. They hope a trained maggot keeps its training once it matures into a fly.",
+          "why_here": "Their boss ordered the Mud Lickers to train and breed the maggots they found in A5. They hope a trained maggot keeps its training once it matures into a fly.",
           "description": "Two mitflits are coaxing a pale giant maggot down the corridor with a stick and a dangling scrap of meat, squeaking commands it plainly does not understand.",
-          "tactics": "The maggot lunges at whatever is closest, which may include its handlers. When the mitflits sight the heroes, they send one runner to warn Skrawng.",
-          "lore_hook": "The mitflits call the maggot a 'war steed in training'. Skrawng plans to lead his whole gang mounted on giant flies."
+          "tactics": "The maggot lunges at whatever is closest, which may include its handlers. When the mitflits sight the heroes, they send one runner to warn their boss.",
+          "lore_hook": "The mitflits call the maggot a 'war steed in training'. Their boss plans to lead the whole gang mounted on giant flies."
         },
         {
           "id": "f1-loose-maggots",
@@ -276,10 +276,10 @@
           "max_count": 4,
           "weight": 3,
           "book_source": "B8 (morlock scavengers dragging ballista parts from B21)",
-          "why_here": "The morlocks strip every room for parts for Graulgust's throne and traps.",
+          "why_here": "The morlocks strip every room for parts for the morlock king's throne and traps.",
           "description": "Pale, hunched figures grunt under a load of timber and gears, dragging a broken ballista arm toward their lair. They snarl and hiss when they see you.",
           "sign": "Fresh drag marks and a scatter of brass gears lead off into the dark.",
-          "tactics": "Scuttling Attack. They fight until only one is left standing, and that one flees to King Graulgust (B12) to warn him.",
+          "tactics": "Scuttling Attack. They fight until only one is left standing, and that one flees to the morlock king (B12) to warn him.",
           "lore_hook": "'Ghost Queen will be pleased!' They're building for her return."
         },
         {
@@ -327,7 +327,7 @@
         {
           "id": "f2-grothlut-pet",
           "kind": "creature",
-          "title": "Graulgust's Pet Wanders",
+          "title": "A Grothlut Comes Looking",
           "creature": "Grothlut",
           "max_count": 1,
           "weight": 2,
@@ -335,7 +335,7 @@
           "why_here": "It dotes on the morlocks like a loyal dog and goes looking for them when it hears trouble.",
           "description": "A shambling heap of fused flesh with a too-human face lumbers out of the dark, moaning, and lurches toward you.",
           "sign": "A low moan, almost a word, echoes from somewhere ahead, and then stops.",
-          "tactics": "Claws and digestive spew. It attacks anyone but Graulgust and fights to the death.",
+          "tactics": "Claws and digestive spew. It attacks anyone but the morlocks and fights to the death.",
           "lore_hook": "It's a fleshwarp from far below. Who made it, and where?"
         },
         {
@@ -447,16 +447,16 @@
         {
           "id": "f2-hz-ribbon",
           "kind": "hazard",
-          "title": "The Gauntlight Ribbon Flares",
+          "title": "A Surge from the Gauntlight",
           "level": 2,
           "weight": 1,
           "book_source": "B35 (the ribbon: 2d6 negative, DC 16 basic Reflex; undead heal)",
-          "why_here": "The Gauntlight's mounting power churns through the dungeon as ribbons of necromantic light.",
-          "description": "A 5-foot burst of churning, colorless light coils in the passage ahead, pulsing in time with something far above.",
+          "why_here": "The Gauntlight's mounting power runs through the whole dungeon. Most of the time it pools in fixed ribbons (B35); when the lighthouse pulses, it surges through the entire floor.",
+          "description": "The lighthouse far above pulses, and colorless light ripples through the stone of this whole level: along the floor, up the walls, through you.",
           "sign": "Colorless light pulses faintly from around the next corner, in time with something far above.",
-          "immediate_action": "Cross quickly or find another way. A living creature ending its turn in it takes 2d6 negative damage (DC 16 basic Reflex).",
-          "success": "You time your crossing between pulses. No damage.",
-          "failure": "2d6 negative damage. Any undead nearby that step into it regain that much HP.",
+          "immediate_action": "Get to bare rock or keep moving. Each living hero makes a DC 16 basic Reflex save against 2d6 negative damage as the surge passes.",
+          "success": "You find a seam where the light thins, or ride it out between pulses. No damage.",
+          "failure": "2d6 negative damage. Any undead nearby are bathed in it and regain that much HP.",
           "skills": [
             "Reflex",
             "Occultism"
@@ -495,7 +495,7 @@
           "why_here": "Ripened morlock flesh is the cult's staple, and they eat wherever they find it.",
           "description": "Wet tearing sounds. Three ghouls crouch over a dead morlock, faces red to the eyes.",
           "sign": "Wet tearing sounds come from somewhere among the stacks, then silence.",
-          "tactics": "Distracted: the heroes can try for surprise. The first ghoul hurt flees to fetch Aller Rosk, the cult's notary (C19).",
+          "tactics": "Distracted: the heroes can try for surprise. The first ghoul hurt flees to fetch the cult's notary (C19).",
           "lore_hook": "The morlock's skin is half-covered in a careful tattoo: a portrait of Belcorra."
         },
         {
@@ -515,7 +515,7 @@
         {
           "id": "f3-cult-work-crew",
           "kind": "creature",
-          "title": "The High Priestess Would Like a Word",
+          "title": "The Cult Would Like a Word",
           "group": [
             {
               "creature": "Canker Cultist",
@@ -529,10 +529,10 @@
           "weight": 1,
           "book_source": "C33 (a canker cultist and four ghouls; offer an 'audience with Nhakazarin' as a ruse)",
           "why_here": "The cult is repairing rotten shelves and leading 'guests' to their betrayal.",
-          "description": "A canker cultist steps forward with a strained smile. 'Our High Priestess Nhakazarin would grant you an audience.' Four ghouls fan out behind her.",
+          "description": "A canker cultist steps forward with a strained smile. 'Our High Priestess would grant you an audience.' Four ghouls fan out behind her.",
           "sign": "Someone has swept this aisle and laid a strip of red cloth down it, like a welcome runner.",
           "tactics": "It's a ruse. She has only +3 Deception, will likely fail, get frustrated, and order the attack.",
-          "lore_hook": "Nhakazarin is stitching a 15-foot statue of Belcorra out of decaying meat."
+          "lore_hook": "The cult is stitching a 15-foot statue of Belcorra out of decaying meat."
         },
         {
           "id": "f3-ghoul-cultists-arguing",
@@ -638,16 +638,16 @@
         {
           "id": "f3-hz-ribbon",
           "kind": "hazard",
-          "title": "Ribbon of the Gauntlight",
+          "title": "A Surge Through the Stacks",
           "level": 3,
           "weight": 1,
           "book_source": "C15 (ribbon: 4d6 negative, DC 18 basic Reflex; undead heal)",
-          "why_here": "The Gauntlight's power churns through the library. The ghouls use it to heal.",
-          "description": "Colorless light churns in a 5-foot burst between the shelves. Grease-stained cushions are piled around it, a ghoul lounge.",
+          "why_here": "The Gauntlight's power pools in a ribbon in the library (C15), where the ghouls lounge to heal; when the lighthouse pulses, it surges through the whole floor.",
+          "description": "Colorless light ripples between the shelves, through books and bone and you. Somewhere down the aisle, a ghoul sighs with pleasure as it washes over it.",
           "sign": "A pale, colorless glow pulses between the shelves farther on.",
-          "immediate_action": "A living creature ending its turn in it takes 4d6 negative damage (DC 18 basic Reflex).",
-          "success": "You skirt it. Note that ghouls below half HP will shove each other into it to heal.",
-          "failure": "4d6 negative damage. Any undead in it regain that much.",
+          "immediate_action": "Each living hero makes a DC 18 basic Reflex save against 4d6 negative damage as the surge passes.",
+          "success": "You duck behind a stone pillar as it rolls past. No damage.",
+          "failure": "4d6 negative damage. Any undead nearby regain that much - including the ghouls you may be about to meet.",
           "skills": [
             "Reflex",
             "Occultism"
@@ -769,7 +769,7 @@
         {
           "id": "f4-giant-leech",
           "kind": "creature",
-          "title": "Volluk's Breeding Stock",
+          "title": "Leeches with Brass Rings",
           "creature": "Giant Leech",
           "max_count": 3,
           "weight": 1,
@@ -782,7 +782,7 @@
         {
           "id": "f4-cairn-wights",
           "kind": "creature",
-          "title": "The Traitor Apprentices Are Awake",
+          "title": "Armored Dead on the Hunt",
           "creature": "Cairn Wight",
           "max_count": 2,
           "weight": 2,
@@ -847,19 +847,19 @@
         {
           "id": "f4-ev-voidglutton-hunger",
           "kind": "event",
-          "title": "The Voidglutton Tastes Your Fear",
+          "title": "Something Tastes Your Fear",
           "weight": 2,
           "book_source": "D20 (the Voidglutton basks in the latent fears and pains of the dungeon's haunts and ghosts; it roams D20A-D20D)",
-          "why_here": "The Voidglutton never leaves Belcorra's suite, but its appetite reaches farther than its body.",
+          "why_here": "Something on this level feeds on the dungeon's old fear, and its appetite reaches farther than its body.",
           "description": "Every light source dims at once, as if something swallowed it, and you feel watched by something that finds your fear delicious.",
-          "immediate_action": "Each hero: DC 26 Will (the Voidglutton's spell DC).",
-          "success": "You steady yourself. DC 26 Occultism: an outer-dimensional entity is feeding on fear nearby (from D20).",
+          "immediate_action": "Each hero: DC 26 Will.",
+          "success": "You steady yourself. DC 26 Occultism: an outer-dimensional appetite is feeding on fear somewhere on this level.",
           "failure": "Frightened 1 (frightened 2 on a critical failure). Light sources stay dim for 1 minute: ADD 1 DIE TO JAR as you fumble forward.",
           "skills": [
             "Will",
             "Occultism"
           ],
-          "consequence": "It won't pursue past its own rooms. Mention this foreshadowing when the heroes later meet it in D20."
+          "consequence": "Nothing pursues. Canon: the Voidglutton in Belcorra's suite (D20) basks in the level's fears. If it's already dead, this is the dread it soaked into the walls: drop the DC to 22."
         },
         {
           "id": "f4-ev-spectral-replay",
@@ -1282,7 +1282,7 @@
         {
           "id": "f6-devil-foothold",
           "kind": "creature",
-          "title": "Urevian's Incursion Team",
+          "title": "The Devils' Incursion Team",
           "group": [
             {
               "creature": "Barbazu",
@@ -1384,11 +1384,11 @@
         {
           "id": "f6-ev-warped-brew",
           "kind": "event",
-          "title": "Shadow Malice Is Playing",
+          "title": "The Tavern Band Is Playing",
           "weight": 1,
           "book_source": "F11 and F18 (the Warped Brew and the Shadow Malice band; 1-in-4 chance they're on stage)",
           "why_here": "When the band plays, the whole floor hears it.",
-          "description": "A wall-shaking din of drums and ratfolk vocals booms down the corridors from the Warped Brew.",
+          "description": "A wall-shaking din of drums and ratfolk vocals booms down the corridors from the Warped Brew, the tavern in the middle of the labs.",
           "sign": "A thump of drums carries faintly up through the stone floor.",
           "immediate_action": "Use the noise? DC 22 Stealth to move under cover of the music.",
           "success": "Nobody hears you over the band: REMOVE 1 DIE FROM JAR.",
@@ -1661,7 +1661,7 @@
           "why_here": "The Children patrol the lake by skiff, rounding up monsters for Belcorra's army.",
           "description": "A skiff slides out of the mist, poled by four small, mud-caked mummies with the faces of deep gnomes. They stop poling and stare.",
           "tactics": "Bog rot curse on their fists. They count bogs and mud as home terrain. They're loyal to Belcorra but resent their overseer, so DC 26 Diplomacy invoking 'the Ghost Queen' may make them pause.",
-          "lore_hook": "Belcorra told them to round up the level's dangerous creatures. The naga Vthis was supposed to supervise and hasn't."
+          "lore_hook": "Belcorra told them to round up the level's dangerous creatures. Their naga overseer was supposed to supervise and hasn't."
         },
         {
           "id": "f8-krooth",
@@ -1718,13 +1718,13 @@
         {
           "id": "f8-caligni-cultists",
           "kind": "creature",
-          "title": "Pilgrims of Urthagul",
+          "title": "Pilgrims of the Great Gug",
           "creature": "Caligni Stalker",
           "max_count": 6,
           "weight": 2,
           "book_source": "H3 (six caligni cultists who believe their death flames empower Urthagul)",
           "why_here": "Caligni cultists travel between their temple and the gug's island.",
-          "description": "Darkness rolls down the path ahead, and gray, gaunt figures move inside it, chanting a name: 'Urthagul.'",
+          "description": "Darkness rolls down the path ahead, and gray, gaunt figures move inside it, chanting the praises of the great gug.",
           "tactics": "Darkness and obscuring mist at will, then double slices with black smear poison. They fight to the death.",
           "lore_hook": "Urthagul the gug holds the Crimson Fulcrum Lens (H12)."
         },
@@ -1926,14 +1926,14 @@
           "weight": 2,
           "book_source": "Cavern Vast table (d12 6-7: two death scouts and two lashers from I34)",
           "why_here": "Khurfel's warbands hunt the cavern for glory and sacrifices.",
-          "description": "Translucent-skinned warriors lope out of the fungus with lashes and bleeding blades. 'For Khurfel! For glory!'",
+          "description": "Translucent-skinned warriors lope out of the fungus with lashes and bleeding blades. 'For the champion! For glory!'",
           "tactics": "Wicked Bite. Lashers Grab with their lashes. Death scouts throw necrotic bombs. Ferocity: they don't drop at 0 HP easily.",
-          "lore_hook": "Khurfel carries the Emerald Fulcrum Lens."
+          "lore_hook": "Their war champion carries the Emerald Fulcrum Lens."
         },
         {
           "id": "f9-khurfel-war-party",
           "kind": "creature",
-          "title": "Khurfel's Hunters (Without Khurfel)",
+          "title": "The War Camp's Hunters",
           "group": [
             {
               "creature": "Urdefhan Lasher",
@@ -1950,10 +1950,10 @@
           ],
           "weight": 1,
           "book_source": "I34 note (after a retreat, Khurfel leads a lasher, a death scout and four warriors to hunt the heroes)",
-          "why_here": "The war camp sends hunting parties out at random. If the heroes attacked the camp and retreated, it's Khurfel himself (add him).",
+          "why_here": "The war camp sends hunting parties out at random, and after a failed raid on the camp it sends them after the raiders.",
           "description": "Whooping war cries echo across the cavern as a hunting party fans out to cut off your retreat.",
           "tactics": "The warriors charge, the lasher drags victims, the scout bombs. The warriors break and flee together if their leaders fall.",
-          "lore_hook": "GM: if the party assaulted the war camp and escaped, add Khurfel to this group."
+          "lore_hook": "GM: canon has Khurfel lead this group after the party retreats from the camp. Don't add him to a random roll; the party meets him at the camp."
         },
         {
           "id": "f9-urdefhan-sacrifice",
@@ -1997,10 +1997,10 @@
           "max_count": 1,
           "weight": 1,
           "book_source": "I24 (two Bright Walkers, rare undead caligni, kept calm only by Galudu)",
-          "why_here": "When Galudu is away, the restless walkers drift out of the lodge.",
+          "why_here": "When the lodge's mage is away, the restless walkers drift out of the lodge.",
           "description": "A burning figure walks an inch above the ground, radiant and furious, lighting the fungus forest gold.",
           "tactics": "Radiant touch and ray (fire, light). Landbound. It assumes any non-caligni means the lodge is under attack.",
-          "lore_hook": "Galudu can calm it. Bring her or say her name (DC 26 Diplomacy)."
+          "lore_hook": "The caligni refugees' mage can calm it. Bring her, or invoke her (DC 26 Diplomacy)."
         },
         {
           "id": "f9-gogiteth",
@@ -2044,15 +2044,15 @@
         {
           "id": "f9-hz-ribbon",
           "kind": "hazard",
-          "title": "The Ribbon at Full Strength",
+          "title": "The Surge at Full Strength",
           "level": 9,
           "weight": 1,
           "book_source": "I28 (ribbon: 9d6 negative, DC 24 basic Reflex)",
-          "why_here": "This deep, the Gauntlight's ribbons are lethal.",
-          "description": "A 5-foot burst of churning, colorless light hums like a struck bell.",
-          "immediate_action": "A living creature ending its turn in it takes 9d6 negative damage (DC 24 basic Reflex). Find a way around it.",
-          "success": "You get around it.",
-          "failure": "9d6 negative damage. Undead in it heal by that much.",
+          "why_here": "This deep, the Gauntlight's surges are lethal. Its ribbon pools at I28, but a pulse runs through the whole level.",
+          "description": "The air hums like a struck bell, and a wave of colorless light rolls through the cavern from wall to wall.",
+          "immediate_action": "Each living hero makes a DC 24 basic Reflex save against 9d6 negative damage as the surge passes. Rock outcrops give cover.",
+          "success": "You get behind solid rock before it reaches you.",
+          "failure": "9d6 negative damage. Undead in its path heal by that much.",
           "skills": [
             "Reflex",
             "Occultism"
@@ -2255,7 +2255,7 @@
           "why_here": "The Lady's Whisper speaks to the weary down here.",
           "description": "A gentle voice, very close, tells you you've done enough. You could rest. You could simply put it all down.",
           "immediate_action": "DC 30 Will, or DC 30 Perception to notice the voice comes from nowhere.",
-          "success": "You recognize the lie. You know the Lady's Whisper is near and testing you.",
+          "success": "You recognize the lie. You know the temple's gatekeeper is near and testing you.",
           "failure": "You sit, just for a moment: ADD 1 DIE TO JAR, and you're fatigued until your next rest.",
           "skills": [
             "Will",

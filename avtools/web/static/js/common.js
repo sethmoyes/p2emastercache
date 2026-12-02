@@ -5,14 +5,14 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
     c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function gmLogin() {
-    const password = prompt('GM password:');
+    const password = await uiPrompt({ title: 'GM password', type: 'password', ok: 'Log in' });
     if (password === null) return false;
     const res = await fetch('/api/gm-login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password })
     });
-    if (!res.ok) alert('Incorrect password');
+    if (!res.ok) await uiAlert({ title: 'Incorrect password', body: 'That is not the GM password.' });
     return res.ok;
 }
 

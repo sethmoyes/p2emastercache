@@ -52,8 +52,11 @@ TOKEN_USES = [
     {'op': 'sneak', 'label': 'Sneak past', 'cost': SNEAK_MIN, 'all': True, 'when': 'When a warning appears',
      'short': 'It never happens. Costs ALL your tokens',
      'does': f'The incoming card never happens. Costs every token the party holds (at least {SNEAK_MIN}).'},
-    {'op': 'brace', 'label': 'Brace', 'cost': 2, 'when': 'When a fight is coming',
-     'short': 'Fewer of them, or no surprise', 'does': 'A big fight becomes a normal one; a normal fight loses its surprise.'},
+    # Steps the incoming card down one ability (ABILITIES order); the lowest fizzles out
+    {'op': 'downgrade', 'label': 'Downgrade', 'cost': 2, 'when': 'When a warning appears',
+     'short': 'It becomes the step below',
+     'does': ('The incoming card becomes the ability below it: a big fight becomes a fight, a fight a threat, '
+              'a threat a dilemma, a dilemma a complication. A complication fizzles out.')},
     # Priced like a bead: an Opportunity pays about a coin flip at ~20 gp or an edge (measured over the pool)
     {'op': 'opening', 'label': 'Find an opening', 'cost': 1, 'when': 'Any time',
      'short': 'A shortcut, a cache, an ally', 'does': 'Draw an Opportunity from this floor: a shortcut, a cache, an ally.'},
@@ -311,8 +314,17 @@ def _play(state, op, table):
     state['bowl'] -= ability['cost']
     state['card'] = {'ability': ability['key'], 'kind': ability['kind'], 'label': ability['label'],
                      'cost': ability['cost'], 'tier': ability.get('tier'), 'event': event,
-                     'sign': sign_for(event, ability['kind']), 'status': 'incoming', 'braced': False, 'at': time.time()}
+                     'sign': sign_for(event, ability['kind']), 'status': 'incoming', 'downgraded': False, 'at': time.time()}
     _log(state, 'gm', f"The GM spent {ability['cost']} beads: {ability['label']} incoming.")
+
+
+def _reset(state, op, table):
+    """GM only: the party is back in Otari. The bowl empties and anything in play is dropped."""
+    state['bowl'] = 0
+    if state['card'] and state['card']['status'] in ('incoming', 'revealed'):
+        state['card']['status'] = 'done'
+    state['opportunity'] = None
+    _log(state, 'gm', 'Back to town: the bowl is empty.')
 
 
 def _reveal(state, op, table):
@@ -353,28 +365,34 @@ def _sneak(state, op, table):
     _log(state, 'players', f"Spent all {spent} Prepared tokens and sneaked past the {card['label'].lower()}. It never happens.", _name(op))
 
 
-def _brace(state, op, table):
+def _downgrade(state, op, table):
+    """The incoming card becomes the ability before it in ABILITIES; the first one fizzles out."""
     card = _incoming(state)
-    if card['kind'] != 'fight':
-        raise ThreatError('You can only brace for a fight')
-    if card['braced']:
-        raise ThreatError('Already braced')
-    _spend(table, 'brace')
-    if card['tier'] == 'Moderate':
-        event = _fight(state, table, 'Low', card['event'].get('ecology_id'))
+    if card.get('downgraded'):
+        raise ThreatError('Already downgraded')
+    order = [a['key'] for a in ABILITIES]
+    i = order.index(card['ability'])
+    old = card['label'].lower()
+    if i == 0:
+        _spend(table, 'downgrade')
+        card.update(status='avoided', downgraded=True)
+        _log(state, 'players', f'Spent 2 Prepared tokens to downgrade the {old}. It fizzles out.', _name(op))
+        return
+    lower = ABILITIES[i - 1]
+    event = None
+    if card['kind'] == 'fight' and lower['kind'] == 'fight':
+        # The same creatures, fewer of them
+        event = _fight(state, table, lower['tier'], card['event'].get('ecology_id'))
         if event:
-            event.update(floor=table['floor'], category='COMBAT', sum=card['event']['sum'],
-                         difficulty_note='Braced: the party thinned their numbers to a Low budget.')
-            card['event'] = event
-        card['tier'] = 'Low'
-        text = 'The big fight drops to a normal one.'
-    else:
-        card['event']['surprise_available'] = False
-        card['event']['difficulty_note'] = (card['event'].get('difficulty_note', '') +
-                                            ' BRACED: the party is ready; no surprise for the creatures.').strip()
-        text = 'They lose any surprise.'
-    card['braced'] = True
-    _log(state, 'players', f'Spent 2 Prepared tokens to brace. {text}', _name(op))
+            event.update(floor=table['floor'], category='COMBAT',
+                         difficulty_note=f"Downgraded: the party thinned their numbers to a {lower['tier']} budget.")
+    if event is None:
+        event = deal(state, lower['kind'], table, lower.get('tier'))   # deal before paying, in case it fails
+    _spend(table, 'downgrade')
+    event['sum'] = card['event'].get('sum', f"{card['cost']} beads")
+    card.update(ability=lower['key'], kind=lower['kind'], label=lower['label'], tier=lower.get('tier'),
+                event=event, sign=sign_for(event, lower['kind']), downgraded=True, was=card['label'])
+    _log(state, 'players', f"Spent 2 Prepared tokens to downgrade the {old} to a {lower['label'].lower()}.", _name(op))
 
 
 def _earn(state, op, table):
@@ -401,8 +419,8 @@ def _opening(state, op, table):
 
 
 OPS = {
-    'beads': _beads, 'play': _play, 'reveal': _reveal, 'done': _done, 'open': _open, 'clear_opening': _clear_opening,
-    'take_bead': _take_bead, 'sneak': _sneak, 'brace': _brace, 'opening': _opening, 'earn': _earn,
+    'beads': _beads, 'play': _play, 'reset': _reset, 'reveal': _reveal, 'done': _done, 'open': _open, 'clear_opening': _clear_opening,
+    'take_bead': _take_bead, 'sneak': _sneak, 'downgrade': _downgrade, 'opening': _opening, 'earn': _earn,
 }
 
 
@@ -436,8 +454,8 @@ def token_uses(state, table):
             why = 'The bowl is empty'
         elif use['op'] == 'sneak' and not incoming:
             why = 'Only when a warning appears'
-        elif use['op'] == 'brace' and not (incoming and card['kind'] == 'fight' and not card['braced']):
-            why = 'Only when a fight is coming' if not (incoming and card['braced']) else 'Already braced'
+        elif use['op'] == 'downgrade' and not (incoming and not card.get('downgraded')):
+            why = 'Already downgraded' if incoming else 'Only when a warning appears'
         out.append({**use, 'ready': not why, 'why': why})
     return out
 
@@ -447,7 +465,7 @@ def view(state, table, gm=False):
     its title and description once revealed; never GM notes or stats."""
     card = state['card']
     if card and not gm:
-        shown = {k: card[k] for k in ('kind', 'label', 'cost', 'tier', 'sign', 'status', 'braced')}
+        shown = {k: card.get(k) for k in ('kind', 'label', 'cost', 'tier', 'sign', 'status', 'downgraded', 'was')}
         if card['status'] in ('revealed', 'done'):
             shown['title'] = card['event']['title']
             shown['description'] = card['event'].get('description', '')

@@ -19,7 +19,7 @@ async function changeSession(body) {
     try {
         renderSession(await api('/api/session', { method: 'POST', body }));
     } catch (error) {
-        alert(`Could not save: ${error.message}`);
+        uiAlert({ title: 'Could not save', body: error.message });
         loadSession();
     }
 }
@@ -80,7 +80,7 @@ async function fightEvent() {
         await api('/api/combat', { method: 'POST', body: { op: 'add_event', event: shownEvent } });
         window.location.href = '/gm/combat';
     } catch (error) {
-        alert(`Could not start the fight: ${error.message}`);
+        uiAlert({ title: 'Could not start the fight', body: error.message });
     }
 }
 
@@ -130,8 +130,9 @@ $('jar-reset').addEventListener('click', () => changeSession({ set: { dice_jar: 
 $('token-plus').addEventListener('click', () => changeSession({ add: { prepared_tokens: 1 } }));
 $('token-minus').addEventListener('click', () => changeSession({ add: { prepared_tokens: -1 } }));
 $('roll-btn').addEventListener('click', roll5d20);
-$('clear-history').addEventListener('click', () => {
-    if (confirm('Clear the roll history?')) changeSession({ clear_history: true });
+$('clear-history').addEventListener('click', async () => {
+    if (await uiConfirm({ title: 'Clear the roll history?', body: 'Every roll this session is forgotten.', ok: 'Clear history', danger: true }))
+        changeSession({ clear_history: true });
 });
 
 $('manual-form').addEventListener('submit', e => {

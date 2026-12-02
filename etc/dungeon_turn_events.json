@@ -1,18 +1,18 @@
 {
   "OPPORTUNITY": [
     {
-      "title": "Augrael Shares Library Knowledge",
-      "description": "Augrael, the ghoulish morlock, appears peacefully reading. 'Oh! Visitors! I know this library well. Would you like directions? I only eat undead flesh, I promise.'",
+      "title": "An Outcast Ghoul in the Stacks",
+      "description": "A ghoul in a patched but clean scholar's coat sits cross-legged on a reading table, turning pages with great care. It wears no cult robe. It looks up, startled. 'Oh! Visitors! I know these shelves better than anyone. Would you like directions? I only eat the dead, I promise. The properly dead.'",
       "challenge": "DC 15 Diplomacy to befriend him",
-      "success": "He provides detailed Floor 3 library map and warns about Nhakazarin's temple. PLUS gain 'Prepared' token. Next time you'd add dice to jar, spend token to add 1 fewer die (min 0). Information AND efficiency!",
-      "failure": "He's hurt by your rejection and returns to his books.",
+      "success": "It sketches a map of this floor's stacks, marks where the cult gathers, and warns you which aisles the high priestess's ghouls patrol. PLUS gain 'Prepared' token. Next time you'd add dice to jar, spend token to add 1 fewer die (min 0). Information AND efficiency!",
+      "failure": "It's hurt by your rejection and returns to its book.",
       "skills": [
         "Diplomacy",
         "Religion",
         "Nature"
       ],
       "time_cost": "5 minutes of interaction",
-      "gm_notes": "Floor 3 specific. Augrael is unique NPC - tranquil, rejected by both morlocks and ghouls. Great recurring character. BONUS: Success grants Prepared token for future time savings. Track on character sheets.",
+      "gm_notes": "Floor 3. An oddity: a ghoul who never joined the Cult of the Canker and is shunned by it, living off old corpses and reading. The book has one such loner, Augrael the ghoulish morlock; if your party has already met or killed him, this is a different outcast. Success grants a Prepared token: next time the party would add dice, add 1 fewer (minimum 0).",
       "reward": "Information + Prepared token (time savings)",
       "floor": 3
     },
@@ -156,7 +156,7 @@
       "title": "Antlered Clasp in the Scorch Marks",
       "description": "This wall is scarred black where some spell detonated centuries ago, and the rubble beneath has fused into glassy lumps. Something small and silver catches your light inside one of them: a cloak clasp shaped like a pair of antlers, half melted.",
       "challenge": "DC 15 Perception to spot it; DC 15 Athletics or Crafting to crack it free of the slag (10 minutes). DC 15 Religion identifies the antlers as the symbol of Erastil.",
-      "success": "You free the clasp. It belonged to a cleric of Erastil who fought here - and the only cleric of Erastil in the Roseguard was Aesephna Menhemes, Otari's founder.",
+      "success": "You free the clasp. It belonged to a cleric of Erastil who fought here beside the Roseguard - one of the faithful who followed Aesephna Menhemes, Otari's founder.",
       "failure": "The clasp snaps in half as you pry it loose. It's still recognizable, but worth only scrap silver (2 gp).",
       "skills": [
         "Perception",
@@ -164,7 +164,7 @@
         "Religion"
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
-      "gm_notes": "Floor 1. The Roseguard confronted Belcorra in A4 and the fight ran through the keep, collapsing parts of it. Mayor Oseph Menhemes is Aesephna's descendant; returning the clasp earns 25 gp and makes him well disposed toward the party when they later need his Hunter's Brooch for the Roseguard icons.",
+      "gm_notes": "Floor 1. The Roseguard confronted Belcorra in A4 and the fight ran through the keep, collapsing parts of it. Aesephna was the Roseguard's cleric of Erastil, and several of her faithful fought and fell beside her. Mayor Oseph Menhemes is her descendant; returning the clasp earns 25 gp and makes him well disposed toward the party when they later need his Hunter's Brooch for the Roseguard icons.",
       "reward": "Silver clasp (8 gp as scrap, or 25 gp from Mayor Oseph Menhemes)",
       "floor": 1
     },
@@ -172,15 +172,15 @@
       "title": "Maggot Pupae in the Carcass",
       "description": "A dead heron lies in the reeds, crawling with something. Three fist-sized brown husks are packed into its body cavity, twitching. A crude mud drawing on the wall beside it shows a mitflit riding a fly the size of a pony.",
       "challenge": "DC 15 Nature to recognize giant maggot pupae a week or two from hatching. Crushing them all quietly takes DC 15 Athletics (10 minutes).",
-      "success": "You destroy three future giant flies - three fewer 'war steeds' for Boss Skrawng's planned raid on Otari.",
+      "success": "You destroy three future giant flies - three fewer 'war steeds' for the Mud Lickers' planned raid on Otari.",
       "failure": "One pupa splits as you work and a slick, half-formed fly flops out, buzzing loudly. You kill it, but the noise carries.",
       "skills": [
         "Nature",
         "Athletics"
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
-      "gm_notes": "Floor 1. Boss Skrawng plans to breed giant flies as cavalry and conquer Otari (A4-A6, A10). On a failure, roll a DC 10 flat check; on a success 1d2 Mitflits come to see what the buzzing was.",
-      "reward": "Weakens Boss Skrawng's army; one fewer Giant Maggot in the next Floor 1 combat that includes maggots",
+      "gm_notes": "Floor 1. The Mud Lickers' boss plans to breed giant flies as cavalry and conquer Otari (A4-A6, A10). On a failure, roll a DC 10 flat check; on a success 1d2 Mitflits come to see what the buzzing was. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
+      "reward": "Weakens the Mud Lickers' fly cavalry; one fewer Giant Maggot in the next Floor 1 combat that includes maggots",
       "floor": 1
     },
     {
@@ -200,17 +200,17 @@
       "floor": 1
     },
     {
-      "title": "Skrawng's Price List",
+      "title": "The Boss's Price List",
       "description": "Scratched into a beam at mitflit height is a row of pictograms: a stick-figure mitflit holding a coin, then a crude map, then a figure with a crown nodding. Under the coin someone has scratched two little circles.",
       "challenge": "DC 15 Society to puzzle out the Mud Licker pictograms (or automatic for anyone who reads Undercommon).",
-      "success": "It's a price list: two gold coins buys a map from the boss. Boss Skrawng can be bribed.",
+      "success": "It's a price list: two gold coins buys a map from the boss. The Mud Lickers' boss can be bribed.",
       "failure": "The drawings stay gibberish.",
       "skills": [
         "Society"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 1. Canon: Skrawng becomes helpful for a bribe of at least 2 gp plus something to write with. His Level 1 map omits A12-A13, A19-A23, A25 and all secret doors; his Level 2 map shows only the mitflits' old areas (B8-B14, B16-B19) with a warning about the 'swamp dragon' in B19.",
-      "reward": "Any bribe of 2 gp or more automatically makes Boss Skrawng helpful; he trades a crude map of Level 1 and part of Level 2",
+      "gm_notes": "Floor 1. Canon: Skrawng becomes helpful for a bribe of at least 2 gp plus something to write with. His Level 1 map omits A12-A13, A19-A23, A25 and all secret doors; his Level 2 map shows only the mitflits' old areas (B8-B14, B16-B19) with a warning about the 'swamp dragon' in B19. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
+      "reward": "Any bribe of 2 gp or more automatically makes the Mud Lickers' boss helpful; it trades a crude map of Level 1 and part of Level 2",
       "floor": 1
     },
     {
@@ -325,7 +325,7 @@
           "ac": 16,
           "key_abilities": [
             "Light blindness",
-            "Flees to warn King Graulgust when hurt"
+            "Flees to warn the morlock king when hurt"
           ],
           "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=1037"
         }
@@ -335,14 +335,14 @@
       "title": "A Ribbon of Green Light",
       "description": "A thread of eerie green light slides out from under a door, forms letters on the far wall - I WAS OTARI. SAVE ME FROM BELOW. - then peels off the stone and slithers away along the floor like a serpent.",
       "challenge": "Follow it before it fades: it moves at 20 feet and lasts only a few minutes. DC 16 Perception to keep it in sight around corners.",
-      "success": "It leads you to a stair whose top riser has a hidden catch. The ribbon slips under the secret door and fades - you've found a way down to Level 3.",
+      "success": "It leads you along the halls and sinks into the stonework where the masonry changes, as if pointing. Someone hid a way down near here - you'll know it when you search there.",
       "failure": "You lose it in the dark. It will appear again tomorrow.",
       "skills": [
         "Perception"
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
-      "gm_notes": "Floor 2. Otari Ilvashi's unquiet spirit left echoes in the three places he hid during his last days (B28, C3, D16). The ribbon appears once per day and leads from B28 to the secret door at B32 (DC 18 Perception; push the top riser), which opens onto stairs to C10. The next message is in C3.",
-      "reward": "Discover a secret stair down to Level 3; first clue on Otari Ilvashi's trail",
+      "gm_notes": "Floor 2. Otari Ilvashi's unquiet spirit left echoes in the three places he hid during his last days (B28, C3, D16). The ribbon appears once per day and fades near the hidden stair (canon: B32, DC 18 Perception, push the top riser; stairs to C10). It doesn't move the party: the heroes still have to go there and search. The next message is on Level 3 (C3).",
+      "reward": "A hint toward a hidden stair down to Level 3; first clue on Otari Ilvashi's trail",
       "floor": 2
     },
     {
@@ -391,7 +391,7 @@
     },
     {
       "title": "A Book from Morlibint's List",
-      "description": "A toppled book cart has spilled a dozen volumes across the floor. One spine reads 'Seven Sieges of the Starstone, Vol. II' - and its margins are crammed with notes in a sharp, elegant hand.",
+      "description": "A toppled book cart has spilled a dozen volumes across the floor. One spine reads 'A History of the Sieges of the Starstone' - and its margins are crammed with notes in a sharp, elegant hand.",
       "challenge": "DC 18 Society to recognize it as one of the rare titles Morlibint is hunting, and to read the margin notes.",
       "success": "It's on the list. The notes catalogue how each past siege of Absalom failed - written by someone planning a new one.",
       "failure": "It's an old history book. You take it anyway.",
@@ -474,7 +474,7 @@
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 4. Volluk Azrinae became a worm-that-walks by feeding himself to a vat of leeches. His desk in the Lounge (D8) holds full blueprints of the top three levels, including every secret door. He carries the lantern of empty light on trips aboveground - which unknowingly spawned Otari's rumors of a lantern-carrying stranger.",
-      "reward": "Map fragment revealing one secret door on Levels 1-3 (GM's choice); warning about Volluk",
+      "reward": "Map fragment revealing one secret door on Levels 1-3 (GM's choice); warning about the worm-that-walks",
       "floor": 4
     },
     {
@@ -495,14 +495,14 @@
       "title": "A Wooden Rockfish Pin",
       "description": "Something small and carved lies in the dust by the wall: a wooden pin shaped like a grumpy fish, its paint worn by years of thumbs. A faint dwarven rune is carved on the back. Drag marks lead away down the corridor.",
       "challenge": "DC 19 Society (DC 15 for anyone who's drunk at the Rowdy Rockfish) to recognize it.",
-      "success": "It's the Rowdy Rockfish's mascot - the kind of pin its staff wear. Lasda Venkervale, the dwarf barkeep who disappeared from Otari over a year ago, was brought this way.",
+      "success": "It's the Rowdy Rockfish's mascot - the kind of pin its staff wear. Someone from the Rockfish was dragged down here, and not recently.",
       "failure": "A carved fish. Somebody's keepsake.",
       "skills": [
         "Society"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 4. Volluk abducted Lasda on one of his early walks from the Rockfish to the graveyard, held him for months in the torture chamber (D11), and then made him the living anchor of the Gauntlight in D9. Freeing him ends the necromantic ribbons in B35, C15 and D9. His mother Brelda gives the party her rockfish-emblazoned minor sturdy shield when he's returned; the pin earns her gratitude now.",
-      "reward": "Proof that Lasda is alive below; Brelda Venkervale gives the party free room and board for a week and 10 gp",
+      "gm_notes": "Floor 4. Volluk abducted Lasda on one of his early walks from the Rockfish to the graveyard, held him for months in the torture chamber (D11), and then made him the living anchor of the Gauntlight in D9. Freeing him ends the necromantic ribbons in B35, C15 and D9. His mother Brelda gives the party her rockfish-emblazoned minor sturdy shield when he's returned; the pin earns her gratitude now. If Lasda is already home, the pin is his, lost when he was taken, and Brelda is just as grateful to have it back.",
+      "reward": "Returned to the Rowdy Rockfish, the pin earns free room and board for a week and 10 gp",
       "floor": 4
     },
     {
@@ -647,7 +647,7 @@
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
       "gm_notes": "Floor 5. Jafaki's minions stage attempts to disable the shuffling scythe blades (E20, a level-8 trap) from the staging area (E21). Only Chafkhem, the mummified arena administrator in E17, knows the passphrase. He's delighted to see the seugathi failing, and the parchment makes him one step friendlier.",
-      "reward": "Learn the scythe trap can only be safely disarmed with a passphrase; the parchment improves Chafkhem's attitude by one step",
+      "reward": "Learn the scythe trap can only be safely disarmed with a passphrase; the parchment makes the arena's mummified administrator one step friendlier",
       "floor": 5
     },
     {
@@ -669,14 +669,14 @@
       "title": "A Smuggler's Crate Marked C.R.",
       "description": "Stacked against a cave-in is a waterproofed crate stenciled with two letters: C.R. Inside: wrapped bottles, silver candlesticks, and a ledger page charred around the edges. The page is stamped DAWNFLOWER LIBRARY.",
       "challenge": "DC 20 Society to understand what the ledger page means.",
-      "success": "The page is from Otari's Dawnflower Library - which was recently set on fire. The goods are stolen, and C.R. is Carman Rajani.",
+      "success": "The page is from Otari's Dawnflower Library - which was recently set on fire. The goods are stolen from the fire, and C.R. is someone in Otari with a great deal to hide.",
       "failure": "Stolen goods, by the look of it. You don't know whose.",
       "skills": [
         "Society"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 5. Carman Rajani recently burned a library and stole a historical relic (the Cooperative Blade) in a ploy to win political office, then hid in Smuggler's Refuge, which connects to this level through a cave-in behind the security checkpoint (E7). Captain Longsaddle pays a 30 gp bounty for evidence like this. How the party handles Carman matters on Level 7.",
-      "reward": "Two bottles of Elven Absinthe and 30 gp in candlesticks; evidence against Carman Rajani",
+      "gm_notes": "Floor 5. Carman Rajani recently burned a library and stole a historical relic (the Cooperative Blade) in a ploy to win political office, then hid in Smuggler's Refuge, which connects to this level through a cave-in behind the security checkpoint (E7). Captain Longsaddle pays a 30 gp bounty for evidence like this. How the party handles Carman matters on Level 7. Canon: C.R. is Carman Rajani. If the party has already dealt with him, this is leftover loot from his stash.",
+      "reward": "Two bottles of Elven Absinthe and 30 gp in candlesticks; evidence of who burned the library",
       "floor": 5
     },
     {
@@ -706,7 +706,7 @@
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
       "gm_notes": "Floor 6. Morlocks waiting at the Warped Brew Tavern (F11) play a card game called Towers. Every few days Jafaki summons one from the tavern with the promise of being fleshwarped into a drider. It's a ruse: Jafaki dissects them for living parts for a flesh golem in the main laboratory (F25).",
-      "reward": "20 gp pot; learn how Jafaki lures morlocks to his lab",
+      "reward": "20 gp pot; learn how the seugathi lure morlocks to their lab",
       "floor": 6,
       "creatures": "2 Morlocks (friendly unless provoked)",
       "creature_reference": {
@@ -717,7 +717,7 @@
           "ac": 17,
           "key_abilities": [
             "Light blindness",
-            "Idolize the band Shadow Malice"
+            "Idolize the tavern's band"
           ],
           "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=731"
         }
@@ -727,14 +727,14 @@
       "title": "A Devil's Dropped Report",
       "description": "A slip of reddish vellum lies on the floor, folded into a precise triangle and sealed with a dab of black wax pressed with a tiny pentagram. It smells faintly of sulfur.",
       "challenge": "DC 22 Society to read the Infernal inside, or DC 22 Thievery to lift the seal without breaking it.",
-      "success": "A zebub's report to its master: 'Seugathi count holding at four. Jafaki never leaves the main laboratory. Stair guard unchanged.' With the seal intact, you could pass as a courier.",
+      "success": "A zebub's report to its master: 'Seugathi count holding at four. The chief never leaves the main laboratory. Stair guard unchanged.' With the seal intact, you could pass as a courier.",
       "failure": "You break the seal reading it. The report is still useful, but the seal is ruined.",
       "skills": [
         "Society",
         "Thievery"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 6. Urevian sent a barbazu and two zebubs to establish a foothold in the torture chamber (F24); one zebub patrols invisibly. The seugathi ignore the devils' spies. Jafaki won't leave the lab to respond to intruders and trusts others to handle them.",
+      "gm_notes": "Floor 6. Urevian sent a barbazu and two zebubs to establish a foothold in the torture chamber (F24); one zebub patrols invisibly. The seugathi ignore the devils' spies. Jafaki won't leave the lab to respond to intruders and trusts others to handle them. If Jafaki is dead, another seugathi has taken over the main laboratory and keeps its habits.",
       "reward": "Intel on the seugathi; an intact seal gives +2 circumstance to Deception against devils on Level 7",
       "floor": 6
     },
@@ -754,18 +754,18 @@
       "floor": 6
     },
     {
-      "title": "Notes on Subject Meran",
+      "title": "Notes on a Prized Subject",
       "description": "A chalk slate is propped against a wall, scrawled with alien glyphs and a sketch of a tall, muscular humanoid with a sigil on its forehead. One line is underlined three times.",
       "challenge": "DC 22 Society or Occultism to read the seugathi notes.",
-      "success": "'Subject Meran: exceptional fleshwarp candidate. Continue the arena victories and the gifts. Do not let the subject leave. Do not inform the subject.'",
+      "success": "'Subject: exceptional fleshwarp candidate. Keep it content with victories and gifts. Do not let the subject leave. Do not inform the subject.'",
       "failure": "Alien scribbles around a drawing of a brawler.",
       "skills": [
         "Society",
         "Occultism"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 6. Meran, a rare skulk brawler, lounges in the sauna (F22) with 'Victor' sigiled on his forehead, believing the seugathi will improve him and let him go home to chase championships. If shown this slate, he flees the Vaults instead of fighting and leaves his stash under the bench: a gold-and-emerald ring (40 gp), a ruby-encrusted dagger (70 gp) and a fine bracelet (20 gp).",
-      "reward": "Show Meran the slate and he stops fighting you - and offers you his stash",
+      "gm_notes": "Floor 6. The seugathi keep willing 'guests' who believe they'll be improved and sent home: morlock hopefuls at the tavern, and in the book the skulk brawler Meran, who lounges in the sauna (F22) with 'Victor' sigiled on his forehead. Shown this slate, a guest flees the Vaults instead of fighting. Meran leaves his stash under the bench: a gold-and-emerald ring (40 gp), a ruby-encrusted dagger (70 gp) and a fine bracelet (20 gp). If Meran is gone, use the slate on any hopeful.",
+      "reward": "Show the slate to any 'guest' the seugathi are fattening for warping and it stops fighting you - and offers you what it has",
       "floor": 6
     },
     {
@@ -784,10 +784,10 @@
       "floor": 6
     },
     {
-      "title": "Shadow Malice's Set List",
-      "description": "A crumpled sheet of fungus-paper lies under a bench, covered in scrawled song titles - 'Flesh Is Just a Phase', 'Jafaki Can't Have My Hands', 'Drider Lullaby' - with a 10 gp coin folded inside as a tip.",
+      "title": "The Tavern Band's Set List",
+      "description": "A crumpled sheet of fungus-paper lies under a bench, covered in scrawled song titles - 'Flesh Is Just a Phase', 'The Worms Can't Have My Hands', 'Drider Lullaby' - with a 10 gp coin folded inside as a tip.",
       "challenge": "DC 22 Performance to learn the songs well enough to sing them back.",
-      "success": "You know their material. If you ever face Shadow Malice in a battle of the bands, the crowd loves it.",
+      "success": "You know their material. If you ever face the Warped Brew's band in a battle of the bands, the crowd loves it.",
       "failure": "Catchy titles. You can't make the tunes stick.",
       "skills": [
         "Performance"
@@ -801,7 +801,7 @@
       "title": "A Sketch of the Man in Colored Rags",
       "description": "Wedged in a drain grate is a scrap of cloth, charcoal smeared across it in a desperate, childlike hand: a tall figure in patchwork rags, holding a severed hand up like a prize. Beneath it, scratched over and over: HE TAKES IT. HE TAKES IT.",
       "challenge": "DC 22 Perception or Occultism to connect it to anything you've seen before.",
-      "success": "If the party has met Dorianna Menhemes, you realize her 'motley man' and this figure are the same - and that whoever drew this lost a hand to him.",
+      "success": "If anyone in Otari has told you of nightmares about a 'motley man', you realize it's this figure - and that whoever drew this lost a hand to him.",
       "failure": "A disturbing drawing. You don't know who drew it.",
       "skills": [
         "Perception",
@@ -809,7 +809,7 @@
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 6. Drawn by Jedzeli, a skulk prisoner in the Warped Brew kitchen (F12) whose right hand is missing. Before the denizen of Leng Ysondkhelir (G18) fixed on Dorianna, he tormented Jedzeli's dreams. Restoring Jedzeli's sanity is beyond the scope of the adventure, but her drawing points straight at the danger to the mayor's daughter.",
-      "reward": "A clue to the Dorianna Menhemes subplot; +2 circumstance to checks to identify Ysondkhelir's influence",
+      "reward": "A clue to the motley man's nightmares; +2 circumstance to checks to identify the denizen of Leng's influence",
       "floor": 6
     },
     {
@@ -828,17 +828,17 @@
       "floor": 6
     },
     {
-      "title": "A Page from Szek's Notebook",
+      "title": "A Page from an Imp's Notebook",
       "description": "A torn page of cheap paper lies in a corner, covered in tiny charcoal handwriting in three languages. Most of it is a list of prisoners with notes like 'ground-shaper - good for knocking down bridges'. At the bottom, underlined twice: 'Still proud of locking that bossy wizard in with pitons. Hee!'",
       "challenge": "DC 23 Society to read the Infernal and Undercommon portions.",
-      "success": "It's a page from the imp Szek's log of prisoners for the Otari invasion - and it's a signed confession that Szek locked Chafkhem in his room.",
+      "success": "It's a page from an imp's log of prisoners for the Otari invasion - and a signed confession that the imp locked a wizard in his room with pitons.",
       "failure": "Scribbles and a list of names. You keep it anyway.",
       "skills": [
         "Society"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 7. Szek logs each stasis prisoner with recommendations for the Otari invasion (G9). Chafkhem, the mummified administrator in E17, rewards proof that Szek orchestrated his imprisonment with a full map of the Arena level (every secret door), the passphrase for the E20 scythe trap, and the spellbook page holding freedom of movement.",
-      "reward": "Proof for Chafkhem (Level 5) that Szek imprisoned him; returning it makes Szek Friendly at once",
+      "reward": "Proof for whoever was locked in (the arena's mummified administrator on Level 5); returning it to the imp who wrote it makes the imp Friendly at once",
       "floor": 7
     },
     {
@@ -874,14 +874,14 @@
       "title": "A Scout's Report on Otari",
       "description": "A zebub has been squashed flat against the wall, as if something swatted it. Clutched in its legs is a rolled report. It describes Otari's streets, its garrison - and the heroes, by name, with notes on how they fight.",
       "challenge": "DC 23 Society to read the Infernal and work out who it was meant for.",
-      "success": "The report was going to Ysondkhelir, who is making a detailed map of Otari. One line mentions 'the mayor's girl, who dreams of a motley man.' The devils know your tactics - which means you can change them.",
+      "success": "The report was going to a denizen of Leng in the prison, who is making a detailed map of Otari. One line mentions 'the sleeper in town who dreams of a motley man.' The devils know your tactics - which means you can change them.",
       "failure": "An unsettling report about you. You can't tell who was going to read it.",
       "skills": [
         "Society"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 7. Urevian has been spying on Carman Rajani, so his forces know about the party; canon advises having devils call heroes by name or predict their tactics. Ysondkhelir convinced Urevian to have zebubs scout the surface and report to him, and used their reports to build his Otari map (G18).",
-      "reward": "+2 circumstance to initiative in the next devil encounter; a clue to the Dorianna subplot",
+      "reward": "+2 circumstance to initiative in the next devil encounter; a clue to the motley man's dream victim",
       "floor": 7
     },
     {
@@ -895,7 +895,7 @@
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 7. Ysondkhelir performs dream rituals in G20 to invade and twist Dorianna Menhemes's dreams; a box of candles there is worth 50 gp. Slaying him frees Dorianna, and destroying his giant crawling hand restores her hand.",
-      "reward": "Rare wax candle stubs (20 gp); knowledge of the dream rituals targeting Dorianna",
+      "reward": "Rare wax candle stubs (20 gp); knowledge of the dream rituals targeting a sleeper in Otari",
       "floor": 7
     },
     {
@@ -909,7 +909,7 @@
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 7. Urevian's door (G10) needs all five fragments of his pendant - but a clever user can open it with four and a DC 25 Religion check to mimic the missing fragment's unholy energy. Failure deals 4d12 fire damage and stupefied 1 for an hour. The erinys smith Barkumuk (G5) and the twin erinyes in G7 shed these.",
-      "reward": "Erinys feather (60 gp to an alchemist), or +2 circumstance to the DC 25 Religion check to open Urevian's door with only four pendant fragments",
+      "reward": "Erinys feather (60 gp to an alchemist), or +2 circumstance to the DC 25 Religion check to open the contract devil's door with only four pendant fragments",
       "floor": 7
     },
     {
@@ -966,7 +966,7 @@
       ],
       "time_cost": "10 minutes (ADD 1 DIE TO JAR)",
       "gm_notes": "Floor 8. The Cult of Urthagul ritually cooks and eats chuul eggs; the eggs in H3 are their last store. Custodian Dulac makes the party formal allies if they bring more eggs and clear the wisps around the cult's territory: they can rest in the shrine, and she grants safe passage through Galudu's lodge on Level 9.",
-      "reward": "Three chuul eggs: the key to Dulac's alliance with the caligni cult",
+      "reward": "Three chuul eggs: the key to an alliance with the caligni cult",
       "floor": 8,
       "creatures": "1 Chuul (on failure)",
       "creature_reference": {
@@ -1002,7 +1002,7 @@
       "title": "A Drow Message Cylinder",
       "description": "A slim bone tube lies in a patch of glowing moss, carved with elegant spider motifs and capped with wax. Inside, a message in Elven: 'The goliath spider took Velis and Draxx at the crossroads. Requesting aid from home. - N.'",
       "challenge": "DC 24 Society to recognize the sender and destination.",
-      "success": "It's from Nyzuros, leader of the Yldaris drow scouting this level, to their home outpost below. Delivering it - or bringing it to Nyzuros - would earn real trust.",
+      "success": "It's from the leader of the Yldaris drow scouting this level, to their home outpost below. Delivering it - or bringing it back to the scouts - would earn real trust.",
       "failure": "A drow message. You can read it but don't know who sent it.",
       "skills": [
         "Society"
@@ -1013,18 +1013,18 @@
       "floor": 8
     },
     {
-      "title": "Padli's Mushroom Wine",
+      "title": "Mushroom Wine with a Caligni Seal",
       "description": "A full stoneware jug sits on a ledge, stoppered and sealed with wax pressed with a caligni sigil. It sloshes richly. Someone has scratched a little heart on the side.",
       "challenge": "DC 24 Society or Diplomacy to work out who would trade anything for it.",
-      "success": "Mushroom wine - the favorite of Padli, the caligni cult's hedonistic second-in-command. He'd give a lot for it.",
+      "success": "Mushroom wine - beloved of the caligni cult's hedonists. Whoever sealed it would give a lot to get it back.",
       "failure": "Strong-smelling wine. You keep it.",
       "skills": [
         "Society",
         "Diplomacy"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 8. Padli (H6) favors mushroom wine and is as devout as Dulac, despite his hedonism. The secret door in the Hazy Shrine (H3, DC 25 Perception) leads down to Galudu's lodge on Level 9. The caligni know about it but are reluctant to reveal it.",
-      "reward": "Trade the jug to Padli to learn the hidden door between the cult's shrine and the lodge below",
+      "gm_notes": "Floor 8. Padli (H6) favors mushroom wine and is as devout as Dulac, despite his hedonism. The secret door in the Hazy Shrine (H3, DC 25 Perception) leads down to Galudu's lodge on Level 9. The caligni know about it but are reluctant to reveal it. If Padli is dead, another of the cult's revelers sealed this jug and makes the same trade.",
+      "reward": "Trade the jug to the cult's wine-lover to learn the hidden door between the cult's shrine and the lodge below",
       "floor": 8
     },
     {
@@ -1142,7 +1142,7 @@
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
       "gm_notes": "Floor 9. Kalinth Narrogblom, a deep gnome rock warden, came looking for an offshoot of his people (he never met the Children of Belcorra). Urdefhan raiders captured him and keep him in a metal box in the summoning cavern (I35) to sacrifice. If shown evidence of the Children and led to an exit, he sends the Dark Chase set a week later.",
-      "reward": "Lead to Kalinth Narrogblom, whose rescue earns a jet-and-opal Dark Chase set (120 gp)",
+      "reward": "Lead to a captive deep gnome, whose rescue earns a jet-and-opal Dark Chase set (120 gp)",
       "floor": 9
     },
     {
@@ -1239,10 +1239,10 @@
   "COMPLICATION": [
     {
       "title": "Bored Bearded Devils on Patrol",
-      "description": "Two bearded devils approach, their chains rattling. They're bored from centuries of guard duty and want entertainment. 'You! Surface-dweller! Prove you're worthy to walk Urevian's halls!'",
+      "description": "Two bearded devils approach, their chains rattling. They're bored from centuries of guard duty and want entertainment. 'You! Surface-dweller! Prove you're worthy to walk the contract devil's halls!'",
       "challenge": "DC 17 Performance to entertain (tell a story, sing, juggle) OR DC 18 Deception to claim you're 'expected guests of the contract devil'",
       "success": "They laugh and let you continue. One devil mentions 'avoid the Leng creature in the eastern cells - he steals hands.'",
-      "failure": "They're offended or suspicious. 'Urevian will judge your worth in COMBAT!' Roll initiative.",
+      "failure": "They're offended or suspicious. 'The master will judge your worth in COMBAT!' Roll initiative.",
       "skills": [
         "Performance",
         "Deception"
@@ -1284,7 +1284,7 @@
     },
     {
       "title": "Giant Maggot Blocks Passage",
-      "description": "One of Boss Skrawng's 'war maggots' (actually just a giant maggot) blocks the passage. It's not aggressive, just... there. Slowly munching on debris.",
+      "description": "One of the Mud Lickers' 'war maggots' (actually just a giant maggot) blocks the passage. It's not aggressive, just... there. Slowly munching on debris.",
       "challenge": "DC 17 Nature to calm it OR DC 18 Athletics to push it aside",
       "success": "It moves aside peacefully or you shove it. It's surprisingly docile.",
       "failure": "It thrashes and alerts nearby mitflits. Roll initiative.",
@@ -1294,7 +1294,7 @@
         "Intimidation"
       ],
       "time_cost": "5 minutes to negotiate",
-      "gm_notes": "Floor 1 specific. Boss Skrawng's 'army' is pathetic. Maggot isn't hostile, just in the way. Mitflits think it's terrifying.",
+      "gm_notes": "Floor 1 specific. The Mud Lickers' 'army' is pathetic. Maggot isn't hostile, just in the way. Mitflits think it's terrifying. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "consequence": "Combat or delay",
       "floor": 1
     },
@@ -1310,7 +1310,7 @@
         "Intimidation"
       ],
       "time_cost": "5 minutes to negotiate",
-      "gm_notes": "Floor 1 specific - mitflit infestation. If intimidated, they return with Boss Skrawng later. If diplomacy, they provide info about sleeping threats.",
+      "gm_notes": "Floor 1 specific - mitflit infestation. If intimidated, they return with their boss later. If diplomacy, they provide info about sleeping threats. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "consequence": "Combat or delay",
       "floor": 1
     },
@@ -1750,10 +1750,10 @@
         "Fortitude"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 1. Mitflits have -1 Deception and speak only Undercommon. A captured one reveals: Boss Skrawng lives in the old barracks (A10), he's afraid of the 'big ghost' in the lighthouse, and 'mushroom-eyed people' (morlocks) chased the Mud Lickers out of the level below. If they escape, Skrawng is waiting at attention with his pet solifugid when the party arrives.",
-      "consequence": "Sickened, and Boss Skrawng is warned",
+      "gm_notes": "Floor 1. Mitflits have -1 Deception and speak only Undercommon. A captured one reveals: their boss lives in the old barracks (A10), is afraid of the 'big ghost' in the lighthouse, and 'mushroom-eyed people' (morlocks) chased the Mud Lickers out of the level below. If they escape, the boss is waiting at attention with his pet solifugid when the party arrives. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
+      "consequence": "Sickened, and the Mud Lickers' boss is warned",
       "floor": 1,
-      "reward": "Intel on Boss Skrawng from a captured mitflit",
+      "reward": "Intel on the Mud Lickers' boss from a captured mitflit",
       "creatures": "2 Mitflits",
       "creature_reference": {
         "Mitflit": {
@@ -1830,20 +1830,20 @@
     },
     {
       "title": "You're Tracking Mud on His Floor!",
-      "description": "A chubby, cat-sized fly with a devil's face buzzes around the corner, a rag clutched in one claw - and stops dead at the sight of your muddy boot prints. 'No! NO! I JUST did this hall!' His eyes narrow. 'Surface people. I'm allowed to kill surface people.'",
+      "description": "A chubby, cat-sized fly with a devil's face buzzes around the corner, a rag clutched in one claw - and stops dead at the sight of your muddy boot prints. 'No! NO! I JUST did this hall!' Its eyes narrow. 'Surface people. I'm allowed to kill surface people.'",
       "challenge": "DC 16 Diplomacy or Deception to convince him you're staff or that you'll clean up. Or help him clean: ADD 1 DIE TO JAR (10 minutes) and he's mollified automatically.",
-      "success": "Zolazarin calms down. Grateful for anyone who sympathizes with his miserable contract, he offers to show you his most recent memory of surface people through his infernal eye.",
-      "failure": "He attacks. His contract lets him defend the dungeon against aboveground intruders.",
+      "success": "The zebub calms down. Grateful for anyone who sympathizes with its miserable contract, it offers to show you its most recent memory of surface people through its infernal eye.",
+      "failure": "It attacks. Its contract lets it defend the dungeon against aboveground intruders.",
       "skills": [
         "Diplomacy",
         "Deception"
       ],
       "time_cost": "1 minute, or 10 minutes if you help clean",
-      "gm_notes": "Floor 2. Zolazarin is Belcorra's janitor, kept on the Material Plane far longer than his bargain required. His memory shows Otari Ilvashi fleeing through the dungeon to hide in B28; a DC 16 Society check recognizes the famous adventurer. If reduced to 10 HP or fewer in combat, he begs for his life and offers the same memory.",
+      "gm_notes": "Floor 2. Canon: Zolazarin is Belcorra's janitor, kept on the Material Plane far longer than his bargain required. His memory shows Otari Ilvashi fleeing through the dungeon to hide in B28; a DC 16 Society check recognizes the famous adventurer. If reduced to 10 HP or fewer in combat, he begs for his life and offers the same memory. If the party has already dealt with Zolazarin, this is a lesser zebub bound by the same cleaning contract, and it remembers the same escape.",
       "consequence": "Combat with an irritable zebub",
       "floor": 2,
-      "reward": "Zolazarin's memory of Otari Ilvashi's escape route",
-      "creatures": "Zolazarin (Zebub)",
+      "reward": "The zebub's memory of an earlier intruder's escape route",
+      "creatures": "1 Zebub",
       "creature_reference": {
         "Zebub": {
           "source": "creatures.json",
@@ -1885,11 +1885,11 @@
         "Reflex"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 2. Mimnivix, a web lurker who fancies himself king of the illusory Absalom in Belcorra's war room (B30), expects visitors to be supplicants. If the party paid tribute, his first round in any later meeting is spent demanding more gifts instead of attacking. Dream spiders are his minions.",
+      "gm_notes": "Floor 2. Mimnivix, a web lurker who fancies himself king of the illusory Absalom in Belcorra's war room (B30), expects visitors to be supplicants. If the party paid tribute, his first round in any later meeting is spent demanding more gifts instead of attacking. Dream spiders are his minions. If Mimnivix is dead, the dream spiders keep his old toll out of habit, and tribute simply buys safe passage.",
       "consequence": "Immobilized, and the web lurker is warned",
       "floor": 2,
-      "reward": "Mimnivix spends his first round demanding gifts instead of attacking",
-      "creatures": "Dream spiders (harmless unless Mimnivix commands them)",
+      "reward": "The web lurker king spends his first round demanding gifts instead of attacking",
+      "creatures": "Dream spiders (harmless unless their king commands them)",
       "creature_reference": {
         "Dream Spider": {
           "source": "creatures.json",
@@ -1897,7 +1897,7 @@
           "hp": 15,
           "ac": 16,
           "key_abilities": [
-            "Mimnivix's minions"
+            "The web lurker king's minions"
           ],
           "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=4561"
         }
@@ -2028,7 +2028,7 @@
       "title": "Scent Hunters in the Stacks",
       "description": "Two ghouls move along the far end of the aisle, heads low, nostrils flaring. They're tracking by smell, and they're getting closer.",
       "challenge": "Mask your scent: smear lamp-black and old ink dust from a dry inkwell over yourselves (DC 18 Crafting or Survival, ADD 1 DIE TO JAR). Or DC 18 Stealth (group check) to stay downwind.",
-      "success": "They pass within ten feet. One mutters to the other: 'The golem's left arm rotted off again. Nhakazarin wants two more morlocks by tonight.'",
+      "success": "They pass within ten feet. One mutters to the other: 'The golem's left arm rotted off again. The high priestess wants two more morlocks by tonight.'",
       "failure": "They catch your scent and turn toward you, grinning. Roll initiative.",
       "skills": [
         "Crafting",
@@ -2036,7 +2036,7 @@
         "Stealth"
       ],
       "time_cost": "10 minutes to mask scent (ADD 1 DIE TO JAR)",
-      "gm_notes": "Floor 3. The cult is stuck in a loop: it collects 'cankerous flesh' for Belcorra's new body (C34) but keeps eating it. Overhearing this tells the party the flesh golem isn't finished and how the cult gets its flesh - useful before they face Nhakazarin or decide what to do with the statue.",
+      "gm_notes": "Floor 3. The cult is stuck in a loop: it collects 'cankerous flesh' for Belcorra's new body (C34) but keeps eating it. Overhearing this tells the party the flesh golem isn't finished and how the cult gets its flesh - useful before they face Nhakazarin or decide what to do with the statue. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Combat with a ghoul patrol",
       "floor": 3,
       "reward": "Avoid the patrol and overhear the state of the flesh golem",
@@ -2067,7 +2067,7 @@
         "Survival"
       ],
       "time_cost": "Variable: 0 or 1 die",
-      "gm_notes": "Floor 4. Two cairn wights, Belcorra's traitorous apprentices, wait in the northernmost sarcophagi of the Ghostwalk (D12). Once they spot intruders they pursue relentlessly across the whole level. If the party ambushes them, they get a surprise round.",
+      "gm_notes": "Floor 4. Two cairn wights, Belcorra's traitorous apprentices, wait in the northernmost sarcophagi of the Ghostwalk (D12). Once they spot intruders they pursue relentlessly across the whole level. If the party ambushes them, they get a surprise round. If the party has already destroyed the two apprentices, these are cairn wights they raised from earlier intruders.",
       "consequence": "Pursuers join a later fight",
       "floor": 4,
       "reward": "Ambush the pursuers on your terms",
@@ -2098,10 +2098,10 @@
         "Diplomacy"
       ],
       "time_cost": "Variable: 0 or 1 die",
-      "gm_notes": "Floor 4. A replay of Belcorra's poisoned feast (D1). The key is real: a DC 25 Perception check finds an iron key in a secret slot in a leg of Volluk's desk in the Lounge (D8). It opens Lasda's manacles in D9 - otherwise each of the four manacles needs three successes at DC 22 Thievery while the hero stands in the necromantic ribbon.",
+      "gm_notes": "Floor 4. A replay of Belcorra's poisoned feast (D1). The key is real: a DC 25 Perception check finds an iron key in a secret slot in a leg of Volluk's desk in the Lounge (D8). It opens Lasda's manacles in D9 - otherwise each of the four manacles needs three successes at DC 22 Thievery while the hero stands in the necromantic ribbon. If Lasda is already free, the key is a curiosity; the whisper is still true.",
       "consequence": "Damage or poison",
       "floor": 4,
-      "reward": "The location of the key to Lasda's manacles"
+      "reward": "The location of a hidden key, and what it opens"
     },
     {
       "title": "Corpse Light Looking for a Body",
@@ -2239,32 +2239,32 @@
       }
     },
     {
-      "title": "Gaze from the Concourse",
-      "description": "The hall opens onto a balcony over a vaulted concourse glittering with strange stars. Below, among dozens of toppled, half-eaten statues, something large and many-legged turns its head toward you.",
+      "title": "A Basilisk at Its Meal",
+      "description": "The hall is lined with toppled, half-gnawed statues, dragged here from somewhere else. Among them, something large and many-legged is grinding a stone arm in its jaws. It turns its head toward you.",
       "challenge": "Avert your eyes and move on: DC 20 Stealth (group check). A hero who keeps their eyes shut takes a -2 circumstance penalty to the check but can't be targeted by a gaze.",
-      "success": "You slip past unseen. On the way, you notice two statues below that look intact enough to restore.",
-      "failure": "A basilisk meets a hero's eyes. DC 20 Fortitude save or slowed 1 for 1 minute (petrification starts on a critical failure). The pair begin climbing toward you.",
+      "success": "You slip past unseen. On the way, you spot a petrified pouch in a statue's stone hand: the coins inside are still coins.",
+      "failure": "The basilisk meets a hero's eyes. DC 20 Fortitude save or slowed 1 for 1 minute (petrification starts on a critical failure). It lumbers after you.",
       "skills": [
         "Stealth",
         "Fortitude"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 5. A mated pair of basilisks nests among their victims at the south end of the Grand Concourse (E10). Most statues are petrified fleshwarps. Two can be restored: an urdefhan, who gasps 'War Chieftain Khurfel! Belcorra has need of the eye!' and dies; and a mulventok, which attacks in a frenzy.",
+      "gm_notes": "Floor 5. A mated pair of basilisks nests among their victims at the south end of the Grand Concourse (E10) and drags statues off to gnaw; this is one of them, away from the nest. Most statues are petrified fleshwarps. The two restorable statues (an urdefhan and a mulventok) are in the nest itself. Basilisks won't pursue foes who flee.",
       "consequence": "Slowed, or petrification",
       "floor": 5,
-      "reward": "Spot the two restorable statues",
-      "creatures": "2 Basilisks",
+      "reward": "2d6 gp from a petrified pouch; a warning that a basilisk hunts this level",
+      "creatures": "1 Basilisk",
       "creature_reference": {
         "Basilisk": {
           "source": "creatures.json",
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=2847",
           "level": 5,
           "hp": 75,
           "ac": 22,
           "key_abilities": [
             "Petrifying gaze",
             "Won't pursue fleeing foes"
-          ],
-          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=2847"
+          ]
         }
       }
     },
@@ -2280,11 +2280,11 @@
         "Occultism"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 5. Seora Phade, Belcorra's chief assassin, now a greater shadow, haunts the security checkpoint (E7) and focuses on one enemy at a time. She retreats when badly hurt to set up a later ambush and fights until destroyed. A hero who succeeds gets +1 circumstance to saves against her abilities.",
+      "gm_notes": "Floor 5. Canon: Seora Phade, Belcorra's chief assassin, now a greater shadow, haunts the security checkpoint (E7) and focuses on one enemy at a time. She retreats when badly hurt to set up a later ambush and fights until destroyed. A hero who succeeds gets +1 circumstance to saves against her abilities. If Seora is already destroyed, this is another greater shadow drawn to the level's old violence, hunting the same way.",
       "consequence": "One hero is marked",
       "floor": 5,
-      "reward": "+1 circumstance to saves against Seora Phade",
-      "creatures": "Seora Phade (Greater Shadow)",
+      "reward": "+1 circumstance to saves against the greater shadow",
+      "creatures": "1 Greater Shadow",
       "creature_reference": {
         "Greater Shadow": {
           "source": "creatures.json",
@@ -2301,7 +2301,7 @@
     },
     {
       "title": "Heaps That Ooze Through Bars",
-      "description": "Behind a row of rusted cell bars, three heaps of rotting meat and broken bone lie still. As you pass, one twitches. Then all three start to slide toward the gaps between the bars.",
+      "description": "Behind a row of rusted cage bars set into the wall - the arena kept beasts in pens all over this level - three heaps of rotting meat and broken bone lie still. As you pass, one twitches. Then all three start to slide toward the gaps between the bars.",
       "challenge": "Get past before they reach you: DC 20 Acrobatics or Athletics to hurry through, or DC 20 Stealth to avoid waking them in the first place.",
       "success": "You're past before they finish oozing out. They lose interest and settle.",
       "failure": "They pour between the bars. Roll initiative against 2 Shanrigol Heaps.",
@@ -2311,7 +2311,7 @@
         "Stealth"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 5. In the monster holding cells (E3), detritus has coalesced into near-mindless amalgams of undeath and twitching life. They ooze between bars without opening the doors. The center cell in E3 holds the copper key to the locked supply room (E11) - an occupant ate its bearer but couldn't digest the copper.",
+      "gm_notes": "Floor 5. Old beast pens line the arena level. In the keyed monster holding cells (E3), detritus coalesced into near-mindless amalgams of undeath and twitching life; these pens have bred their own. They ooze between bars without opening the doors. (The copper key to the supply room, E11, is in the E3 cells, not here.)",
       "consequence": "Combat with undead heaps",
       "floor": 5,
       "creatures": "2 Shanrigol Heaps",
@@ -2331,21 +2331,21 @@
     },
     {
       "title": "Acid Seeping Under the Door",
-      "description": "Black, steaming sludge is seeping out from under a door, eating pits into the stone. Floating in it is a badge of black iron stamped with a pentagram - the only thing the sludge hasn't dissolved.",
+      "description": "Black, steaming sludge is seeping up out of a floor drain, eating pits into the stone. Floating in it is a badge of black iron stamped with a pentagram - the only thing the sludge hasn't dissolved.",
       "challenge": "Hook the badge out without touching the sludge: DC 20 Thievery or Acrobatics.",
-      "success": "You fish it out. It's the badge of a devil in service to Urevian, the contract devil who rules the level below the laboratories.",
-      "failure": "Your boot slips into the sludge. 2d6 acid damage (DC 20 basic Reflex). If you made a lot of noise, whatever is on the other side of that door starts to stir.",
+      "success": "You fish it out. It's the badge of a devil in service to the contract devil who rules the level below the laboratories.",
+      "failure": "Your boot slips into the sludge. 2d6 acid damage (DC 20 basic Reflex). If you made a lot of noise, something huge shifts in the pipes below - it can't come up this way, but it remembers the taste.",
       "skills": [
         "Thievery",
         "Acrobatics",
         "Reflex"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 5. Several weeks ago Jafaki caught one of Urevian's devil spies, lured it into the sludge-filled room (E22), and fed it to an alchemically modified black pudding that dissolved it completely. The badge proves Urevian is spying on the seugathi; it's worth 20 gp and gives +2 circumstance to one Deception check against devils on Level 7.",
+      "gm_notes": "Floor 5. Several weeks ago the seugathi caught one of the devils' spies, lured it into a sludge-filled room (E22), and fed it to an alchemically modified black pudding; its sludge seeps through this level's drains. The badge proves the devils are spying on the seugathi; it's worth 20 gp and gives +2 circumstance to one Deception check against devils on Level 7.",
       "consequence": "Acid damage; waking the pudding",
       "floor": 5,
       "reward": "Infernal badge (20 gp; +2 circumstance to one Deception check vs. devils)",
-      "creatures": "Black Pudding (behind the door)",
+      "creatures": "Black Pudding (in the pipes below; it can't reach you here)",
       "creature_reference": {
         "Black Pudding": {
           "source": "creatures.json",
@@ -2420,7 +2420,7 @@
       "gm_notes": "Floor 6. Canon: 1-in-3 chance a zebub is patrolling invisibly near the torture chamber (F24); if it spots the party undetected, it reports and the devils prepare. A devil below 15 HP flees back to the prison level and tells Urevian about the party.",
       "consequence": "Devils are warned",
       "floor": 6,
-      "reward": "Intel on Urevian's foothold on this level",
+      "reward": "Intel on the devils' foothold on this level",
       "creatures": "1 Zebub",
       "creature_reference": {
         "Zebub": {
@@ -2437,20 +2437,20 @@
       }
     },
     {
-      "title": "Something Stirs in the Pool",
-      "description": "The corridor runs along a wall of cloudy transparent stone. Through it you see a dark underground pool - and floating in it, motionless, a cluster of reptilian heads. One of them twitches as your footsteps echo.",
+      "title": "Something Breathes Below the Grate",
+      "description": "A broad grate in the floor breathes warm, chemical-smelling air. Far below, water sloshes, and you hear breathing: many heads, out of rhythm. One of them snorts at the sound of your footsteps.",
       "challenge": "DC 22 Stealth (group check) to pass without disturbing the water or making too much noise.",
-      "success": "They stay asleep. You also count five square shafts in the cavern ceiling - a way down from the level above.",
-      "failure": "One hydra begins to rouse. It's slowed 2 for 3d4 rounds while it wakes - time to get away, or to fight it before it's fully awake.",
+      "success": "They stay asleep. Listening, you count at least five heads - and smell the drug that keeps them under.",
+      "failure": "A head roars awake below. Nothing can reach you through the grate, but the roar carries: the next encounter on Floor 6 knows where you are.",
       "skills": [
         "Stealth"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 6. Jafaki keeps the hydras in a chemical stupor (F4). Each takes 3d4 rounds to wake and is slowed 2 meanwhile; every time one takes damage, reduce its remaining rounds by 3. They defend their territory to the death but don't pursue beyond the cave. The five shafts lead up to the Sentencing Chamber pits (E12).",
-      "consequence": "A waking hydra",
+      "gm_notes": "Floor 6. The seugathi keep the hydras in a chemical stupor in the old nature preserve (F4). Each takes 3d4 rounds to wake and is slowed 2 meanwhile; every time one takes damage, reduce its remaining rounds by 3. They defend their cave to the death but don't leave it. Five shafts drop into the preserve from the Sentencing Chamber pits (E12) on the level above.",
+      "consequence": "A roar that tells the level you're here",
       "floor": 6,
-      "reward": "Learn the five shafts from the Sentencing Chamber drop into this pool",
-      "creatures": "1 Hydra (if roused)",
+      "reward": "Learn the hydras are drugged and slow to wake (3d4 rounds)",
+      "creatures": "1 Hydra (below the grate; it can't reach you)",
       "creature_reference": {
         "Hydra": {
           "source": "creatures.json",
@@ -2467,7 +2467,7 @@
     },
     {
       "title": "A Fleshwarp Under a Curse",
-      "description": "A hulking fleshwarp stands guard at the top of a stair, twitching, shifting its weight, flinching at sounds that aren't there. Its eyes roll toward you. It's terrified - and it's going to kill you because of it.",
+      "description": "A hulking fleshwarp stands guard at a junction, twitching, shifting its weight, flinching at sounds that aren't there. Its eyes roll toward you. It's terrified - and it's going to kill you because of it.",
       "challenge": "DC 22 Occultism or Religion to recognize an infernal malediction eating away at it.",
       "success": "You see the curse for what it is: slowly weakening it, feeding something else on its fear. It's at -2 to attack rolls and AC if you fight it, and it lets you pass if a seugathi seems to be with you.",
       "failure": "All you see is a jumpy monster. Roll initiative.",
@@ -2476,7 +2476,7 @@
         "Religion"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 6. The fleshwarp guarding the stairs in Prisoner Processing (F10) is under the 'slow curse' - suggested by two will-o'-wisps on Level 7 (G12) so they can feed on its fear whenever they like. The seugathi don't realize it. It slaughters anyone not accompanied by a seugathi.",
+      "gm_notes": "Floor 6. Like the fleshwarp guarding the stairs in Prisoner Processing (F10), this sentry is under the 'slow curse' - suggested by two will-o'-wisps on Level 7 (G12) so they can feed on its fear whenever they like. The seugathi don't realize it. It slaughters anyone not accompanied by a seugathi.",
       "consequence": "Combat with a fleshwarp guard",
       "floor": 6,
       "reward": "The cursed guard is at -2 to attack rolls and AC"
@@ -2515,7 +2515,7 @@
     {
       "title": "Grothluts in Formation",
       "description": "The tramp of uneven feet echoes ahead. A column of grothluts shambles around the corner in a ragged line, moaning in rhythm, while a barbazu barks orders and raises a bracer that glows red whenever one stumbles out of step.",
-      "challenge": "DC 23 Stealth (group check) to stay out of sight, or DC 23 Deception to pass yourselves off as Urevian's contractors.",
+      "challenge": "DC 23 Stealth (group check) to stay out of sight, or DC 23 Deception to pass yourselves off as the contract devil's contractors.",
       "success": "They march past. You catch the command word the barbazu shouts to make the grothluts halt.",
       "failure": "The barbazu spots you and roars. Roll initiative.",
       "skills": [
@@ -2705,7 +2705,7 @@
       "gm_notes": "Floor 8. Lake random encounter (H15): four Children of Belcorra on a skiff. They resent their overseer Vthis (H23-H25) but stay loyal to Belcorra. The monster in the south is the frogemoth (H27), an Extreme encounter.",
       "consequence": "Combat with Children of Belcorra",
       "floor": 8,
-      "reward": "Directions to Vthis's lair and a warning about the frogemoth",
+      "reward": "Directions to the naga overseer's lair and a warning about the frogemoth",
       "creatures": "4 Children of Belcorra (Bog Mummies)",
       "creature_reference": {
         "Bog Mummy": {
@@ -2722,8 +2722,8 @@
       }
     },
     {
-      "title": "Bubbles near the Broken Dock",
-      "description": "The water near a shattered dock bubbles, as if something enormous is breathing beneath it. A single stalked eye rises an inch above the surface, swivels toward you, and sinks again.",
+      "title": "Bubbles near the Shore",
+      "description": "The water near the shore bubbles, as if something enormous is breathing beneath it. A single stalked eye rises an inch above the surface, swivels toward you, and sinks again.",
       "challenge": "Get past quietly: DC 24 Stealth (group check), or take the long way around through the fungus (ADD 2 DICE TO JAR).",
       "success": "You get past. You also notice the creature's eye was clouded and its skin pocked with rot: it's sick.",
       "failure": "A massive tentacle whips out of the water at one hero. The creature fights for one round, then sinks back under.",
@@ -2767,16 +2767,16 @@
     },
     {
       "title": "Gray-Black Fog on the Ground",
-      "description": "The fungus thins to barren rock. A thick gray-black fog hugs the ground ahead, curling around your ankles. Something about it feels hungry.",
+      "description": "A thick gray-black fog has crept out along the ground ahead, curling around your ankles. Something about it feels hungry.",
       "challenge": "DC 26 Survival or Religion to understand the fog before you go deeper.",
-      "success": "You recognize a fiend's miasma and stay at its edge. Something large guards the far end - one of the two monsters blocking the caligni refugees' escape.",
-      "failure": "You wander halfway in. The mist solidifies into tiny gnawing mouths: a level 10 hazard attacks the party.",
+      "success": "You recognize a fiend's miasma, drifting from the barren caverns where something large keeps watch - one of the two monsters blocking the caligni refugees' escape. You stay at its edge.",
+      "failure": "You wade into a thick patch. The mist solidifies into tiny gnawing mouths: a level 10 hazard attacks the party.",
       "skills": [
         "Survival",
         "Religion"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 9. The Barrens (I31): the fog gives -2 to Perception, hides anything beyond 10 feet and blocks sight past 30 feet. When a non-fiend, non-urdefhan goes halfway in, the Demonic Fog hazard (level 10) triggers. A derghodaemon guards the south end; killing it dissolves the fog and opens one of Galudu's two blocked exits.",
+      "gm_notes": "Floor 9. The Barrens (I31) breed this fog: -2 to Perception, nothing visible beyond 10 feet, sight blocked past 30 feet. Tendrils drift out across the level; the Demonic Fog hazard (level 10) triggers when a non-fiend, non-urdefhan wades deep into one. A derghodaemon guards the south end of the Barrens; killing it dissolves the fog and opens one of the refugees' two blocked exits.",
       "consequence": "A deadly hazard",
       "floor": 9,
       "reward": "Locate one of the caligni's blocked exits without triggering the fog"
@@ -2786,17 +2786,17 @@
       "description": "Deep drums boom through the caverns in a pattern, then stop. A moment later the pattern repeats, closer. Something is being hunted - and you have a feeling it's you.",
       "challenge": "DC 26 Society to read the drum code, or DC 26 Survival to read the hunters' tracks and get ahead of them.",
       "success": "You know their direction and numbers. You can avoid them entirely, or set an ambush and get a surprise round.",
-      "failure": "They find you. The next encounter on Floor 9 is the war champion's hunting party, and they act first.",
+      "failure": "They find you. The next encounter on Floor 9 is an urdefhan hunting party, and they act first.",
       "skills": [
         "Society",
         "Survival"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 9. If the party attacks the urdefhan war camp (I34) and retreats, Khurfel leads a lasher, a death scout and four warriors to hunt them. The Emerald Fulcrum Lens is strapped across his back at all times, and he never offers or accepts quarter.",
-      "consequence": "The urdefhan war champion catches up",
+      "gm_notes": "Floor 9. The war camp (I34) sends hunting parties out across the caverns. Canon: if the party attacks the camp and retreats, Khurfel himself leads one - but never put him in a random roll; the party meets him at the camp. The Emerald Fulcrum Lens is strapped across his back.",
+      "consequence": "The urdefhan hunters catch up",
       "floor": 9,
-      "reward": "Avoid or ambush Khurfel's hunting party",
-      "creatures": "Khurfel, 1 Urdefhan Lasher, 1 Urdefhan Death Scout, 4 Urdefhan Warriors",
+      "reward": "Avoid or ambush an urdefhan hunting party",
+      "creatures": "1 Urdefhan Lasher, 1 Urdefhan Death Scout, 4 Urdefhan Warriors",
       "creature_reference": {
         "Urdefhan Lasher": {
           "source": "creatures.json",
@@ -2840,8 +2840,8 @@
         "Acrobatics"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 9. Touching a crystal on the Crystal Shore (I40) sets off ringing that draws the cathlaj nesting on the Island Nest (I41). The Ochre Fulcrum Lens lies in the water off the island's east shore, where Quara's father dropped it during his fight with Khurfel.",
-      "consequence": "The cathlaj arrives in 2 rounds",
+      "gm_notes": "Floor 9. Singing crystals grow along the cavern shores, thickest on the Crystal Shore (I40). The ringing carries over the water and draws whatever hunts nearby (canon: the cathlaj nesting on the Island Nest, I41; use the next Floor 9 combat roll if it's gone). The Ochre Fulcrum Lens lies in the water off the island's east shore.",
+      "consequence": "Whatever hunts the lake arrives in 2 rounds",
       "floor": 9,
       "reward": "Crystal shards (20 gp)"
     },
@@ -2860,7 +2860,7 @@
       "gm_notes": "Floor 9. Hundreds of harmless bats lair in the Steep Exit (I42), which slopes 80 feet down to a 300-foot drop and disused passages - a way out of the Hunting Grounds that Galudu doesn't know about. She'll take her people that way if the party clears it.",
       "consequence": "Lost time and concentration",
       "floor": 9,
-      "reward": "Discover the hidden exit Galudu's refugees need"
+      "reward": "Discover the hidden exit the caligni refugees need"
     },
     {
       "title": "A Dragon Watching for Lenses",
@@ -2872,16 +2872,16 @@
         "Stealth"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 9. Ravirex, a black dragon (I51), was told by Belcorra that she'd entrust a colored magical lens to him and now watches for lenses to win her favor. He targets lens-bearers. He's arrogant, and his den blocks one of Galudu's two exits. Ravirex is entry 12 on the random-encounter table.",
+      "gm_notes": "Floor 9. Ravirex, a black dragon (I51), was told by Belcorra that she'd entrust a colored magical lens to him and now watches for lenses to win her favor. He targets lens-bearers. He's arrogant, and his den blocks one of Galudu's two exits. Ravirex is entry 12 on the random-encounter table. If Ravirex is dead, a younger black dragon has moved into his den and inherited his hopes.",
       "consequence": "A dragon confrontation",
       "floor": 9,
-      "reward": "Learn what Ravirex wants - leverage in any negotiation with him"
+      "reward": "Learn what the black dragon wants - leverage in any negotiation with him"
     },
     {
       "title": "Doors That Won't Open",
       "description": "A stone door carved with a moss-filled skull and seven small divots bars the way. There's no handle, no latch and no keyhole. It doesn't budge.",
       "challenge": "Batter it down: hardness 15, 60 HP (ADD 1 DIE TO JAR). Or DC 27 Religion to understand who controls the doors.",
-      "success": "You understand the doors answer to the Lady's Whisper; it opens them for those it chooses to test. Or you smash through.",
+      "success": "You understand the doors answer to the temple's undead gatekeeper; it opens them for those it chooses to test. Or you smash through.",
       "failure": "The noise of battering carries. Any dread wisps shadowing you report your position to Belcorra.",
       "skills": [
         "Athletics",
@@ -2891,7 +2891,7 @@
       "gm_notes": "Floor 10. Canon: the stone doors here are carved with a moss-filled skull, swirling mist or swamp scenes and clusters of seven divots, and the Lady's Whisper controls them. Metal tubes in the challenge chambers lead down to the swamp (J15) and are the other way through.",
       "consequence": "Lost time, Belcorra alerted",
       "floor": 10,
-      "reward": "Learn the doors obey the Lady's Whisper"
+      "reward": "Learn the doors obey the temple's gatekeeper"
     },
     {
       "title": "A Light over the Basin",
@@ -2924,31 +2924,31 @@
     },
     {
       "title": "It Whispers Your Names",
-      "description": "A tall figure in a shroud stands where a moment ago there was nothing - a skeleton wrapped in grave cloth. It raises both hands in a gesture of peace and whispers each of your names in turn, softly, like a teacher calling the roll.",
+      "description": "A robed specter stands where a moment ago there was nothing, its face a pool of shadow. It raises both hands in a gesture of peace and whispers each of your names in turn, softly, like a teacher calling the roll.",
       "challenge": "DC 27 Will save against the dread. DC 27 Perception (Sense Motive) to read it.",
-      "success": "You stay calm, and you see past its gentleness: it resents you deeply, and it means to see you fail.",
+      "success": "You stay calm, and you see past its gentleness: it is weighing you for the temple's trials, and whatever it serves means to see you fail.",
       "failure": "Frightened 1 as your names hang in the air.",
       "skills": [
         "Will",
         "Perception"
       ],
       "time_cost": "1 minute (NO DICE ADDED)",
-      "gm_notes": "Floor 10. The Lady's Whisper knows the party has come to face Belcorra and is ill-suited to join the (long-gone) cult, yet puts them through the initiation trials anyway, hoping to weaken and kill them. Each passed trial deepens its displeasure; it betrays them in the Maw of the Goddess (J18). A hero who read it can't be surprised by that betrayal.",
+      "gm_notes": "Floor 10. The cult's specters still serve the Lady's Whisper, the temple's gatekeeper, which puts intruders through the initiation trials hoping to weaken and kill them and betrays them in the Maw of the Goddess (J18). This specter speaks for it. If the Lady's Whisper is already destroyed, the specter is only clinging to the old rite.",
       "consequence": "Frightened",
       "floor": 10,
-      "reward": "The party can't be caught flat-footed by the Lady's Whisper's betrayal",
-      "creatures": "The Lady's Whisper",
+      "reward": "The party can't be caught flat-footed by the temple gatekeeper's betrayal",
+      "creatures": "1 Specter (watching, not attacking)",
       "creature_reference": {
-        "Lady's Whisper": {
+        "Specter": {
           "source": "creatures.json",
-          "level": 11,
-          "hp": 195,
-          "ac": 31,
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=812",
+          "level": 7,
+          "hp": 95,
+          "ac": 25,
           "key_abilities": [
-            "Controls the temple doors",
-            "Unwilling teleportation"
-          ],
-          "aon_url": "https://2e.aonprd.com/NPCs.aspx?ID=4076"
+            "Whispers the party's names",
+            "Serves the temple's trials"
+          ]
         }
       }
     },
@@ -3020,7 +3020,7 @@
     {
       "title": "Trapped Mitflit in Collapsed Tunnel",
       "description": "A mitflit (tiny blue gremlin) is trapped under rubble, whimpering. His leg is pinned. Other mitflits fled, leaving him behind.",
-      "choice_a": "Save them: spend time digging them out. They tell you about Boss Skrawng's 'giant maggot army' plan. ADD 2 DICE TO JAR (20 minutes)",
+      "choice_a": "Save them: spend time digging them out. They tell you about their boss's 'giant maggot army' plan. ADD 2 DICE TO JAR (20 minutes)",
       "choice_b": "Leave them: they cry out 'Sky King abandons me!' You stay stealthy but hear their cries fade.",
       "skills": [
         "Diplomacy",
@@ -3028,14 +3028,14 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "If saved, mitflit warns about Floor 1 boss plans. Floor 1 specific. Mitflits worship rusty helmet as 'Sky King'.",
+      "gm_notes": "If saved, mitflit warns about Floor 1 boss plans. Floor 1 specific. Mitflits worship rusty helmet as 'Sky King'. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 1
     },
     {
       "title": "Wounded Mitflit Begging for Healing Potion",
       "description": "A mitflit clutches a wound from a larger creature. They beg: 'Please! Healing water! I give you shiny!' They offer a handful of copper pieces.",
-      "choice_a": "Show compassion: give them a healing potion. Lose 1 potion. Grateful, they tell you Boss Skrawng sleeps in the old barracks, is terrified of the 'big ghost' in the lighthouse, and will sell a map to anyone who pays him 2 gold.",
+      "choice_a": "Show compassion: give them a healing potion. Lose 1 potion. Grateful, they tell you their boss sleeps in the old barracks, is terrified of the 'big ghost' in the lighthouse, and will sell a map to anyone who pays 2 gold.",
       "choice_b": "Stay focused: refuse. They whimper and crawl away. You preserve resources.",
       "skills": [
         "Diplomacy",
@@ -3043,10 +3043,10 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 1 specific. Canon: Skrawng (A10) becomes helpful for a bribe of at least 2 gp and something to write with, and trades crude maps of Level 1 and part of Level 2.",
+      "gm_notes": "Floor 1 specific. Canon: Skrawng (A10) becomes helpful for a bribe of at least 2 gp and something to write with, and trades crude maps of Level 1 and part of Level 2. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 1,
-      "reward": "Boss Skrawng's location and his price (a 2 gp bribe makes him helpful)"
+      "reward": "The Mud Lickers' boss's location and price (a 2 gp bribe makes it helpful)"
     },
     {
       "title": "Wounded Morlock Warrior Seeks Honorable Death",
@@ -3065,8 +3065,8 @@
     },
     {
       "title": "Wounded Caligni Refugee",
-      "description": "A caligni (shadow person) clutches a bleeding wound. They speak in Sakvroth: 'The gug... Urthagul... he demands worship... I just wanted to reach the lodge...'",
-      "choice_a": "Help them: use healing magic or supplies. They warn you about the Cult of Urthagul on Floor 8 and mention Galudu's safe lodge. ADD 1 DIE TO JAR (10 minutes)",
+      "description": "A caligni (shadow person) clutches a bleeding wound. They speak in Sakvroth: 'The gug... the great gug... it demands worship... I just wanted to reach the lodge...'",
+      "choice_a": "Help them: use healing magic or supplies. They warn you about the gug's cult on Floor 8 and mention a safe lodge for refugees below. ADD 1 DIE TO JAR (10 minutes)",
       "choice_b": "Ignore them: they fade into shadows, muttering about 'the Forsaken abandoning us'. You miss information about Floor 8-9 factions.",
       "skills": [
         "Diplomacy",
@@ -3081,7 +3081,7 @@
     {
       "title": "Ghoul Scribe Trapped in Ritual Circle",
       "description": "A ghoul scribe from the Cult of the Canker is trapped in a warding circle, hissing. 'Free me! I must return to the scriptorium! The flesh golem needs more cankerous flesh!'",
-      "choice_a": "Free them: break the circle. They flee but drop a library key and mutter about 'Nhakazarin's temple'. Alert nearby ghouls.",
+      "choice_a": "Free them: break the circle. They flee but drop a library key and mutter about 'the high priestess's temple'. Alert nearby ghouls.",
       "choice_b": "Leave them: they rage and curse you. You stay stealthy and avoid alerting others.",
       "skills": [
         "Diplomacy",
@@ -3089,7 +3089,7 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "If freed, provides key and hints about Floor 3 boss Nhakazarin. Floor 3 specific. Alerts 1d3 ghouls in 2 rounds.",
+      "gm_notes": "If freed, provides key and hints about Floor 3 boss Nhakazarin. Floor 3 specific. Alerts 1d3 ghouls in 2 rounds. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 3
     },
@@ -3111,7 +3111,7 @@
     {
       "title": "Fleshwarped Prisoner Begs for Death",
       "description": "A grotesque fleshwarped humanoid (failed seugathi experiment) begs in garbled speech: 'Kill... me... please... can't... remember... my name...'",
-      "choice_a": "Mercy kill them: grant peaceful death. They whisper 'Jafaki's lab... Floor 6... stop him...' before dying. NO DICE ADDED",
+      "choice_a": "Mercy kill them: grant peaceful death. They whisper 'The chief's lab... Floor 6... stop it...' before dying. NO DICE ADDED",
       "choice_b": "Leave them: they sob and claw at their own twisted flesh. You preserve resources but carry the moral weight.",
       "skills": [
         "Diplomacy",
@@ -3119,14 +3119,14 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "If mercy killed, provides hint about Jafaki (Floor 6 boss). Floor 5-6 specific - seugathi fleshwarping victim.",
+      "gm_notes": "If mercy killed, provides hint about Jafaki (Floor 6 boss). Floor 5-6 specific - seugathi fleshwarping victim. If Jafaki is dead, another seugathi has taken over the main laboratory and keeps its habits.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 5
     },
     {
       "title": "Seugathi Experiment Gone Wrong",
-      "description": "A seugathi researcher is trapped in their own fleshwarping vat, tentacles dissolving. They telepathically plead: 'Help! The formula was wrong! I'll tell you about Jafaki's weakness!'",
-      "choice_a": "Save them: pull them out. They gasp out what they know - Jafaki never leaves the main laboratory, always sends the drider to answer a knock, and carries both plinth keys - but their telepathic screams alert nearby seugathi.",
+      "description": "A seugathi researcher is trapped in their own fleshwarping vat, tentacles dissolving. They telepathically plead: 'Help! The formula was wrong! I'll tell you about your chief's weakness!'",
+      "choice_a": "Save them: pull them out. They gasp out what they know - their chief never leaves the main laboratory, always sends the drider to answer a knock, and carries both plinth keys - but their telepathic screams alert nearby seugathi.",
       "choice_b": "Leave them: they dissolve, screaming telepathically. You preserve stealth but carry the horror.",
       "skills": [
         "Diplomacy",
@@ -3134,30 +3134,30 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 6 specific. Canon: Jafaki won't venture out in response to intruders and sends the drider to answer any knock (F25) - the party can exploit that to surprise them. Jafaki carries a round key and a four-prong key for the plinth room (F7); copies are in E5/F10 and F6/F16. Saving the seugathi alerts 1d2 seugathi in 3 rounds.",
+      "gm_notes": "Floor 6 specific. Canon: Jafaki won't venture out in response to intruders and sends the drider to answer any knock (F25) - the party can exploit that to surprise them. Jafaki carries a round key and a four-prong key for the plinth room (F7); copies are in E5/F10 and F6/F16. Saving the seugathi alerts 1d2 seugathi in 3 rounds. If Jafaki is dead, another seugathi has taken over the main laboratory and keeps its habits.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 6,
-      "reward": "Jafaki's habits: the knock-and-drider weakness and where both plinth keys are"
+      "reward": "The chief seugathi's habits: the knock-and-drider weakness and where both plinth keys are"
     },
     {
-      "title": "Augrael the Ghoulish Morlock Seeks Books",
-      "description": "Augrael, a morlock infected with ghoul fever, sits reading peacefully. He's tranquil, rejected by both groups. 'I just want to read... and eat undead flesh. Do you have books?'",
-      "choice_a": "Show compassion: give him a book or scroll. He's deeply grateful and shares library layout knowledge. Lose 1 book/scroll.",
-      "choice_b": "Stay focused: refuse. He sighs sadly and returns to reading. You miss valuable Floor 3 intel.",
+      "title": "A Fevered Morlock Seeks Books",
+      "description": "A morlock with ghoul fever, skin gone gray and nails gone long, sits reading by a stub of candle. Neither the ghouls nor its own kind will have it. 'I just want to read... and eat the dead. Only the dead. Do you have books?'",
+      "choice_a": "Show compassion: give it a book or scroll. It's deeply grateful and shares what it knows of the library's layout. Lose 1 book/scroll.",
+      "choice_b": "Stay focused: refuse. It sighs and returns to reading. You miss valuable Floor 3 intel.",
       "skills": [
         "Diplomacy",
         "Intimidation",
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Augrael is unique NPC from Floor 3 - biracial metaphor (morlock/ghoul). If helped, provides detailed library map.",
+      "gm_notes": "Floor 3. Ghoul fever turns its victims slowly; a few morlocks bitten in the ghoul-morlock war linger halfway, shunned by both sides. The book has one famous case, Augrael; if your party has met or killed him, this is another. If helped, it sketches the library's aisles.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 3
     },
     {
       "title": "Wounded Drow Scout",
-      "description": "A drow hunter from Yldaris settlement clutches an arrow wound. She speaks in Elven: 'Urdefhan... war champion Khurfel... has the green lens... please, I need to warn Quara...'",
-      "choice_a": "Help them: bandage wound and escort to safety. She tells you about Khurfel's war camp and the Emerald Fulcrum Lens. ADD 2 DICE TO JAR (20 minutes)",
+      "description": "A drow hunter from Yldaris settlement clutches an arrow wound. She speaks in Elven: 'Urdefhan... their war champion... has the green lens... please, I need to warn my people...'",
+      "choice_a": "Help them: bandage wound and escort to safety. She tells you about the urdefhan war camp and the Emerald Fulcrum Lens. ADD 2 DICE TO JAR (20 minutes)",
       "choice_b": "Ignore them: she tries to crawl toward Yldaris settlement. You miss crucial information about Floor 9 boss and fulcrum lens.",
       "skills": [
         "Diplomacy",
@@ -3165,14 +3165,14 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "If helped, drow provides intel on Khurfel (Floor 9 boss) and Emerald Lens location. Floor 9 specific. May improve Quara's disposition.",
+      "gm_notes": "If helped, drow provides intel on Khurfel (Floor 9 boss) and Emerald Lens location. Floor 9 specific. May improve Quara's disposition. If Khurfel is dead, a new war champion leads the urdefhan, and they still guard the lens.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 9
     },
     {
       "title": "Devil Trapped in Broken Summoning Circle",
-      "description": "A bearded devil is trapped in a malfunctioning summoning circle, chains sparking. 'Mortal! Free me and I'll owe you a favor! I know Urevian's contract secrets!'",
-      "choice_a": "Free them: they honor their word and whisper 'Urevian seeks Rajani souls' before vanishing. But you've made a devil ally...",
+      "description": "A bearded devil is trapped in a malfunctioning summoning circle, chains sparking. 'Mortal! Free me and I'll owe you a favor! I know my master's contract secrets!'",
+      "choice_a": "Free them: they honor their word and whisper 'The master seeks a Rajani soul' before vanishing. But you've made a devil ally...",
       "choice_b": "Leave them: they curse you in Infernal. You avoid making deals with devils.",
       "skills": [
         "Diplomacy",
@@ -3186,8 +3186,8 @@
     },
     {
       "title": "Urdefhan Warrior Trapped in Cave-In",
-      "description": "An urdefhan warrior is pinned under rocks, blood pooling. They rasp: 'Help... and I tell you... Khurfel's camp location... the Emerald Lens...'",
-      "choice_a": "Save them: free them. They honor their word, mark your map with Khurfel's war camp, then limp away. ADD 2 DICE TO JAR (20 minutes)",
+      "description": "An urdefhan warrior is pinned under rocks, blood pooling. They rasp: 'Help... and I tell you... the war camp... where it is... the Emerald Lens...'",
+      "choice_a": "Save them: free them. They honor their word, mark your map with the urdefhan war camp, then limp away. ADD 2 DICE TO JAR (20 minutes)",
       "choice_b": "Leave them: they spit blood and curse you in Aklo. You miss crucial Floor 9 intelligence.",
       "skills": [
         "Diplomacy",
@@ -3195,14 +3195,14 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "If saved, reveals Khurfel's exact location and Emerald Lens info. Floor 9 specific. Urdefhan may remember this debt.",
+      "gm_notes": "If saved, reveals Khurfel's exact location and Emerald Lens info. Floor 9 specific. Urdefhan may remember this debt. If Khurfel is dead, a new war champion leads the urdefhan, and they still guard the lens.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 9
     },
     {
-      "title": "Padli the Alcoholic Caligni Needs Help",
-      "description": "Padli, Dulac's selfish second-in-command, is drunk and lost. 'Help me back to... to the cult... Urthagul will be angry...' He's pathetic.",
-      "choice_a": "Show mercy: escort him back. He drunkenly reveals cult plans and Urthagul's location. ADD 2 DICE TO JAR (20 minutes)",
+      "title": "A Drunk Caligni Needs Help",
+      "description": "A caligni cultist, reeking of mushroom wine, is lost and weaving on its feet. 'Help me back to... to the shrine... the great gug will be angry...' It's pathetic.",
+      "choice_a": "Show mercy: escort it back. It drunkenly reveals the cult's plans and where the gug holds court. ADD 2 DICE TO JAR (20 minutes)",
       "choice_b": "Move on: let him find his own way. You preserve time.",
       "skills": [
         "Diplomacy",
@@ -3210,7 +3210,7 @@
         "Religion"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 8 specific. Padli is alcoholic hedonist. If helped, reveals Cult of Urthagul plans and Crimson Lens location.",
+      "gm_notes": "Floor 8. The caligni Cult of Urthagul has its share of hedonists (the book's best-known is Padli, the cult's second-in-command). If helped, this one reveals the cult's plans and the Crimson Lens's location.",
       "consequence": "Moral vs tactical trade-off",
       "floor": 8
     },
@@ -3247,7 +3247,7 @@
     {
       "title": "Mitflit Ambush - Negotiate or Attack",
       "description": "Mitflits pop out from hiding spots, shortbows drawn. 'Give shinies or we shoot-shoot!' They seem nervous and might flee.",
-      "choice_a": "Try to talk: Offer shiny objects (10gp worth), gain information about Boss Skrawng, but might fail and fight anyway. DC 16 Diplomacy.",
+      "choice_a": "Try to talk: Offer shiny objects (10gp worth), gain information about their boss, but might fail and fight anyway. DC 16 Diplomacy.",
       "choice_b": "Strike first: Surprise round and tactical advantage, but make noise that alerts other Mitflits nearby.",
       "skills": [
         "Diplomacy",
@@ -3255,7 +3255,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 1. Mitflits are cowardly - flee if 2+ die. Success reveals Boss Skrawng's giant maggot plan. Noise alerts 1d3 more Mitflits in 2 rounds.",
+      "gm_notes": "Floor 1. Mitflits are cowardly - flee if 2+ die. Success reveals Boss Skrawng's giant maggot plan. Noise alerts 1d3 more Mitflits in 2 rounds. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "consequence": "Combat or unfavorable deal",
       "floor": 1,
       "creatures": "1d4 Mitflits (Level -1, HP 10, AC 15 each)",
@@ -3277,7 +3277,7 @@
     {
       "title": "Morlock Scouts - Negotiate or Attack",
       "description": "Morlock scouts emerge from shadows, clubs ready. They grunt: 'Ghost Queen's domain! You pay or die!'",
-      "choice_a": "Try to talk: Offer rations/tribute, gain information about King Graulgust's forces, but might fail and fight anyway. DC 18 Diplomacy.",
+      "choice_a": "Try to talk: Offer rations/tribute, gain information about the morlock king's forces, but might fail and fight anyway. DC 18 Diplomacy.",
       "choice_b": "Strike first: Surprise round and tactical advantage, but make noise that echoes through tunnels.",
       "skills": [
         "Diplomacy",
@@ -3285,7 +3285,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 2. Morlocks have darkvision 120ft and swarm tactics. Success reveals patrol routes or trap locations. Noise alerts King Graulgust if near his chamber.",
+      "gm_notes": "Floor 2. Morlocks have darkvision 120ft and swarm tactics. Success reveals patrol routes or trap locations. Noise alerts the morlock king if near his chamber. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Combat or unfavorable deal",
       "floor": 2,
       "creatures": "1d3 Morlocks (Level 2, HP 38, AC 17 each)",
@@ -3315,7 +3315,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 2 specific. Morlocks worship Belcorra as 'Ghost Queen'. They want rations or shiny objects. Success reveals King Graulgust's location or warns about traps. Track party reputation - if you've been generous before, DC drops to 16.",
+      "gm_notes": "Floor 2 specific. Morlocks worship Belcorra as 'Ghost Queen'. They want rations or shiny objects. Success reveals King Graulgust's location or warns about traps. Track party reputation - if you've been generous before, DC drops to 16. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Diplomacy vs force trade-off",
       "floor": 2,
       "creatures": "1d3+1 Morlocks (Level 2, HP 38, AC 17 each)",
@@ -3337,7 +3337,7 @@
     {
       "title": "Ghoul Sentries - Negotiate or Attack",
       "description": "Ghouls block the passage, claws extended. One hisses: 'Serve Canker... or become flesh for golem!'",
-      "choice_a": "Try to talk: Invoke Nhimbaloth or promise offerings, gain information about Nhakazarin, but might fail and fight anyway. DC 19 Religion or Diplomacy.",
+      "choice_a": "Try to talk: Invoke Nhimbaloth or promise offerings, gain information about the high priestess, but might fail and fight anyway. DC 19 Religion or Diplomacy.",
       "choice_b": "Strike first: Surprise round and tactical advantage, but risk paralysis if they counterattack. DC 15 Fort save.",
       "skills": [
         "Diplomacy",
@@ -3345,7 +3345,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 3. Cult of Canker ghouls. Paralytic claws DC 15 Fort. Mentioning Nhimbaloth impresses them. Success reveals Temple of Canker location or warns about Aller Rosk.",
+      "gm_notes": "Floor 3. Cult of Canker ghouls. Paralytic claws DC 15 Fort. Mentioning Nhimbaloth impresses them. Success reveals Temple of Canker location or warns about Aller Rosk. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Combat or unfavorable deal",
       "floor": 3,
       "creatures": "1d3 Ghouls (Level 1, HP 20, AC 16 each)",
@@ -3375,7 +3375,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 3 specific. Cult of Canker ghouls serve Nhakazarin. They seek 'cankerous flesh' for flesh golem in Temple (C34). Mentioning Nhimbaloth impresses them (DC drops to 16). Success reveals Nhakazarin's location or warns about Aller Rosk.",
+      "gm_notes": "Floor 3 specific. Cult of Canker ghouls serve Nhakazarin. They seek 'cankerous flesh' for flesh golem in Temple (C34). Mentioning Nhimbaloth impresses them (DC drops to 16). Success reveals Nhakazarin's location or warns about Aller Rosk. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Diplomacy vs force trade-off",
       "floor": 3,
       "creatures": "1d3 Ghouls (Level 1, HP 20, AC 16 each)",
@@ -3396,8 +3396,8 @@
     },
     {
       "title": "Urdefhan Patrol - Negotiate or Attack",
-      "description": "Urdefhan warriors step forward, weapons gleaming. 'Khurfel commands this level. State your business or face judgment!'",
-      "choice_a": "Try to talk: Show strength or offer tribute, gain information about Khurfel's forces, but might fail and fight anyway. DC 20 Intimidation or Diplomacy.",
+      "description": "Urdefhan warriors step forward, weapons gleaming. 'The war champion commands this level. State your business or face judgment!'",
+      "choice_a": "Try to talk: Show strength or offer tribute, gain information about the war champion's forces, but might fail and fight anyway. DC 20 Intimidation or Diplomacy.",
       "choice_b": "Strike first: Surprise round and tactical advantage, but they have Ferocity (don't fall at 0 HP) and will fight harder.",
       "skills": [
         "Diplomacy",
@@ -3405,7 +3405,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 9. Urdefhan respect strength. Wicked Bite deals 1d8 + 1d4 evil. Success reveals Emerald Fulcrum Lens location or drow alliance details.",
+      "gm_notes": "Floor 9. Urdefhan respect strength. Wicked Bite deals 1d8 + 1d4 evil. Success reveals Emerald Fulcrum Lens location or drow alliance details. If Khurfel is dead, a new war champion leads the urdefhan, and they still guard the lens.",
       "consequence": "Combat or unfavorable deal",
       "floor": 9,
       "creatures": "1d3 Urdefhan Warriors (Level 3, HP 55, AC 19 each)",
@@ -3426,7 +3426,7 @@
     },
     {
       "title": "Urdefhan Honor Duel - Talk or Fight",
-      "description": "Urdefhan warriors step forward, weapons ready. Their leader speaks: 'You trespass in Khurfel's domain. Fight with honor, or die like cowards!'",
+      "description": "Urdefhan warriors step forward, weapons ready. Their leader speaks: 'You trespass in the war champion's domain. Fight with honor, or die like cowards!'",
       "choice_a": "Attempt negotiation: Challenge to single combat or offer tribute to avoid full combat (ADD 1-2 DICE TO JAR). DC 20 Diplomacy or Intimidation.",
       "choice_b": "Attack immediately: Surprise round, but face Ferocity (they don't fall at 0 HP). Use resources. Wicked Bite deals 1d8 + 1d4 evil damage.",
       "skills": [
@@ -3435,7 +3435,7 @@
         "Deception"
       ],
       "time_cost": "Variable based on choice",
-      "gm_notes": "Floor 9 specific. Urdefhan serve Khurfel (holds Emerald Fulcrum Lens). They respect strength and honor. Single combat option: 1v1 duel to first blood, winner's party passes safely. Success reveals Khurfel's location or warns about drow alliance.",
+      "gm_notes": "Floor 9 specific. Urdefhan serve Khurfel (holds Emerald Fulcrum Lens). They respect strength and honor. Single combat option: 1v1 duel to first blood, winner's party passes safely. Success reveals Khurfel's location or warns about drow alliance. If Khurfel is dead, a new war champion leads the urdefhan, and they still guard the lens.",
       "consequence": "Diplomacy vs force trade-off",
       "floor": 9,
       "creatures": "1d3+1 Urdefhan Warriors (Level 3, HP 55, AC 19 each)",
@@ -3594,14 +3594,14 @@
       "title": "Morlock Scavengers - Trade or Take",
       "description": "Two morlocks crouch over a pile of salvaged gear, arguing in Undercommon. They spot you and freeze. One clutches a healing potion, the other a rusted but functional crowbar. They don't attack - they're waiting to see what you do.",
       "choice_a": "Trade fairly: Offer rations or a trinket. They accept eagerly, hand over the potion and crowbar, and scurry off. Takes 10 minutes of negotiation (ADD 1 DIE TO JAR). DC 16 Diplomacy.",
-      "choice_b": "Intimidate them: Scare them into dropping everything and fleeing. DC 18 Intimidation. Takes 1 action. If failed, they shriek and flee - alerting King Graulgust's pack (next encounter is +2 morlocks).",
+      "choice_b": "Intimidate them: Scare them into dropping everything and fleeing. DC 18 Intimidation. Takes 1 action. If failed, they shriek and flee - alerting the morlock king's pack (next encounter is +2 morlocks).",
       "choice_c": "Let them go: Wave them off. No time cost (NO DICE). They remember your mercy - next morlock encounter on this floor, morlocks hesitate 1 round before attacking.",
       "skills": [
         "Diplomacy",
         "Intimidation"
       ],
       "time_cost": "10 min vs 1 action vs 0",
-      "gm_notes": "Floor 2 specific. Morlocks worship Belcorra as 'Ghost Queen'. These two are low-ranking scavengers, not warriors. Trading builds goodwill. Intimidation risks alerting Graulgust. Mercy has delayed tactical benefit.",
+      "gm_notes": "Floor 2 specific. Morlocks worship Belcorra as 'Ghost Queen'. These two are low-ranking scavengers, not warriors. Trading builds goodwill. Intimidation risks alerting Graulgust. Mercy has delayed tactical benefit. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Resources now vs stealth vs future advantage",
       "floor": 2,
       "creatures": "2 Morlocks (Level 2, HP 38, AC 17 each)",
@@ -3639,16 +3639,16 @@
     },
     {
       "title": "Morlock Prisoner - Free or Ignore",
-      "description": "A morlock is chained to the wall, beaten and starving. It whimpers when it sees you. Scratched into the wall beside it: 'TRAITOR TO GHOST QUEEN.' This morlock tried to leave Graulgust's pack.",
-      "choice_a": "Free the morlock: DC 16 Thievery to pick the manacles (5 minutes, ADD 1 DIE). The morlock is grateful - it knows a safe route that steers clear of Graulgust's throne room. Guides you safely, then flees.",
-      "choice_b": "Interrogate first, then free: 15 minutes (ADD 2 DICE TO JAR). DC 17 Diplomacy. Learn Graulgust's patrol patterns AND his safe route. Morlock also reveals a hidden cache of 50gp worth of salvage.",
+      "description": "A morlock is chained to the wall, beaten and starving. It whimpers when it sees you. Scratched into the wall beside it: 'TRAITOR TO GHOST QUEEN.' This morlock tried to leave the king's pack.",
+      "choice_a": "Free the morlock: DC 16 Thievery to pick the manacles (5 minutes, ADD 1 DIE). The morlock is grateful - it knows a safe route that steers clear of the king's throne room. Guides you safely, then flees.",
+      "choice_b": "Interrogate first, then free: 15 minutes (ADD 2 DICE TO JAR). DC 17 Diplomacy. Learn the king's patrol patterns AND his safe route. Morlock also reveals a hidden cache of 50gp worth of salvage.",
       "choice_c": "Leave it: No time cost (NO DICE). The morlock's cries might attract attention - 25% chance next encounter on this floor includes +1 morlock investigating the noise.",
       "skills": [
         "Thievery",
         "Diplomacy"
       ],
       "time_cost": "5 min vs 15 min vs 0",
-      "gm_notes": "Floor 2 specific. This morlock, Grikk, defied Graulgust by hoarding food. Graulgust made an example of him. If freed, Grikk is genuinely helpful - he hates Graulgust. His safe route bypasses 1 encounter. Leaving him creates guilt AND potential noise problem.",
+      "gm_notes": "Floor 2 specific. This morlock, Grikk, defied Graulgust by hoarding food. Graulgust made an example of him. If freed, Grikk is genuinely helpful - he hates Graulgust. His safe route bypasses 1 encounter. Leaving him creates guilt AND potential noise problem. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Quick help vs deep intel vs risk of noise",
       "floor": 2,
       "creatures": "1 Morlock (Level 2, HP 38, AC 17 - currently at 12 HP, unarmed)",
@@ -3668,9 +3668,9 @@
       }
     },
     {
-      "title": "Graulgust's Offering Bowl - Poison or Bless",
-      "description": "A stone bowl sits at a junction, filled with rotting meat - offerings to King Graulgust from his subjects. Morlocks pass by regularly to add to it. You could poison it, bless it to weaken the undead energy, or use it as bait.",
-      "choice_a": "Poison the offerings: DC 17 Crafting or Nature. Takes 5 minutes (ADD 1 DIE). When Graulgust eats, he becomes sickened 2 for 1 hour. Weakens the boss encounter significantly.",
+      "title": "The Morlock King's Offering Bowl - Poison or Bless",
+      "description": "A stone bowl sits at a junction, filled with rotting meat - offerings to the morlock king from his subjects. Morlocks pass by regularly to add to it. You could poison it, bless it to weaken the undead energy, or use it as bait.",
+      "choice_a": "Poison the offerings: DC 17 Crafting or Nature. Takes 5 minutes (ADD 1 DIE). When the king eats, he becomes sickened 2 for 1 hour. Weakens the boss encounter significantly.",
       "choice_b": "Bless the bowl: DC 18 Religion. Takes 10 minutes (ADD 1 DIE). Disrupts the necromantic 'Ghost Queen' connection. All morlocks on this floor lose their fanatical morale - they flee at half HP instead of fighting to the death.",
       "choice_c": "Use as bait: Set an ambush here. Takes 20 minutes waiting (ADD 2 DICE). Next morlock to arrive can be captured for interrogation or eliminated quietly.",
       "skills": [
@@ -3679,7 +3679,7 @@
         "Nature"
       ],
       "time_cost": "5 min vs 10 min vs 20 min",
-      "gm_notes": "Floor 2 specific. Graulgust demands tribute from all morlocks. The bowl is checked every hour. Poisoning directly weakens the boss. Blessing breaks the Ghost Queen hold - morlocks become cowardly again. Ambush gives intel but costs the most time.",
+      "gm_notes": "Floor 2 specific. Graulgust demands tribute from all morlocks. The bowl is checked every hour. Poisoning directly weakens the boss. Blessing breaks the Ghost Queen hold - morlocks become cowardly again. Ambush gives intel but costs the most time. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Weaken boss vs break morale vs gain intel",
       "floor": 2
     },
@@ -3732,7 +3732,7 @@
     {
       "title": "Morlock Sentry - Bribe or Ambush",
       "description": "A lone morlock sentry guards a narrow passage, clutching a crude horn. If it blows the horn, every morlock on this floor will know you're here. It eyes you warily but hasn't raised the alarm yet.",
-      "choice_a": "Bribe with food: DC 15 Diplomacy. Offer rations. The morlock is hungry - Graulgust takes the best food. It accepts and 'looks the other way' for 10 minutes. Takes 5 minutes (ADD 1 DIE).",
+      "choice_a": "Bribe with food: DC 15 Diplomacy. Offer rations. The morlock is hungry - the king takes the best food. It accepts and 'looks the other way' for 10 minutes. Takes 5 minutes (ADD 1 DIE).",
       "choice_b": "Silent takedown: DC 19 Stealth + DC 17 Athletics. Rush and grapple before it can blow the horn. If Stealth fails, it blows the horn - all morlock encounters on this floor gain +1 morlock. If Athletics fails, it escapes and blows the horn while running.",
       "choice_c": "Retreat and find another path: 20 minutes (ADD 2 DICE TO JAR). Guaranteed safe. The sentry never knows you were here.",
       "skills": [
@@ -3741,7 +3741,7 @@
         "Athletics"
       ],
       "time_cost": "5 min vs 1 round vs 20 min",
-      "gm_notes": "Floor 2 specific. The horn alert is SERIOUS - it adds +1 morlock to every remaining encounter on this floor. The bribe is cheap and effective. Silent takedown is high-risk high-reward. Retreating is safe but costly. Morlock sentries rotate every 2 hours.",
+      "gm_notes": "Floor 2 specific. The horn alert is SERIOUS - it adds +1 morlock to every remaining encounter on this floor. The bribe is cheap and effective. Silent takedown is high-risk high-reward. Retreating is safe but costly. Morlock sentries rotate every 2 hours. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Cheap bribe vs risky silence vs expensive safety",
       "floor": 2,
       "creatures": "1 Morlock Sentry (Level 2, HP 38, AC 17)",
@@ -3763,16 +3763,16 @@
     },
     {
       "title": "Morlock Graffiti - Decode or Ignore",
-      "description": "Fresh morlock scratches cover the walls here - crude drawings of a crowned figure (Graulgust), a ghostly woman (Belcorra), and what looks like a map with X marks. This is morlock intelligence, scratched in their own pictographic language.",
-      "choice_a": "Decode the pictographs: 20 minutes (ADD 2 DICE TO JAR). DC 17 Society or DC 19 Survival. Learn locations of 3 morlock caches on this floor (50gp total) AND Graulgust's throne room location. Invaluable tactical intel.",
-      "choice_b": "Quick sketch and move on: 5 minutes (ADD 1 DIE TO JAR). DC 15 Society. Copy the drawings to study later. Gain partial intel - learn Graulgust's throne room location only.",
+      "description": "Fresh morlock scratches cover the walls here - crude drawings of a crowned figure (the morlock king), a ghostly woman (Belcorra), and what looks like a map with X marks. This is morlock intelligence, scratched in their own pictographic language.",
+      "choice_a": "Decode the pictographs: 20 minutes (ADD 2 DICE TO JAR). DC 17 Society or DC 19 Survival. Learn locations of 3 morlock caches on this floor (50gp total) AND the king's throne room location. Invaluable tactical intel.",
+      "choice_b": "Quick sketch and move on: 5 minutes (ADD 1 DIE TO JAR). DC 15 Society. Copy the drawings to study later. Gain partial intel - learn the king's throne room location only.",
       "choice_c": "Ignore it: No time cost (NO DICE). It's just morlock scratches. You press on without the intel.",
       "skills": [
         "Society",
         "Survival"
       ],
       "time_cost": "20 min vs 5 min vs 0",
-      "gm_notes": "Floor 2 specific. Morlocks are smarter than they look - Graulgust has organized them with a crude communication system. The X marks are real caches where morlocks stash stolen goods. The throne room location lets players plan their approach to the boss. Quick sketch is the practical compromise.",
+      "gm_notes": "Floor 2 specific. Morlocks are smarter than they look - Graulgust has organized them with a crude communication system. The X marks are real caches where morlocks stash stolen goods. The throne room location lets players plan their approach to the boss. Quick sketch is the practical compromise. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Full intel vs partial intel vs nothing",
       "floor": 2
     },
@@ -3788,7 +3788,7 @@
         "Stealth"
       ],
       "time_cost": "10 min vs 15 min vs 20 min",
-      "gm_notes": "Floor 2 specific. Graulgust has his morlocks setting ambushes throughout the floor. This one is unmanned - the morlocks rotate positions. Disarming is safe. Reversing is hilarious and effective. Waiting commits you to combat but with massive advantage. All three are good - it's about what resources you want to spend.",
+      "gm_notes": "Floor 2 specific. Graulgust has his morlocks setting ambushes throughout the floor. This one is unmanned - the morlocks rotate positions. Disarming is safe. Reversing is hilarious and effective. Waiting commits you to combat but with massive advantage. All three are good - it's about what resources you want to spend. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Safe passage vs trap reversal vs guaranteed ambush",
       "floor": 2,
       "creatures": "1d3 Morlocks (Level 2, HP 38, AC 17 each)",
@@ -3810,15 +3810,15 @@
     {
       "title": "Morlock Wounded - Heal or Interrogate",
       "description": "A morlock lies bleeding against the wall, badly wounded from a fight with something else - claw marks suggest ghouls from Floor 3 came up. It's dying. It looks at you with desperate, animal eyes.",
-      "choice_a": "Heal it: DC 15 Medicine. Takes 10 minutes (ADD 1 DIE). The morlock is shocked by your kindness. It tells you about the ghoul incursions from below - Floor 3 ghouls are raiding for 'cankerous flesh.' Warns you about Nhakazarin. Gives you a crude bone charm (+1 to Diplomacy with morlocks on this floor).",
-      "choice_b": "Interrogate before it dies: DC 16 Intimidation. Takes 5 minutes (ADD 1 DIE). It gasps out that Graulgust is planning a 'great raid' on Floor 3 soon. If you time it right, you could let the morlocks and ghouls fight each other. Dies after talking.",
+      "choice_a": "Heal it: DC 15 Medicine. Takes 10 minutes (ADD 1 DIE). The morlock is shocked by your kindness. It tells you about the ghoul incursions from below - Floor 3 ghouls are raiding for 'cankerous flesh.' Warns you about the cult's high priestess. Gives you a crude bone charm (+1 to Diplomacy with morlocks on this floor).",
+      "choice_b": "Interrogate before it dies: DC 16 Intimidation. Takes 5 minutes (ADD 1 DIE). It gasps out that the morlock king is planning a 'great raid' on Floor 3 soon. If you time it right, you could let the morlocks and ghouls fight each other. Dies after talking.",
       "choice_c": "Put it out of its misery: 1 action (NO DICE). Quick and merciful. No information gained. No moral weight on the party.",
       "skills": [
         "Medicine",
         "Intimidation"
       ],
       "time_cost": "10 min vs 5 min vs 1 action",
-      "gm_notes": "Floor 2 specific. The ghoul raids are real - Cult of the Canker sends ghouls up to grab morlocks for flesh golem parts. This morlock was a victim. Healing it gives lore about Floor 3 threats. Interrogation reveals the morlock-ghoul war timing. Mercy kill is the 'no info' option. The bone charm is a nice social tool for remaining morlock encounters.",
+      "gm_notes": "Floor 2 specific. The ghoul raids are real - Cult of the Canker sends ghouls up to grab morlocks for flesh golem parts. This morlock was a victim. Healing it gives lore about Floor 3 threats. Interrogation reveals the morlock-ghoul war timing. Mercy kill is the 'no info' option. The bone charm is a nice social tool for remaining morlock encounters. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Compassion + lore vs intel about faction war vs nothing",
       "floor": 2,
       "creatures": "1 Morlock (Level 2, HP 38, AC 17 - currently at 4 HP, dying)",
@@ -3839,7 +3839,7 @@
     {
       "title": "Ghost Queen Mural - Deface or Preserve",
       "description": "A large mural depicts Belcorra as the 'Ghost Queen' - painted by morlocks in crude but eerily accurate detail. She floats above kneeling morlocks, hands outstretched. The paint is fresh. Defacing it would be a powerful symbolic blow, but preserving it could teach you about Belcorra's ghost form.",
-      "choice_a": "Deface the mural: 5 minutes (ADD 1 DIE). No check needed. Morlock morale drops - next morlock encounter, they fight with -1 to attack rolls (shaken by the desecration). But Graulgust will be ENRAGED - his encounter gains +2 to attack rolls.",
+      "choice_a": "Deface the mural: 5 minutes (ADD 1 DIE). No check needed. Morlock morale drops - next morlock encounter, they fight with -1 to attack rolls (shaken by the desecration). But the morlock king will be ENRAGED - his encounter gains +2 to attack rolls.",
       "choice_b": "Study the mural: 15 minutes (ADD 2 DICE TO JAR). DC 18 Occultism or Religion. The mural is drawn from life - the morlocks have seen her. Gain +2 to Recall Knowledge about Belcorra for the rest of the campaign, and notice the faint seven-fingered handprint painted behind her: the mark of Nhimbaloth.",
       "choice_c": "Leave it: No time cost (NO DICE). The mural stays. Morlocks remain inspired. No benefit, no risk.",
       "skills": [
@@ -3847,7 +3847,7 @@
         "Religion"
       ],
       "time_cost": "5 min vs 15 min vs 0",
-      "gm_notes": "Floor 2 specific. The morlocks have glimpsed Belcorra's ghost and painted her accurately. Defacing weakens the rank and file but enrages Graulgust, who never lets anyone say her name. The seven-fingered hand foreshadows the altar in D13 and the Empty Vault.",
+      "gm_notes": "Floor 2 specific. The morlocks have glimpsed Belcorra's ghost and painted her accurately. Defacing weakens the rank and file but enrages Graulgust, who never lets anyone say her name. The seven-fingered hand foreshadows the altar in D13 and the Empty Vault. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Weaken troops but enrage boss vs gain lore vs nothing",
       "floor": 2
     },
@@ -3856,13 +3856,13 @@
       "description": "You find a small alcove where morlock young huddle together, mewling. They're too small to fight. A morlock mother watches from the shadows, terrified but ready to die defending them. She holds a crude knife.",
       "choice_a": "Show mercy and leave: 1 action (NO DICE). The mother morlock is stunned. She whispers a warning: 'Big ones... ahead... many.' You learn the next encounter has +2 extra morlocks than normal. She lets you pass safely.",
       "choice_b": "Offer food and protection: DC 15 Diplomacy. Takes 10 minutes (ADD 1 DIE). The mother becomes an unlikely ally - she knows a safe path that bypasses the next 2 encounters entirely. She guides you, then returns to her pups.",
-      "choice_c": "Use them as leverage against Graulgust: DC 19 Intimidation. Takes 5 minutes (ADD 1 DIE). Threaten to harm the pups unless Graulgust grants safe passage. If successful, Graulgust is FURIOUS but complies - you pass through his territory uncontested. If failed, every morlock on the floor attacks with +2 to damage (protective rage).",
+      "choice_c": "Use them as leverage against the morlock king: DC 19 Intimidation. Takes 5 minutes (ADD 1 DIE). Threaten to harm the pups unless the king grants safe passage. If successful, the king is FURIOUS but complies - you pass through his territory uncontested. If failed, every morlock on the floor attacks with +2 to damage (protective rage).",
       "skills": [
         "Diplomacy",
         "Intimidation"
       ],
       "time_cost": "1 action vs 10 min vs 5 min",
-      "gm_notes": "Floor 2 specific. This is a MORAL dilemma with real tactical weight. Mercy gives intel. Kindness gives a guide. Leverage is powerful but risky and morally dark. Let the party debate - this reveals character. The mother morlock is named Skree. If helped, she appears in future Floor 2 visits as a friendly contact.",
+      "gm_notes": "Floor 2 specific. This is a MORAL dilemma with real tactical weight. Mercy gives intel. Kindness gives a guide. Leverage is powerful but risky and morally dark. Let the party debate - this reveals character. The mother morlock is named Skree. If helped, she appears in future Floor 2 visits as a friendly contact. If Graulgust is dead, his strongest morlock has taken the throne and the title of king.",
       "consequence": "Mercy + intel vs kindness + guide vs dark leverage",
       "floor": 2,
       "creatures": "1 Morlock Mother (Level 2, HP 38, AC 17 - won't fight unless pups threatened)",
@@ -3913,20 +3913,20 @@
       }
     },
     {
-      "title": "Augrael the Outcast - Ally or Avoid",
-      "description": "A ghoulish morlock sits alone in a reading nook, carefully turning pages of a history book. This is Augrael - rejected by both morlocks and ghouls. It looks up with intelligent, sad eyes. 'You're not here to eat me, are you? I just want to read.'",
-      "choice_a": "Befriend Augrael: DC 14 Diplomacy (easy - he's desperate for company). Takes 15 minutes (ADD 2 DICE). Augrael becomes a recurring ally. He knows every room on this floor, warns you about traps, and tells you Nhakazarin's daily routine. He asks only that you don't destroy the library.",
-      "choice_b": "Quick exchange: DC 15 Diplomacy. Takes 5 minutes (ADD 1 DIE). Augrael tells you the safest path to the Scriptorium (C36) and warns about the web lurker nest. Less detail than full friendship but faster.",
-      "choice_c": "Leave him alone: No time cost (NO DICE). Augrael watches you go with disappointment. No benefit, but no risk either. He won't alert anyone - he has no loyalty to the Cult of the Canker.",
+      "title": "The Outcast Ghoul - Ally or Avoid",
+      "description": "A ghoul sits alone in a reading nook, carefully turning the pages of a history book. It wears no cult robe, and its claws are trimmed short. It looks up with intelligent, sad eyes. 'You're not here to eat me, are you? The cult won't have me. I just want to read.'",
+      "choice_a": "Befriend it: DC 14 Diplomacy (easy - it's desperate for company). Takes 15 minutes (ADD 2 DICE). It becomes a recurring ally: it knows this floor's aisles, warns you about traps, and tells you the high priestess's daily routine. It asks only that you don't burn the library.",
+      "choice_b": "Quick exchange: DC 15 Diplomacy. Takes 5 minutes (ADD 1 DIE). It tells you the safest path through the stacks and warns about the web lurker nest. Less detail than full friendship but faster.",
+      "choice_c": "Leave it alone: No time cost (NO DICE). It watches you go with disappointment. No benefit, but no risk either. It won't alert anyone - it has no loyalty to the Cult of the Canker.",
       "skills": [
         "Diplomacy",
         "Society"
       ],
       "time_cost": "15 min vs 5 min vs 0",
-      "gm_notes": "Floor 3 specific. Augrael is a GREAT recurring NPC - a ghoulish morlock who survived the ghoul-morlock war but contracted ghoul fever. Rejected by both groups. Tranquil personality, only wants to read and eat undead flesh (not living). Treat like a biracial person with nowhere to belong. Befriending him is one of the best investments on this floor. He knows EVERYTHING about the library layout.",
+      "gm_notes": "Floor 3. A ghoul the Cult of the Canker drove out, maybe for refusing to eat the living, maybe for reading the wrong books. The book has a similar loner, Augrael the ghoulish morlock; if your party has met or killed him, this is another outcast. Tranquil, only wants to read and eat the long dead. Befriending it is one of the best investments on this floor.",
       "consequence": "Major ally investment vs quick intel vs nothing",
       "floor": 3,
-      "creatures": "1 Augrael (Ghoulish Morlock, Level 2, HP 30, AC 16 - non-hostile)",
+      "creatures": "1 Outcast Ghoul (Level 1, HP 20, AC 16 - non-hostile)",
       "creature_reference": {
         "Ghoul": {
           "source": "creatures.json",
@@ -3936,29 +3936,18 @@
           "ac": 16,
           "key_abilities": [
             "Paralytic claws: DC 15 Fort",
-            "Ghoul fever: DC 15 Fort"
-          ]
-        },
-        "Morlock": {
-          "source": "creatures.json",
-          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=731",
-          "level": 2,
-          "hp": 38,
-          "ac": 17,
-          "key_abilities": [
-            "Swarming Stance",
-            "Sneak Attack 1d6",
-            "Darkvision 120ft"
+            "Ghoul fever: DC 15 Fort",
+            "Non-hostile unless attacked"
           ]
         }
       }
     },
     {
       "title": "Flesh Golem Parts - Destroy or Scatter",
-      "description": "You find a ghoul carrying a sack of 'cankerous flesh' - morlock body parts destined for the flesh golem in the Temple of the Canker (C34). The ghoul hasn't seen you yet. The sack is heavy and slowing it down.",
+      "description": "You find a ghoul carrying a sack of 'cankerous flesh' - morlock body parts destined for the cult's flesh golem in their temple. The ghoul hasn't seen you yet. The sack is heavy and slowing it down.",
       "choice_a": "Destroy the flesh: Kill the ghoul (1 Ghoul, Level 1, HP 20, AC 16) and burn the sack. DC 15 Survival to start a fire. Takes 10 minutes total (ADD 1 DIE). The flesh golem loses 10 HP permanently (parts can't be replaced easily). Smoke might attract attention.",
       "choice_b": "Scatter the parts: DC 16 Stealth to sneak up, cut the sack, and scatter the flesh. The ghoul spends 30 minutes collecting it - one fewer ghoul in the next encounter on this floor. No combat, takes 2 actions.",
-      "choice_c": "Follow the ghoul: DC 17 Stealth. Takes 15 minutes (ADD 2 DICE). The ghoul leads you directly to the Temple of the Canker (C34) - you learn the exact route and see the flesh golem's current state. Invaluable recon.",
+      "choice_c": "Follow the ghoul: DC 17 Stealth. Takes 15 minutes (ADD 2 DICE). You trail it until it meets a second ghoul and stops to gossip: you learn the route the cult uses to its temple and how close the flesh golem is to finished. You turn back before the temple doors.",
       "skills": [
         "Stealth",
         "Survival"
@@ -3987,7 +3976,7 @@
       "title": "Ghoul Theological Debate - Intervene or Exploit",
       "description": "Two ghoul librarians argue loudly about Nhimbaloth doctrine. One insists 'The Empty Death demands we PRESERVE knowledge!' The other snarls 'Knowledge is FLESH - we must CONSUME to understand!' They're about to come to blows. Neither has noticed you.",
       "choice_a": "Side with the preserver: DC 17 Religion or Deception. Takes 5 minutes (ADD 1 DIE). The 'preserver' ghoul is grateful and gives you access to a restricted section - gain 1 random scroll (GM picks appropriate level) and a map of this floor's trap locations.",
-      "choice_b": "Side with the consumer: DC 17 Intimidation or Deception. Takes 5 minutes (ADD 1 DIE). The 'consumer' ghoul respects your ruthlessness and tells you where Nhakazarin keeps her personal stash - 75gp worth of gems hidden behind a loose stone in C34.",
+      "choice_b": "Side with the consumer: DC 17 Intimidation or Deception. Takes 5 minutes (ADD 1 DIE). The 'consumer' ghoul respects your ruthlessness and tells you where the high priestess keeps her personal stash - 75gp worth of gems hidden behind a loose stone in the cult's temple.",
       "choice_c": "Let them fight: No time cost (NO DICE). Watch from hiding. They tear each other apart - one dies, the other is badly wounded (reduced to 5 HP). One fewer ghoul in future encounters. But the survivor is now hostile to ALL outsiders.",
       "skills": [
         "Religion",
@@ -3995,7 +3984,7 @@
         "Intimidation"
       ],
       "time_cost": "5 min vs 5 min vs 0",
-      "gm_notes": "Floor 3 specific. The ghoul librarians have genuine theological disagreements about Nhimbaloth. This is darkly funny - undead scholars arguing about the nature of knowledge. Both sides offer real rewards. Letting them fight is the 'free' option but removes a potential ally. The preserver's map is very useful. The consumer's gem stash is nice loot.",
+      "gm_notes": "Floor 3 specific. The ghoul librarians have genuine theological disagreements about Nhimbaloth. This is darkly funny - undead scholars arguing about the nature of knowledge. Both sides offer real rewards. Letting them fight is the 'free' option but removes a potential ally. The preserver's map is very useful. The consumer's gem stash is nice loot. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Scroll + map vs treasure location vs free enemy removal",
       "floor": 3,
       "creatures": "2 Ghouls (Level 1, HP 20, AC 16 each)",
@@ -4016,10 +4005,10 @@
     },
     {
       "title": "Zebub Spy - Capture or Bargain",
-      "description": "A zebub - a devil wasp the size of a cat - buzzes near the ceiling, watching you with compound eyes. It's a spy from Floor 7, recording everything it sees. It speaks in Infernal: 'Interesting... Urevian will want to know about you.'",
-      "choice_a": "Capture it: DC 19 Athletics or Acrobatics to grab it. Takes 2 rounds. The zebub has recorded the last 10 minutes of your exploration - you can extract those memories (DC 16 Arcana) to see what IT has seen, including ghoul patrol routes and hidden doors. But capturing a devil's spy might anger Urevian on Floor 7.",
-      "choice_b": "Bargain with it: DC 17 Diplomacy or Deception. Takes 10 minutes (ADD 1 DIE). Offer information about the ghouls in exchange for information about Floor 7. The zebub tells you about Urevian's contract and the prison layout. Devils respect deals.",
-      "choice_c": "Kill it: Combat with 1 Zebub (Level 3, HP 30, AC 20). Quick fight but it has resistances (physical 5) and fire immunity. If killed, Urevian loses a spy - he won't know you're coming. But you gain no intel.",
+      "description": "A zebub - a devil wasp the size of a cat - buzzes near the ceiling, watching you with compound eyes. It's a spy from Floor 7, recording everything it sees. It speaks in Infernal: 'Interesting... The master will want to know about you.'",
+      "choice_a": "Capture it: DC 19 Athletics or Acrobatics to grab it. Takes 2 rounds. The zebub has recorded the last 10 minutes of your exploration - you can extract those memories (DC 16 Arcana) to see what IT has seen, including ghoul patrol routes and hidden doors. But capturing a devil's spy might anger the devils on Floor 7.",
+      "choice_b": "Bargain with it: DC 17 Diplomacy or Deception. Takes 10 minutes (ADD 1 DIE). Offer information about the ghouls in exchange for information about Floor 7. The zebub tells you about the contract devil's deal and the prison layout. Devils respect deals.",
+      "choice_c": "Kill it: Combat with 1 Zebub (Level 3, HP 30, AC 20). Quick fight but it has resistances (physical 5) and fire immunity. If killed, the devils lose a spy - they won't know you're coming. But you gain no intel.",
       "skills": [
         "Athletics",
         "Arcana",
@@ -4050,8 +4039,8 @@
     },
     {
       "title": "Ghoul Librarian's Request - Help or Refuse",
-      "description": "A ghoul librarian approaches you cautiously, hands raised. 'Wait - don't attack. I need help. A book has fallen into the web lurker nest and I can't retrieve it. It's 'Hymns of the Empty Shore' - Belcorra's annotated book of Nhimbaloth hymns. Help me get it and I'll let you read it.'",
-      "choice_a": "Help retrieve the book: Enter the web lurker nest. DC 18 Stealth to avoid the lurkers, or fight 1 Web Lurker (Level 3, HP 45, AC 19). Takes 15 minutes (ADD 2 DICE). Gain access to 'Hymns of the Empty Shore', annotated in Belcorra's hand. +2 to Recall Knowledge about Nhimbaloth for the rest of the campaign.",
+      "description": "A ghoul librarian approaches you cautiously, hands raised. 'Wait - don't attack. I need help. A book has fallen into the web lurker nest and I can't retrieve it. It's a book of Nhimbaloth hymns, annotated in Belcorra's own hand. Help me get it and I'll let you read it.'",
+      "choice_a": "Help retrieve the book: Enter the web lurker nest. DC 18 Stealth to avoid the lurkers, or fight 1 Web Lurker (Level 3, HP 45, AC 19). Takes 15 minutes (ADD 2 DICE). Gain access to the hymnal, annotated in Belcorra's hand. +2 to Recall Knowledge about Nhimbaloth for the rest of the campaign.",
       "choice_b": "Demand the book as payment: DC 17 Intimidation. The ghoul agrees but is resentful - it retrieves the book itself (taking 30 minutes) and hands it over. You get the book (ADD 3 DICE for waiting) but the ghoul warns other ghouls about you (+1 ghoul in next encounter).",
       "choice_c": "Refuse: No time cost (NO DICE). The ghoul shrugs and shuffles away. You miss the Nhimbaloth lore. The book remains in the web lurker nest.",
       "skills": [
@@ -4112,16 +4101,16 @@
     },
     {
       "title": "Ghoul Courier - Intercept or Follow",
-      "description": "A ghoul rushes past carrying a sealed scroll tube, muttering 'Nhakazarin demands this immediately... the ritual cannot wait...' It's heading toward the Temple of the Canker (C34). The scroll might contain ritual instructions or intelligence.",
-      "choice_a": "Intercept the courier: DC 17 Athletics to tackle, or DC 18 Stealth to snatch the tube. Takes 1 round. The scroll contains Nhakazarin's ritual notes - learn that the flesh golem needs 3 more 'donations' before completion. Gain +2 to checks against the golem. But the ghoul escapes and alerts Nhakazarin that someone stole her notes.",
-      "choice_b": "Follow to the Temple: DC 17 Stealth. Takes 15 minutes (ADD 2 DICE). The ghoul leads you to C34. You see the Temple layout, the golem's current state, and Nhakazarin's defenses. Complete recon of the boss area.",
+      "description": "A ghoul rushes past carrying a sealed scroll tube, muttering 'The high priestess demands this immediately... the ritual cannot wait...' The scroll might contain ritual instructions or intelligence.",
+      "choice_a": "Intercept the courier: DC 17 Athletics to tackle, or DC 18 Stealth to snatch the tube. Takes 1 round. The scroll holds the high priestess's ritual notes - learn that the flesh golem needs 3 more 'donations' before completion. Gain +2 to checks against the golem. But the ghoul escapes and warns the cult that someone stole her notes.",
+      "choice_b": "Follow it: DC 17 Stealth. Takes 15 minutes (ADD 2 DICE). You trail it to a checkpoint where it hands the tube to a robed cultist and stops to complain: you learn how the cult guards its temple and how close the golem is. You slip away before anyone turns back.",
       "choice_c": "Let it pass: No time cost (NO DICE). The ritual progresses. The golem gets closer to completion. But you remain undetected.",
       "skills": [
         "Athletics",
         "Stealth"
       ],
       "time_cost": "1 round vs 15 min vs 0",
-      "gm_notes": "Floor 3 specific. The courier is delivering ritual components to Nhakazarin. Intercepting gives mechanical advantage against the golem but alerts the boss. Following gives complete recon - arguably more valuable. Letting it pass maintains stealth but the golem gets stronger. The '3 more donations' detail is a timer - players could try to prevent those donations.",
+      "gm_notes": "Floor 3 specific. The courier is carrying ritual notes to the cult's leader in the Temple of the Canker (C34). Intercepting gives a mechanical edge against the golem but alerts the cult. Following gives recon without walking the party into the temple. Letting it pass keeps stealth but the golem gets closer to done. The '3 more donations' detail is a timer - players could try to prevent those donations. If Nhakazarin is dead, the cult's eldest ghoul has taken up her title and her work.",
       "consequence": "Golem intel + alert boss vs full recon vs maintain stealth",
       "floor": 3,
       "creatures": "1 Ghoul Courier (Level 1, HP 20, AC 16)",
@@ -4170,32 +4159,41 @@
       }
     },
     {
-      "title": "Voidglutton Warning Signs - Prepare or Flee",
-      "description": "The air grows cold. Reality flickers. A faint, hungry presence presses against your minds. DC 15 Occultism or Religion to recognize the signs: the Voidglutton is nearby. This Level 8 EXTREME creature is twice your level. It's the only entity on the upper floors that can communicate with Belcorra.",
-      "choice_a": "Prepare defenses: 15 minutes (ADD 2 DICE TO JAR). DC 18 Occultism. Set up protective wards. If the Voidglutton appears, party gets +2 to Will saves against its abilities for the first 3 rounds. Might be the difference between survival and TPK.",
-      "choice_b": "Retreat immediately: 10 minutes (ADD 1 DIE - moving quickly through explored territory). Fall back to a defensible position. The Voidglutton doesn't pursue beyond its territory. Safe but you lose progress and must re-approach later.",
-      "choice_c": "Press forward carefully: DC 19 Stealth (group check). No time cost (NO DICE). Try to pass through the Voidglutton's territory without attracting its attention. If failed, the Voidglutton appears - EXTREME encounter with no preparation.",
+      "title": "Warning Signs - Prepare or Flee",
+      "description": "The air grows cold. Every light flickers. A faint, hungry presence presses against your minds. DC 15 Occultism or Religion to recognize the signs: the eyes of the Empty Death are gathering - wisps that feed on fear, and something bigger among them.",
+      "choice_a": "Prepare defenses: 15 minutes (ADD 2 DICE TO JAR). DC 18 Occultism. Set up protective wards. If the wisps attack, the party gets +2 to Will saves against fear for the first 3 rounds.",
+      "choice_b": "Retreat immediately: 10 minutes (ADD 1 DIE - moving quickly through explored territory). Fall back to a defensible position. The wisps don't follow far from where they feed.",
+      "choice_c": "Press forward carefully: DC 19 Stealth (group check). No time cost (NO DICE). If failed, a Will-o'-Wisp and 1d2 Flickerwisps attack - a Severe fight with no preparation.",
       "skills": [
         "Occultism",
         "Religion",
         "Stealth"
       ],
       "time_cost": "15 min vs 10 min vs 0",
-      "gm_notes": "Floor 4 specific. The Voidglutton is a Level 8 EXTREME encounter - it can TPK the party. The AP doesn't stress this enough. It's the only entity on upper floors that communicates with Belcorra. Preparing defenses is the smart play if you plan to fight. Retreating is the safe play. Sneaking through is high-risk - failure means an unprepared EXTREME encounter. WARN PLAYERS about the danger level. This should feel terrifying.",
-      "consequence": "Prepare for EXTREME fight vs safe retreat vs gamble on stealth",
+      "gm_notes": "Floor 4. Wisps gather wherever fear runs thick on this level (the bound bartender's cell, the shrine to Nhimbaloth). The will-o'-wisp is level 6: a Severe fight for a party new to this floor. Warn the players. The Voidglutton itself never leaves Belcorra's suite (D20): don't use this event to bring it out. If it still lives, part of the dread the party feels is its appetite reaching through the walls.",
+      "consequence": "Prepare for a hard fight vs safe retreat vs gamble on stealth",
       "floor": 4,
-      "creatures": "1 Voidglutton (Level 8, HP 90, AC 26 - EXTREME ENCOUNTER)",
+      "creatures": "1 Will-O'-Wisp and 1d2 Flickerwisps (if the party presses on and fails)",
       "creature_reference": {
-        "Voidglutton": {
+        "Will-O'-Wisp": {
           "source": "creatures.json",
-          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=1041",
-          "level": 8,
-          "hp": 90,
-          "ac": 30,
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=3240",
+          "level": 6,
+          "hp": 50,
+          "ac": 27,
           "key_abilities": [
-            "EXTREME encounter - twice party level",
-            "Communicates with Belcorra",
-            "Void abilities"
+            "Feed on fear",
+            "Goes invisible"
+          ]
+        },
+        "Flickerwisp": {
+          "source": "creatures.json",
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=1036",
+          "level": 2,
+          "hp": 18,
+          "ac": 20,
+          "key_abilities": [
+            "Consume confusion"
           ]
         }
       }
@@ -4255,15 +4253,15 @@
         "Survival"
       ],
       "time_cost": "10 minutes for either action",
-      "consequence": "Weaken Skrawng's 'cavalry' now or set up an advantage later",
-      "reward": "A floor-wide weakening of Boss Skrawng's maggots and flies, or a round-1 advantage",
-      "gm_notes": "Floor 1. This is the food supply for Skrawng's maggot-to-fly 'war steeds' (A4-A6). If the mitflits find their barrel ruined they blame each other and squabble for an hour.",
+      "consequence": "Weaken the Mud Lickers' 'cavalry' now or set up an advantage later",
+      "reward": "A floor-wide weakening of the Mud Lickers' maggots and flies, or a round-1 advantage",
+      "gm_notes": "Floor 1. This is the food supply for Skrawng's maggot-to-fly 'war steeds' (A4-A6). If the mitflits find their barrel ruined they blame each other and squabble for an hour. If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "floor": 1,
       "choice_c": "Ignore it. NO DICE ADDED."
     },
     {
       "title": "A Message Scratched for Zarmavdian",
-      "description": "Low on a wall, half hidden by creepers, someone scratched letters into the stone with a knife point: 'Z - she is falling back toward the servants' lounge. Going around to cut her off. - O.' The cuts are old, the edges worn smooth.",
+      "description": "Low on a wall, half hidden by creepers, someone scratched letters into the stone with a knife point: 'Z - she fell back this way. Going around to cut her off. - O.' The cuts are old, the edges worn smooth.",
       "choice_a": "Take a charcoal rubbing: DC 15 Crafting. ADD 1 DIE TO JAR (10 minutes). Morlibint at Odd Stories or Mayor Oseph will pay for it.",
       "choice_b": "Pry the whole stone out: DC 15 Athletics. ADD 2 DICE TO JAR (20 minutes, 4 Bulk). It sells for far more - but Mayor Oseph is upset if he learns you hacked up the town's founding site.",
       "skills": [
@@ -4273,25 +4271,25 @@
       "time_cost": "Variable: 0, 1 or 2 dice",
       "consequence": "Respect for history vs. profit",
       "reward": "Rubbing: 15 gp. Stone: 40 gp (and the mayor's displeasure)",
-      "gm_notes": "Floor 1. Written by Otari Ilvashi, the Roseguard rogue, to the wizard Zarmavdian during the 4244 assault. Otari did reach her: the fight ended in the servants' lounge (now the A8 sinkhole) when Belcorra's last-ditch explosion collapsed it and swallowed him. She fled to the lighthouse (A11), where the other Roseguard killed her. The rubbing is a strong conversation piece with Otari's ghost later, and it convinces Morlibint to look harder for Zarmavdian's spellbook connection.",
+      "gm_notes": "Floor 1. Written by Otari Ilvashi, the Roseguard rogue, to the wizard Zarmavdian during the 4244 assault. Otari did reach her: the fight ended in the servants' lounge (now the A8 sinkhole) when Belcorra's last-ditch explosion collapsed it and swallowed him. She fled to the lighthouse (A11), where the other Roseguard killed her. The rubbing is a strong conversation piece with Otari's ghost later, and it convinces Morlibint to look harder for Zarmavdian's spellbook connection. The Roseguard marked their route through the keep in several places during the assault; this is one, so it can turn up more than once.",
       "floor": 1,
       "choice_c": "Leave it where it is. NO DICE ADDED. You remember the words."
     },
     {
-      "title": "A Message from the Captured Thieves",
-      "description": "Scratched into the plaster at knee height, with what looks like a belt buckle: 'GORU SHAD ZILLI ALIVE. MUSHROOM-EYES KEEP US BEHIND THE WORKSHOP. BRING FOOD.' Beneath it, a crude bird in flight.",
-      "choice_a": "Go now: head straight for the workshop. NO DICE ADDED. You arrive while the morlock engineers are mid-argument over a ballista - they're flat-footed in round 1.",
-      "choice_b": "Prepare first: gather rations and plan the approach. ADD 1 DIE TO JAR (10 minutes). You arrive with food for the starving prisoners; they can walk out under their own power and won't slow the party down.",
+      "title": "A Message from the Morlocks' Prisoners",
+      "description": "Scratched into the plaster at knee height, with what looks like a belt buckle: 'ALIVE. MUSHROOM-EYES KEEP US BEHIND THE WORKSHOP. BRING FOOD.' Beneath it, a crude bird in flight. You can't tell how old it is.",
+      "choice_a": "Copy it and follow the scuffs: DC 16 Survival. ADD 1 DIE TO JAR (10 minutes). You learn which way the morlocks drag their prisoners, and roughly where on this floor they keep them.",
+      "choice_b": "Leave food here: NO DICE ADDED, lose 1 day of rations. If anyone is still held, they'll have a little more strength when someone reaches them.",
       "skills": [
         "Survival",
         "Stealth"
       ],
       "time_cost": "0 or 1 die",
-      "consequence": "Speed vs. readiness - or abandoning the prisoners",
-      "reward": "Yinyasmera's 50 gp reward for the thieves; flat-footed engineers or self-sufficient prisoners",
-      "gm_notes": "Floor 2. The three surviving Osprey Club thieves are held in B24 behind timbers wedged against the door in B22 (removing them is a 3-round activity). Two Ghost Queen morlock engineers in B22 try to capture intruders alive to appease Graulgust. The thieves' gear is in B23.",
+      "consequence": "Information vs. charity vs. moving on",
+      "reward": "Where the morlocks hold prisoners on this floor",
+      "gm_notes": "Floor 2. Canon: the morlocks captured Osprey Club thieves and hold them in B24, behind timbers wedged against the door in B22; two morlock engineers in B22 try to capture intruders alive. Yinyasmera pays 50 gp for the thieves. If the party already rescued them, the message is old - but the morlocks still take prisoners, and the cells may hold someone new (GM's choice).",
       "floor": 2,
-      "choice_c": "Ignore it for now. NO DICE ADDED. Each day the party delays, roll a DC 11 flat check; on a failure another thief dies."
+      "choice_c": "Ignore it. NO DICE ADDED."
     },
     {
       "title": "The Cult's Discard Pile",
@@ -4310,7 +4308,7 @@
     },
     {
       "title": "The Scalathrax Feed Bucket",
-      "description": "A bucket of rotting meat sits outside a heavy door, abandoned halfway through a delivery. From behind the door comes a frantic scrabbling of many legs and a hungry clicking.",
+      "description": "A bucket of rotting meat sits abandoned in the passage, halfway through a delivery. From somewhere further along comes a frantic scrabbling of many legs and a hungry clicking.",
       "choice_a": "Poison the meat: DC 19 Crafting or Nature using anything toxic you carry. ADD 1 DIE TO JAR (10 minutes). If the party later fights the scalathrax, they're sickened 2.",
       "choice_b": "Take it as bait. NO DICE ADDED. In any later fight with the scalathrax, toss them the meat and one spends its first turn eating.",
       "skills": [
@@ -4320,10 +4318,10 @@
       "time_cost": "0 or 1 die",
       "consequence": "Weaken the scalathrax in advance, or distract them later",
       "reward": "Sickened 2 scalathrax, or one loses its first turn",
-      "gm_notes": "Floor 4. Volluk keeps two scalathrax poorly fed in their pen (D10) for his next Gauntlight test; one was already teleported into Otari during the Deadtide. They attack on sight and pursue relentlessly.",
+      "gm_notes": "Floor 4. Volluk keeps two scalathrax poorly fed in their pen (D10) for his next Gauntlight test; one was already teleported into Otari during the Deadtide. They attack on sight and pursue relentlessly. If Volluk is gone, nobody feeds them at all and they're starving.",
       "floor": 4,
       "choice_c": "Leave it. NO DICE ADDED.",
-      "creatures": "2 Scalathrax (behind the door)",
+      "creatures": "2 Scalathrax (penned somewhere ahead)",
       "creature_reference": {
         "Scalathrax": {
           "source": "creatures.json",
@@ -4417,24 +4415,24 @@
     },
     {
       "title": "A Morlock on Her Way to Be Remade",
-      "description": "A morlock woman hurries down the hall, practically skipping, clutching a summons scrawled in alien glyphs. 'I've been called! Finally! Jafaki's going to make me a drider!' She notices you and beams. 'Are you here to be warped too?'",
-      "choice_a": "Warn her: DC 22 Diplomacy. NO DICE ADDED. She believes you and flees upward. But Jafaki will run out of morlocks sooner - and then start on the members of Shadow Malice.",
-      "choice_b": "Take her place: DC 22 Deception to borrow her summons and pass as the next subject. ADD 1 DIE TO JAR. When you knock on the lab door, Jafaki's drider opens it expecting a willing victim, and you get a surprise round against them.",
+      "description": "A morlock woman hurries down the hall, practically skipping, clutching a summons scrawled in alien glyphs. 'I've been called! Finally! The chief's going to make me a drider!' She notices you and beams. 'Are you here to be warped too?'",
+      "choice_a": "Warn her: DC 22 Diplomacy. NO DICE ADDED. She believes you and flees upward. But the seugathi will run out of morlocks sooner - and then start on the tavern's band.",
+      "choice_b": "Take her place: DC 22 Deception to borrow her summons and pass as the next subject. ADD 1 DIE TO JAR. When you knock on the lab door, the chief's drider opens it expecting a willing victim, and you get a surprise round against them.",
       "skills": [
         "Diplomacy",
         "Deception"
       ],
       "time_cost": "0 or 1 die",
       "consequence": "Save one life, endanger others - or use her",
-      "reward": "A surprise round against Jafaki and the drider, or a life saved",
-      "gm_notes": "Floor 6. Canon: every few days Jafaki summons a morlock from the Warped Brew with the promise of becoming a drider, then dissects them for the flesh golem in F25. Jafaki always sends the drider to answer a knock, since other seugathi sometimes come for guidance - the party can exploit that habit.",
+      "reward": "A surprise round against the chief seugathi and its drider, or a life saved",
+      "gm_notes": "Floor 6. Canon: every few days Jafaki summons a morlock from the Warped Brew with the promise of becoming a drider, then dissects them for the flesh golem in F25. Jafaki always sends the drider to answer a knock, since other seugathi sometimes come for guidance - the party can exploit that habit. If Jafaki is dead, another seugathi has taken over the main laboratory and keeps its habits.",
       "floor": 6,
       "choice_c": "Let her go. NO DICE ADDED. One more set of living parts goes on the flesh golem."
     },
     {
       "title": "The Devils Want the Stair",
       "description": "A barbazu steps out of a side passage, glaive lowered but ready, beard writhing. 'Mortals. You're no friends of the worms, I'd wager. There's a seugathi guarding the great stair. Remove it, and my master will remember you kindly when you come below.'",
-      "choice_a": "Accept and do it. ADD 1 DIE TO JAR. On Level 7, Urevian's devils treat you as contractors: +2 circumstance to Diplomacy with them, and the barbazu at the drill field holds off attacking for a round to hear you out.",
+      "choice_a": "Accept and do it. ADD 1 DIE TO JAR. On Level 7, the devils treat you as contractors: +2 circumstance to Diplomacy with them, and the barbazu at the drill field holds off attacking for a round to hear you out.",
       "choice_b": "Refuse. NO DICE ADDED. The barbazu shrugs and leaves. Nothing changes.",
       "skills": [
         "Deception",
@@ -4442,7 +4440,7 @@
       ],
       "time_cost": "0 or 1 die",
       "consequence": "Picking a side in the devil-seugathi truce",
-      "reward": "Goodwill with Urevian's devils on Level 7",
+      "reward": "Goodwill with the devils on Level 7",
       "gm_notes": "Floor 6. Jafaki killed Belcorra's bone devil overseer Tarkannah, starting a months-long war with Urevian's devils that ended in an uneasy truce. A single seugathi and a chained grothlut guard the Central Shaft (F1). If the landing goes unguarded for 5 days, Urevian sends a barbazu and two driders to take it.",
       "floor": 6,
       "choice_c": "Accept, then double-cross: tell the seugathi. DC 22 Deception. NO DICE ADDED. The seugathi doesn't care, but the devils learn you lied - every devil on Level 7 starts hostile.",
@@ -4479,30 +4477,30 @@
     {
       "title": "The Prototype Head",
       "description": "In a waste bucket full of tubing sits a morlock's head, its skin waxy, wires running from its neck into a dead battery of jars. Its eyes open and find you. Its lips move: 'Kill... me... I know how... the machine...'",
-      "choice_a": "Listen, then end it: DC 22 Medicine to keep it lucid long enough. ADD 1 DIE TO JAR (10 minutes). It whispers exactly which tube to cut first in Jafaki's machine.",
+      "choice_a": "Listen, then end it: DC 22 Medicine to keep it lucid long enough. ADD 1 DIE TO JAR (10 minutes). It whispers exactly which tube to cut first in the chief's machine.",
       "choice_b": "End it at once. NO DICE ADDED. A mercy, but it takes its secret with it.",
       "skills": [
         "Medicine"
       ],
       "time_cost": "0 or 1 die",
       "consequence": "Mercy now vs. mercy with knowledge",
-      "reward": "+2 circumstance to the Occultism check to safely disconnect Jafaki's occult machinery",
-      "gm_notes": "Floor 6. An earlier prototype of the living morlock head in Jafaki's main laboratory (F25). Disconnecting that machinery takes DC 22 Occultism. On a failure (or if it's smashed), the trapped energies animate another stitched body as a flesh golem - Belcorra's flesh statue in the Temple of the Canker (C34) if it was left intact - which hunts the party through the Vaults.",
+      "reward": "+2 circumstance to the Occultism check to safely disconnect the chief seugathi's occult machinery",
+      "gm_notes": "Floor 6. An earlier prototype of the living morlock head in Jafaki's main laboratory (F25). Disconnecting that machinery takes DC 22 Occultism. On a failure (or if it's smashed), the trapped energies animate another stitched body as a flesh golem - Belcorra's flesh statue in the Temple of the Canker (C34) if it was left intact - which hunts the party through the Vaults. If Jafaki is dead, another seugathi has taken over the main laboratory and keeps its habits.",
       "floor": 6,
       "choice_c": "Walk away. NO DICE ADDED."
     },
     {
-      "title": "A Letter for Carman Rajani",
-      "description": "A barbazu blocks the hall - not attacking, just holding out a sealed scroll tube between two clawed fingers. 'Mortals. You go up to Otari, yes? Deliver this to a man named Carman Rajani. Unopened. You'll be paid.' It tosses a heavy purse at your feet.",
-      "choice_a": "Take the job and deliver it unopened. NO DICE ADDED. 150 gp. Urevian's offer reaches Carman - who may bolt.",
-      "choice_b": "Open it first: DC 23 Thievery to unseal and reseal it undetectably. ADD 1 DIE TO JAR (10 minutes). You learn what Urevian really wants before you meet him, and can still choose whether to deliver it.",
+      "title": "A Letter for Someone in Otari",
+      "description": "A barbazu blocks the hall - not attacking, just holding out a sealed scroll tube between two clawed fingers. 'Mortals. You go up to Otari, yes? Deliver this to the man whose name is on the seal. Unopened. You'll be paid.' It tosses a heavy purse at your feet.",
+      "choice_a": "Take the job and deliver it unopened. NO DICE ADDED. 150 gp. The devils' offer reaches him - and he may bolt.",
+      "choice_b": "Open it first: DC 23 Thievery to unseal and reseal it undetectably. ADD 1 DIE TO JAR (10 minutes). You learn what the contract devil really wants before you meet him, and can still choose whether to deliver it.",
       "skills": [
         "Thievery"
       ],
       "time_cost": "0 or 1 die",
       "consequence": "Money vs. knowledge vs. staying out of devil business",
-      "reward": "150 gp, or advance knowledge of Urevian's offer (+2 circumstance to Diplomacy and Society checks when negotiating with him)",
-      "gm_notes": "Floor 7. Urevian needs the soul of Carman Rajani, the last descendant of Vol Rajani, to repay a far more powerful devil - and his contract says only Belcorra, or one of her mortal foes, can deliver it. In exchange he'll leave the Material Plane with all his devils, which drops the barrier on the G3 elevator. If Carman is warned, the party may have to pay Urevian to scry him out later.",
+      "reward": "150 gp, or advance knowledge of the contract devil's offer (+2 circumstance to Diplomacy and Society checks when negotiating with him)",
+      "gm_notes": "Floor 7. Urevian needs the soul of Carman Rajani, the last descendant of Vol Rajani, to repay a far more powerful devil - and his contract says only Belcorra, or one of her mortal foes, can deliver it. In exchange he'll leave the Material Plane with all his devils, which drops the barrier on the G3 elevator. If Carman is warned, the party may have to pay Urevian to scry him out later. If Carman is already dead, jailed or gone, the letter is for whoever the devil thinks can still lead it to the Rajani line - GM's choice.",
       "floor": 7,
       "choice_c": "Refuse. NO DICE ADDED. The barbazu shrugs and flies off with its letter.",
       "creatures": "1 Barbazu",
@@ -4521,10 +4519,10 @@
       }
     },
     {
-      "title": "Szek's Devil's Luck Contract",
-      "description": "A voice stammers from empty air at shoulder height: 'Close the door - close the door! Psst. Surface people. You're taking down Urevian, right? Bad business, keeping him around. How about a little contract? Devil's luck. Very fair terms. I'd make a wonderful servant for someone less... shouty.'",
-      "choice_a": "Sign it. NO DICE ADDED. The signer gains devil's luck (once per day, reroll a failed check), and Szek serves them - but the contract binds the signer's soul to Hell.",
-      "choice_b": "Decline politely: DC 17 Diplomacy. ADD 1 DIE TO JAR (10 minutes of talking). Szek becomes Friendly anyway and tells you everything she knows: the five pendant fragments and who holds them, and that Urevian wants out of his deal with Belcorra.",
+      "title": "An Imp's Devil's Luck Contract",
+      "description": "A voice stammers from empty air at shoulder height: 'Close the door - close the door! Psst. Surface people. You're taking down the master, right? Bad business, keeping him around. How about a little contract? Devil's luck. Very fair terms. I'd make a wonderful servant for someone less... shouty.'",
+      "choice_a": "Sign it. NO DICE ADDED. The signer gains devil's luck (once per day, reroll a failed check), and the imp serves them - but the contract binds the signer's soul to Hell.",
+      "choice_b": "Decline politely: DC 17 Diplomacy. ADD 1 DIE TO JAR (10 minutes of talking). The imp becomes Friendly anyway and tells you everything it knows: the five pendant fragments and who holds them, and that the contract devil wants out of his deal with Belcorra.",
       "skills": [
         "Diplomacy",
         "Intimidation"
@@ -4532,10 +4530,10 @@
       "time_cost": "0 or 1 die",
       "consequence": "Power vs. your soul vs. intel",
       "reward": "A daily reroll (at the cost of your soul), or the location of all five pendant fragments",
-      "gm_notes": "Floor 7. Szek (G9) is tired of running errands for Urevian and hopes to sign a devil's luck contract. She stays invisible until made Friendly (DC 17 Diplomacy vs. her Will DC). Fragment holders: the slag gagon in F5, Azvalviganer (G4), Barkumuk (G5), the erinyes sisters (G7) and Ysondkhelir (G18). She also proudly admits locking Chafkhem in his room.",
+      "gm_notes": "Floor 7. Canon: the imp Szek (G9) is tired of running errands for Urevian and hopes to sign a devil's luck contract. She stays invisible until made Friendly (DC 17 Diplomacy vs. her Will DC). Fragment holders: the slag gagon in F5, Azvalviganer (G4), Barkumuk (G5), the erinyes sisters (G7) and Ysondkhelir (G18). She also proudly admits locking Chafkhem in his room. If the party has met or killed Szek, this is another of the level's errand imps with the same idea and the same gossip.",
       "floor": 7,
-      "choice_c": "Threaten her. NO DICE ADDED. She vanishes, and every devil on the level hears about you within the hour.",
-      "creatures": "Szek (Imp)",
+      "choice_c": "Threaten it. NO DICE ADDED. It vanishes, and every devil on the level hears about you within the hour.",
+      "creatures": "1 Imp",
       "creature_reference": {
         "Imp": {
           "source": "creatures.json",
@@ -4553,16 +4551,16 @@
     {
       "title": "A Message Meant for a Sleeping Girl",
       "description": "A zebub buzzes past at speed carrying a tiny scroll case, too intent to notice you. You could swat it out of the air.",
-      "choice_a": "Take the scroll and use it yourself: DC 23 Occultism. ADD 1 DIE TO JAR (10 minutes). You send a warning into Dorianna Menhemes's dreams, giving her the strength to resist the motley man a little longer.",
+      "choice_a": "Take the scroll and use it yourself: DC 23 Occultism. ADD 1 DIE TO JAR (10 minutes). You send a warning into the dreamer's mind, giving them the strength to resist the motley man a little longer.",
       "choice_b": "Take it and read where it was going: DC 23 Society. NO DICE ADDED. You learn where the motley man performs his rituals.",
       "skills": [
         "Occultism",
         "Society"
       ],
       "time_cost": "0 or 1 die",
-      "consequence": "Protect Dorianna now, or find her tormentor faster",
-      "reward": "Dorianna's decline slows by 2 days, or the location of Ysondkhelir's ritual room",
-      "gm_notes": "Floor 7. The zebub carries a scroll of dream message from Ysondkhelir's hand collection (G19). He uses zebubs as messengers and dream rituals in G20 (charcoal drawings of Dorianna cover the walls). Slaying him frees Dorianna; destroying the giant crawling hand restores her hand.",
+      "consequence": "Protect the dreamer now, or find their tormentor faster",
+      "reward": "The dreamer's decline slows by 2 days, or the location of the motley man's ritual room",
+      "gm_notes": "Floor 7. The zebub carries a scroll of dream message from Ysondkhelir's hand collection (G19). He uses zebubs as messengers and dream rituals in G20 (charcoal drawings of Dorianna cover the walls). Slaying him frees Dorianna; destroying the giant crawling hand restores her hand. If Dorianna is already free, the scroll is meant for the motley man's next victim in Otari.",
       "floor": 7,
       "choice_c": "Let it go. NO DICE ADDED.",
       "creatures": "1 Zebub",
@@ -4573,7 +4571,7 @@
           "hp": 45,
           "ac": 18,
           "key_abilities": [
-            "Courier for Ysondkhelir"
+            "Courier for the denizen of Leng"
           ],
           "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=4325"
         }
@@ -4611,7 +4609,7 @@
     {
       "title": "A Caligni Scout Asks for Help",
       "description": "A gaunt, shadowy figure steps out from behind a fungus stalk with both hands raised. 'Please. I serve the Custodian. The ghost queen's lights keep us from our god - we can't reach him. You could clear them. She would reward you.'",
-      "choice_a": "Agree. ADD 1 DIE TO JAR (10 minutes to hear the plan). The scout guides you to Custodian Dulac, who starts Friendly instead of hostile and explains her offer.",
+      "choice_a": "Agree. ADD 1 DIE TO JAR (10 minutes to hear the plan). The scout guides you to the cult's leader, who starts Friendly instead of hostile and explains the offer.",
       "choice_b": "Rob him. DC 24 Intimidation. NO DICE ADDED. You get his pouch (25 gp and a Cheetah's Elixir (Moderate)), but the whole cult turns hostile.",
       "skills": [
         "Intimidation",
@@ -4619,7 +4617,7 @@
       ],
       "time_cost": "0 or 1 die",
       "consequence": "An alliance vs. a quick profit",
-      "reward": "Dulac starts Friendly (cult alliance), or 25 gp and an elixir",
+      "reward": "The cult's leader starts Friendly (cult alliance), or 25 gp and an elixir",
       "gm_notes": "Floor 8. Belcorra posted wisps (including two dread wisps in H10) to keep the caligni Cult of Urthagul away from the Crimson Fulcrum Lens, which the gug Urthagul holds in the Island Cavern. Dulac's deal: more chuul eggs and the fringe wisps gone, in exchange for rest in the shrine and safe passage through Galudu's lodge.",
       "floor": 8,
       "choice_c": "Decline. NO DICE ADDED. He slinks back into the dark."
@@ -4627,38 +4625,37 @@
     {
       "title": "A Summons from the Overseer",
       "description": "A bog mummy shuffles up and presents a mud-stained scroll, bowing. In elegant, lazy handwriting: 'Visitors are to present themselves - and a gift - to the Overseer at once. Do not dawdle. Do not be boring.'",
-      "choice_a": "Bring her a gift of at least 50 gp in goods. ADD 1 DIE TO JAR (10 minutes). Vthis is placated and tells the Children to leave you alone - they're happy to ignore you.",
-      "choice_b": "Ignore the summons. NO DICE ADDED. The messenger reports back. Vthis is too lazy to do anything about it herself, but sends her dread wraith to watch you.",
+      "choice_a": "Bring a gift of at least 50 gp in goods. ADD 1 DIE TO JAR (10 minutes). The messenger carries it off; the overseer is placated and tells the Children to leave you alone.",
+      "choice_b": "Ignore the summons. NO DICE ADDED. The messenger reports back. The overseer is too lazy to act herself, but sends a watcher (a dread wraith) to shadow you.",
       "skills": [
         "Diplomacy",
         "Stealth"
       ],
       "time_cost": "0 or 1 die",
-      "consequence": "Bribe, ignore, or ambush",
-      "reward": "Free movement among the Children, or an ambush advantage against Vthis",
-      "gm_notes": "Floor 8. Vthis, a scheming spirit naga (H25), lounges all day ordering the Children to bring food and treasure. She prefers black tentacles and paralyze in combat and surrenders below 40 HP. Her dread wraith lookout haunts the Shadowed Dock (H23).",
+      "consequence": "Bribe, ignore, or go behind her back",
+      "reward": "Free movement among the Children, or inside knowledge of their overseer",
+      "gm_notes": "Floor 8. Canon: Vthis, a scheming spirit naga (H25), lounges all day ordering the Children to bring food and treasure, prefers black tentacles and paralyze in combat, and surrenders below 40 HP. Her dread wraith lookout haunts the Shadowed Dock (H23). If Vthis is dead, the Children have a new self-appointed overseer (GM's choice) and the summons comes from them.",
       "floor": 8,
-      "choice_c": "Use it to get close and ambush her. NO DICE ADDED. Approaching on her invitation, you get +2 circumstance to initiative against her.",
-      "creatures": "Vthis (Spirit Naga)",
+      "choice_c": "Bribe the messenger instead: DC 24 Diplomacy. ADD 1 DIE TO JAR. The Children resent their overseer; the mummy pockets a lesser gift, tells her you paid, and confides that she surrenders when badly hurt.",
+      "creatures": "1 Bog Mummy (the messenger)",
       "creature_reference": {
-        "Spirit Naga": {
+        "Bog Mummy": {
           "source": "creatures.json",
-          "level": 9,
-          "hp": 160,
-          "ac": 28,
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=735",
+          "level": 5,
+          "hp": 85,
+          "ac": 21,
           "key_abilities": [
-            "Black tentacles",
-            "Paralyze",
-            "Lazy"
-          ],
-          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=737"
+            "Bog rot",
+            "Resents the overseer"
+          ]
         }
       }
     },
     {
       "title": "The Master Warden's Offer",
-      "description": "A stern drow woman in polished armor steps out of the shadows, flanked by wardens. 'Surface dwellers. I am Salaisa Malthulas. You will bring trouble down on Yldaris whether you mean to or not.' She sets a heavy purse on a rock. 'Two hundred gold to go around our home and never come back.'",
-      "choice_a": "Take the money. NO DICE ADDED. 200 gp, but no Yldaris alliance - no meeting with Quara, no seers, no safe rest.",
+      "description": "A stern drow woman in polished armor steps out of the shadows, flanked by wardens. 'Surface dwellers. I am master warden of Yldaris. You will bring trouble down on our home whether you mean to or not.' She sets a heavy purse on a rock. 'Two hundred gold to go around our home and never come back.'",
+      "choice_a": "Take the money. NO DICE ADDED. 200 gp, but no Yldaris alliance - no meeting with its leader, no seers, no safe rest.",
       "choice_b": "Win her over: DC 26 Diplomacy. ADD 1 DIE TO JAR (10 minutes). She remains wary but becomes an ally of sorts, and Yldaris's doors open to you.",
       "skills": [
         "Diplomacy"
@@ -4666,10 +4663,10 @@
       "time_cost": "0 or 1 die",
       "consequence": "Money vs. allies vs. drow politics",
       "reward": "200 gp, or the Yldaris alliance (rest, trade, the seers' lens lore)",
-      "gm_notes": "Floor 9. Salaisa is master warden and second-in-command; she becomes leader if anything happens to Quara (I14). She's constantly on the move and can be met anywhere near Yldaris. She fears unknown surface dwellers will put the community at risk. Allying with Quara is worth 120 XP and reveals where the Ochre lens lies.",
+      "gm_notes": "Floor 9. Salaisa is master warden and second-in-command; she becomes leader if anything happens to Quara (I14). She's constantly on the move and can be met anywhere near Yldaris. She fears unknown surface dwellers will put the community at risk. Allying with Quara is worth 120 XP and reveals where the Ochre lens lies. If Salaisa is dead or already an ally, this is another senior warden with the same fears.",
       "floor": 9,
-      "choice_c": "Report her to Quara later. NO DICE ADDED (for now). Quara trusts you more (+2 circumstance to Diplomacy with her), but Salaisa becomes a quiet enemy.",
-      "creatures": "Salaisa Malthulas and 1d4 Drow Wardens",
+      "choice_c": "Report her to Yldaris's leader later. NO DICE ADDED (for now). The leader trusts you more (+2 circumstance to Diplomacy with her), but the warden becomes a quiet enemy.",
+      "creatures": "1 senior Drow Warden and 1d4 Drow Wardens",
       "creature_reference": {
         "Drow Warden": {
           "source": "creatures.json",
@@ -4686,14 +4683,14 @@
     {
       "title": "Caligni Looking for a Way Out",
       "description": "Two shadowy caligni defenders crouch behind a boulder, studying the cavern walls. They flinch when they see you. 'We seek a road out for our people. A daemon blocks one way, a dragon the other. Do you know another?'",
-      "choice_a": "Tell them about the bat passage, if you've found it. NO DICE ADDED. Their leader Galudu will pay you once her people are through.",
-      "choice_b": "Offer to escort them. ADD 2 DICE TO JAR (20 minutes). You meet Galudu, learn the full plan, and earn her trust - but urdefhan death scouts are waiting for the refugees to come into the open.",
+      "choice_a": "Tell them about the bat passage, if you've found it. NO DICE ADDED. Their leader, a caligni mage, will pay you once her people are through.",
+      "choice_b": "Offer to escort them. ADD 2 DICE TO JAR (20 minutes). You meet their mage, learn the full plan, and earn her trust - but urdefhan death scouts are waiting for the refugees to come into the open.",
       "skills": [
         "Diplomacy"
       ],
       "time_cost": "0 or 2 dice",
       "consequence": "Helping the refugees, and the risk that comes with it",
-      "reward": "Galudu's magic wand when her people escape",
+      "reward": "The caligni mage's wand when her people escape",
       "gm_notes": "Floor 9. Galudu (I26), a caligni mage, feeds the lodge refugees with conjured food. She wants a safe exit: past the derghodaemon (I31), past Ravirex (I51), or through I42, which she doesn't know about. Escorting the caligni triggers a Severe urdefhan ambush, but the caligni fight alongside the party.",
       "floor": 9,
       "choice_c": "Send them away. NO DICE ADDED."
@@ -4702,16 +4699,16 @@
       "title": "The Shootist's Last Notes",
       "description": "A drow shootist lies dead in a narrow passage, her body torn by something with far too many legs. Her repeating crossbow lies beside her, and a small leather journal is tucked inside her armor.",
       "choice_a": "Grab the crossbow and go. NO DICE ADDED. A fine repeating hand crossbow (+1).",
-      "choice_b": "Read the journal properly: DC 26 Society. ADD 1 DIE TO JAR (10 minutes). Her last entries describe tracking where Larathol dropped the ochre lens during his last fight - near the island's east shore.",
+      "choice_b": "Read the journal properly: DC 26 Society. ADD 1 DIE TO JAR (10 minutes). Her last entries describe tracking where the old drow leader dropped the ochre lens during his last fight - near the island's east shore.",
       "skills": [
         "Society"
       ],
       "time_cost": "0, 1 or 2 dice",
       "consequence": "Loot vs. knowledge vs. respect",
-      "reward": "+1 repeating hand crossbow; the Ochre lens's location; or Quara's deep gratitude",
+      "reward": "+1 repeating hand crossbow; the Ochre lens's location; or Yldaris's deep gratitude",
       "gm_notes": "Floor 9. The gogiteth (I48-I49) kills anything in its territory. Quara's father Larathol and her older sister died on a secret expedition to the island, killed by Khurfel; he dropped the Ochre lens in the water to deny it to his enemy. Finding it takes detect magic or DC 28 Perception while searching off the east shore of I41 - a hero who read the journal gets +2 circumstance.",
       "floor": 9,
-      "choice_c": "Take her body home to Yldaris. ADD 2 DICE TO JAR (20 minutes). The drow are moved: +4 circumstance to Diplomacy with Quara, and they return her crossbow to you as thanks."
+      "choice_c": "Take her body home to Yldaris. ADD 2 DICE TO JAR (20 minutes). The drow are moved: +4 circumstance to Diplomacy with Yldaris's leader, and they return her crossbow to you as thanks."
     },
     {
       "title": "A Soul in a Crystal Globe",
@@ -4745,30 +4742,30 @@
     },
     {
       "title": "The Shrouded Guide Points East",
-      "description": "The skeletal figure in grave-cloth glides ahead of you and stops beside a gray stone door carved with swirling mist. It points at the door, then at you, then waits - patient as a tombstone.",
-      "choice_a": "Follow its lead. NO DICE ADDED. It opens the doors for you and the trials go in order - but each one you pass makes it angrier, and it will turn on you at the end.",
-      "choice_b": "Refuse and attack. NO DICE ADDED. It answers as if it expected this: it levitates out of reach and teleports heroes into chambers full of wisps and traps.",
+      "description": "A robed specter glides ahead of you and stops beside a gray stone door carved with swirling mist. It points at the door, then at you, then waits - patient as a tombstone.",
+      "choice_a": "Follow its lead. NO DICE ADDED. The doors open for you and the trials go in order - but whatever is testing you grows angrier with each one you pass, and it will turn on you at the end.",
+      "choice_b": "Refuse and attack. NO DICE ADDED. The specter fights. The temple's doors stay shut to you, and you'll find the trials your own way.",
       "skills": [
         "Deception"
       ],
       "time_cost": "0 or 1 die",
       "consequence": "Trust, defiance, or a long con",
-      "reward": "Ordered trials and open doors, or a prepared ambush when it betrays you",
-      "gm_notes": "Floor 10. The Lady's Whisper guides the party through the Challenge of Souls, Despair and the Swamp in that order only if they follow it; otherwise they may tackle them in any order. In the Maw of the Goddess (J18) it says: 'I know that you are pretenders. Defilers. You should not be here,' and attacks, using unwilling teleportation to send heroes back to J14.",
+      "reward": "Ordered trials and open doors, or a prepared answer when the betrayal comes",
+      "gm_notes": "Floor 10. The Lady's Whisper, the temple's undead gatekeeper, steers intruders through the Challenge of Souls, Despair and the Swamp in that order (otherwise they may tackle them in any order) and betrays them in the Maw of the Goddess (J18). This specter is its usher. If the Lady's Whisper is already destroyed, the specter only repeats the old rite. Don't move the party into a trial chamber from this event.",
       "floor": 10,
-      "choice_c": "Play along, but prepare. DC 27 Deception to seem compliant. ADD 1 DIE TO JAR. When it finally betrays you, the party gets +2 circumstance to initiative.",
-      "creatures": "The Lady's Whisper",
+      "choice_c": "Play along, but prepare. DC 27 Deception to seem compliant. ADD 1 DIE TO JAR. When the betrayal finally comes, the party gets +2 circumstance to initiative.",
+      "creatures": "1 Specter",
       "creature_reference": {
-        "Lady's Whisper": {
+        "Specter": {
           "source": "creatures.json",
-          "level": 11,
-          "hp": 195,
-          "ac": 31,
+          "aon_url": "https://2e.aonprd.com/Monsters.aspx?ID=812",
+          "level": 7,
+          "hp": 95,
+          "ac": 25,
           "key_abilities": [
-            "Controls the temple doors",
-            "Unwilling teleportation"
-          ],
-          "aon_url": "https://2e.aonprd.com/NPCs.aspx?ID=4076"
+            "Ushers intruders to the trials",
+            "Corrupting touch"
+          ]
         }
       }
     },
@@ -4840,7 +4837,7 @@
       "description": "A mitflit lookout perched on a broken wall spots you and starts banging a dented cookpot with a bone, shrieking for the Sky King.",
       "immediate_action": "Silence it before the gang comes. The lookout is 30 feet away and 10 feet up on rubble: DC 15 Athletics to scramble up in time, a ranged attack against AC 14, or DC 15 Intimidation to make it drop the pot and run.",
       "success": "The pot clatters into the rubble and the lookout flees squealing. No one came.",
-      "failure": "The clanging carries across the ruins. 1d3 Mitflits arrive in 2 rounds, hurling insults and junk, and Boss Skrawng's throne room is now expecting company.",
+      "failure": "The clanging carries across the ruins. 1d3 Mitflits arrive in 2 rounds, hurling insults and junk, and the Mud Lickers' boss is now expecting company.",
       "skills": [
         "Athletics",
         "Intimidation",
@@ -4848,7 +4845,7 @@
       ],
       "time_cost": "1 round to react",
       "threat_level": "Creatures",
-      "gm_notes": "Floor 1. Mud Licker mitflits; they believe the rusty helmet on Boss Skrawng's throne is the crown of a 'Sky King'. Mitflits flee as soon as they're damaged. If the gong rings, the next combat roll on this floor should be mitflits who know the party is coming (no surprise for the party).",
+      "gm_notes": "Floor 1. Mud Licker mitflits; they believe the rusty helmet on Boss Skrawng's throne is the crown of a 'Sky King'. Mitflits flee as soon as they're damaged. If the gong rings, the next combat roll on this floor should be mitflits who know the party is coming (no surprise for the party). If the party already killed Boss Skrawng, an upstart mitflit has crowned itself boss with the Sky King helmet and carries on his plans.",
       "floor": 1,
       "creatures": "1d3 Mitflits",
       "creature_reference": {
@@ -5928,7 +5925,7 @@
     {
       "title": "Buzzing at the Edge of Sight",
       "description": "A droning hum, then nothing. Something invisible just passed close enough to stir your hair.",
-      "immediate_action": "DC 22 Perception to pinpoint it, or DC 22 Deception to call out that you have business with Urevian.",
+      "immediate_action": "DC 22 Perception to pinpoint it, or DC 22 Deception to call out that you have business with the contract devil.",
       "success": "You catch it (a fat fly-devil, now visible) and it either flees to report or bargains for its life.",
       "failure": "It slips away to report you to the devils below, and the next devil you meet knows your faces.",
       "skills": [
@@ -6125,8 +6122,8 @@
     {
       "title": "They Know Your Names",
       "description": "A bearded devil steps out of a doorway ahead, glaive lowered, two hunched grothluts on leashes at its heels. 'You're late,' it says, and calls one of you by name.",
-      "immediate_action": "DC 23 Deception to claim you're expected by Urevian, or DC 23 Intimidation to face it down; otherwise fight.",
-      "success": "It hesitates, unsure whether you're on Urevian's books, and lets you pass to check.",
+      "immediate_action": "DC 23 Deception to claim you're expected by the contract devil, or DC 23 Intimidation to face it down; otherwise fight.",
+      "success": "It hesitates, unsure whether you're on its master's books, and lets you pass to check.",
       "failure": "It looses the grothluts and attacks. Its glaive leaves infernal wounds; its beard carries Avernal fever.",
       "skills": [
         "Deception",
@@ -6183,7 +6180,7 @@
     {
       "title": "Shift Change",
       "description": "Heavy steps and the scrape of chitin on stone: a drider and a hulking mulventok coming off watch, heading for the barracks, straight down this hall.",
-      "immediate_action": "DC 23 Stealth to find a cell to duck into, or DC 23 Deception to pass as new arrivals for Urevian's army.",
+      "immediate_action": "DC 23 Stealth to find a cell to duck into, or DC 23 Deception to pass as new arrivals for the contract devil's army.",
       "success": "They pass, arguing about rations.",
       "failure": "They see you and attack; if the fight runs 3 rounds, more fleshwarps come from the barracks.",
       "skills": [
@@ -6726,7 +6723,7 @@
     {
       "title": "Wardens at the Crossing",
       "description": "An Elven challenge rings out of the dark, and the points of arrows glint from three directions.",
-      "immediate_action": "Answer it. DC 26 Diplomacy (Elven helps: +2), or name a friend of Yldaris such as Falxi or Iribo.",
+      "immediate_action": "Answer it. DC 26 Diplomacy (Elven helps: +2), or name a friend of Yldaris you've met.",
       "success": "The drow lower their bows and escort you toward Yldaris, or wave you through.",
       "failure": "They shoot to drive you off. If you hold your ground, they fight.",
       "skills": [

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='vendor/markercluster/MarkerCluster.css') }}">
 <script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
 <script src="{{ url_for('static', filename='vendor/markercluster/leaflet.markercluster.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dialog.js') }}"></script>
 <style>
   :root { --edge: #11161f; }
   body { background: linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%); }
@@ -644,7 +645,7 @@ async function savePlacements() {
     let res = await request();
     if (res.status === 401) {
       // Saving pins needs the GM password.
-      const password = prompt('GM password:');
+      const password = await uiPrompt({ title: 'GM password', body: 'Saving pins needs the GM password.', type: 'password', ok: 'Log in' });
       if (password !== null) {
         const login = await fetch('/api/gm-login', {
           method: 'POST',

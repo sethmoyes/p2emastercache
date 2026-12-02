@@ -1,6 +1,7 @@
 """The data files agree with each other and with the rules in claude.md."""
 import json
 import os
+import re
 
 import pytest
 
@@ -48,6 +49,30 @@ def test_event_creature_references_match_creatures_json():
             assert (ref['level'], ref['hp'], ref['ac']) == (creature['level'], creature['hp'], creature['ac']), \
                 f"{event['title']}: {name} stats don't match creatures.json"
             assert ref['aon_url'].endswith(creature['url'])
+
+
+# Named NPCs who can die or be met in play. Two parties at different points share one deck,
+# so the text the table sees never depends on one of them being alive; GM notes may name them.
+NAMED_NPCS = re.compile(
+    r"\b(Augrael|Skrawng|Graulgust|Nhakazarin|Jafaki|Khurfel|Urevian|Szek|Padli|Dulac|Galudu|Quara|"
+    r"Salaisa|Vthis|Ravirex|Urthagul|Seora|Zolazarin|Mimnivix|Fresnel|Chafkhem|Meran|Vischari|Volluk|"
+    r"Lasda|Jaul|Ysondkhelir|Dorianna|Lady's Whisper|Voidglutton|Caliddo|Kalinth|Nyzuros|Shimmerin|"
+    r"Aller Rosk|Azvalviganer|Barkumuk|Carman|Shadow Malice|Larathol|Falxi|Iribo)\b")
+PLAYER_FIELDS = ('title', 'description', 'challenge', 'success', 'failure', 'choice_a', 'choice_b',
+                 'choice_c', 'consequence', 'immediate_action', 'reward', 'creatures', 'creature_reference', 'sign')
+
+
+def test_table_text_never_names_an_npc_who_can_die():
+    entries = [e for _, e in LIVE] + [e for fl in floor_ecology().values() for e in fl['entries']]
+    bad = []
+    for e in entries:
+        for field in PLAYER_FIELDS:
+            if field == 'consequence' and 'kind' in e:
+                continue  # an ecology entry's consequence is a GM note
+            hit = NAMED_NPCS.search(json.dumps(e.get(field, '')))
+            if hit:
+                bad.append(f"{e['title']}.{field}: {hit.group(0)}")
+    assert not bad, bad
 
 
 @pytest.mark.parametrize('floor', range(1, 11))

@@ -136,7 +136,7 @@ function readRestockForm() {
 async function startRestock() {
     const settings = readRestockForm();
     if (!settings.merchants.length && !settings.random_merchants && !settings.talisman_shop) {
-        alert('Pick at least one shop, or create at least one traveling merchant.');
+        uiAlert({ title: 'Nothing to restock', body: 'Pick at least one shop, or create at least one traveling merchant.' });
         return;
     }
     saveRestockSettings(settings);
@@ -145,7 +145,7 @@ async function startRestock() {
         await api('/api/merchant-generator/run', { method: 'POST', body: settings });
         followRestock();
     } catch (error) {
-        alert(`Could not start the restock: ${error.message}`);
+        uiAlert({ title: 'Restock did not start', body: error.message });
         $('restock-btn').disabled = false;
         if (/already running/i.test(error.message)) followRestock();
     }
@@ -235,7 +235,7 @@ $('backup-btn').addEventListener('click', async () => {
         link.click();
         URL.revokeObjectURL(url);
     } catch (error) {
-        alert(`Could not download the backup: ${error.message}`);
+        uiAlert({ title: 'Backup failed', body: error.message });
     }
 });
 

@@ -12,7 +12,7 @@ A small Flask app and a few scripts for running Abomination Vaults out of Otari:
   alternative to the dice jar, played on phones. Time and noise fill a bowl,
   the GM spends it on fixed abilities (complication, dilemma, threat, fight,
   big fight) dealt from the party's floor without repeats, and the players get
-  a warning and spend Prepared tokens to sneak past, brace, remove a bead or
+  a warning and spend Prepared tokens to sneak past, downgrade, remove a bead or
   find an opening.
 - **Players page** (`/players`): Otari's shops and the player tools, all in the town
   look; `/players/rules` explains the threat bowl, the dice jar and exploring in pictures.

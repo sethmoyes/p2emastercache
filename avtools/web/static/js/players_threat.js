@@ -34,7 +34,7 @@
     const USE = {
         take_bead: { icon: 'held', cls: 'green' },
         sneak: { icon: 'boots', cls: 'blue' },
-        brace: { icon: 'shield', cls: 'gold' },
+        downgrade: { icon: 'shield', cls: 'gold' },
         opening: { icon: 'key', cls: 'ember' },
     };
     const MOODS = [   // [beads at least, word, colour]
@@ -72,6 +72,11 @@
     const kindOf = card => (card.kind === 'fight' && card.tier === 'Moderate' ? KIND.big : KIND[card.kind]) || KIND.threat;
     const use = op => view.token_uses.find(u => u.op === op);
     const closeBtn = (key, what) => `<button type="button" class="dg-close" data-dismiss="${esc(key)}" aria-label="Clear ${esc(what)} from my screen">&times;</button>`;
+    // What downgrading the incoming card turns it into: the ability before it, or nothing
+    function downgradeTo(card) {
+        const i = view.abilities.findIndex(a => a.label === card.label);
+        return i > 0 ? view.abilities[i - 1].label : '';
+    }
     function cardKey(v) { return v.card ? `${v.card.label}|${v.card.cost}|${v.card.sign}` : ''; }
 
     function showError(message) {
@@ -98,7 +103,7 @@
     function useButton(op, hint) {
         const u = use(op);
         const look = USE[op];
-        return `<button type="button" class="dg-btn ${look.cls}${u.ready && (op === 'sneak' || op === 'brace') ? ' ready' : ''}" data-op="${op}" ${u.ready ? '' : 'disabled'}>
+        return `<button type="button" class="dg-btn ${look.cls}${u.ready && (op === 'sneak' || op === 'downgrade') ? ' ready' : ''}" data-op="${op}" ${u.ready ? '' : 'disabled'}>
             ${icon(look.icon)}<span class="txt">${esc(u.label)}<small>${esc(u.ready ? (hint || u.short) : u.why)}</small></span>
             <span class="dg-price" aria-label="${u.all ? `all your tokens, at least ${u.cost}` : `${u.cost} token${u.cost > 1 ? 's' : ''}`}">${u.all
                 ? `<span class="dg-all">ALL</span>` : coins(u.cost, 'sm')}</span></button>`;
@@ -148,8 +153,8 @@
         const k = kindOf(c);
         if (c.status === 'avoided') {
             html.card = `<div class="dg-alert avoided">${closeBtn(key, 'this')}
-                <span class="big-ico" style="color:#4ade80">${icon('boots')}</span>
-                <div class="what">You got past!</div>
+                <span class="big-ico" style="color:#4ade80">${icon(c.downgraded ? 'shield' : 'boots')}</span>
+                <div class="what">${c.downgraded ? 'It fizzled out!' : 'You got past!'}</div>
                 <p class="sign" style="color:#bbf7d0">${esc(c.sign)}</p></div>`;
             return;
         }
@@ -159,7 +164,7 @@
                 <div class="what">${esc(k.what)}</div>
                 <div class="title">${esc(c.title)}</div>
                 <p class="desc">${esc(c.description)}</p>
-                ${c.braced ? '<p class="desc" style="color:#86efac;font-weight:700">You braced for it.</p>' : ''}</div>`;
+                ${c.downgraded ? `<p class="desc" style="color:#86efac;font-weight:700">You downgraded it from a ${esc(String(c.was || '').toLowerCase())}.</p>` : ''}</div>`;
             return;
         }
         // Incoming: the warning, and the ways out right under it (it can't be cleared: decide first)
@@ -167,10 +172,11 @@
             <span class="big-ico" style="color:#f87171">${icon(k.icon)}</span>
             <div class="what">${esc(k.what)}</div>
             <div class="dg-label" style="color:#fca5a5;margin-top:.25rem">is coming</div>
+            ${c.downgraded ? `<p class="desc" style="color:#86efac;font-weight:700;margin:.25rem 0 0">Downgraded from a ${esc(String(c.was || '').toLowerCase())}</p>` : ''}
             <p class="sign">"${esc(c.sign)}"</p>
             <div class="dg-actions">
                 ${useButton('sneak', `It never happens. Costs all ${view.tokens} tokens`)}
-                ${c.kind === 'fight' ? useButton('brace', c.tier === 'Moderate' ? 'Big fight becomes a normal one' : 'They lose their surprise') : ''}
+                ${useButton('downgrade', downgradeTo(c) ? `It becomes a ${downgradeTo(c).toLowerCase()}` : 'It fizzles out')}
             </div>
             <p style="color:#fca5a5;margin-top:.75rem">Or do nothing and face it.</p></div>`;
     }
@@ -263,12 +269,24 @@
         }
         const btn = t.closest('[data-op]');
         if (!btn || btn.disabled) return;
-        const op = btn.dataset.op;
-        const u = use(op);
-        const price = u.all ? `ALL ${view.tokens} of your Prepared tokens` : `${u.cost} Prepared tokens`;
-        if (u.cost >= 2 && !confirm(`Spend ${price}: ${u.label}?`)) return;
-        send(op).then(() => { if (op === 'opening' && view.opportunity) $('opening').scrollIntoView({ behavior: 'smooth' }); });
+        confirmSpend(btn.dataset.op);
     });
+
+    // Every token spend asks first, in the page's own dialog: what it does and what it costs
+    async function confirmSpend(op) {
+        const u = use(op);
+        const n = u.all ? view.tokens : u.cost;
+        const price = `${u.all ? 'ALL ' : ''}${n} Prepared token${n === 1 ? '' : 's'}`;
+        let body = u.does;
+        if (op === 'downgrade' && view.card) {
+            const to = downgradeTo(view.card);
+            body = to ? `The ${view.card.label.toLowerCase()} becomes a ${to.toLowerCase()}.` : `The ${view.card.label.toLowerCase()} fizzles out.`;
+        }
+        const yes = await uiConfirm({ title: `${u.label}?`, body: `${body}\n\nCosts ${price}. The party has ${view.tokens}.`,
+            ok: `Spend ${n}`, cancel: 'Not yet', icon: icon(USE[op].icon) });
+        if (!yes) return;
+        send(op).then(() => { if (op === 'opening' && view.opportunity) $('opening').scrollIntoView({ behavior: 'smooth' }); });
+    }
 
     async function refresh() {
         if (document.hidden || busy) return;

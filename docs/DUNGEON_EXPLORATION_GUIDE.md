@@ -26,7 +26,7 @@ finds you. The GM runs one of two systems.
 
 4. **You get a warning.** Your phones show what kind of trouble is coming and a Sign:
    a sound, a track, a smell.
-5. **You choose:** sneak past it, brace for it, or face it.
+5. **You choose:** sneak past it, downgrade it, or face it.
 6. **It happens.** The GM reveals it and you play it out.
 
 Nothing repeats on a floor until the GM has dealt everything of that kind there.
@@ -40,7 +40,7 @@ when you earn one; the log shows who.
 |---|---|---|---|
 | Remove a bead | 1 | Any time | One bead out of the bowl: 10 minutes back |
 | Sneak past | All (at least 4) | When a warning appears | The incoming card never happens. It's the counterspell, so it takes every token the party holds |
-| Brace | 2 | When a fight is coming | A big fight becomes a normal one; a normal fight loses its surprise |
+| Downgrade | 2 | When a warning appears | The incoming card becomes the ability below it (big fight to fight, fight to threat, threat to dilemma, dilemma to complication); a complication fizzles out |
 | Find an opening | 1 | Any time | Draw an Opportunity from this floor: a shortcut, a cache, an ally |
 
 ---
@@ -62,7 +62,7 @@ when you earn one; the log shows who.
 | Searching a room thoroughly, studying, picking a hard lock: 1 die | A quick look around, opening an unlocked door |
 | An exploration activity (below): 1 die | Moving quickly through rooms |
 | Moving between floors: 1 die | A brief conversation |
-| A short rest (10 minutes): 1 die; a long rest (1 hour): 6 dice | Combat (tracked separately) |
+| A short rest (10 minutes): 1 die | Combat (tracked separately) |
 
 ### Prepared tokens in the jar
 

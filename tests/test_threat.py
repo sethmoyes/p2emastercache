@@ -68,6 +68,20 @@ def test_not_enough_beads_or_a_card_already_in_play():
     assert play(s, 'complication')['card']['status'] == 'incoming'
 
 
+def test_sleeping_overnight_takes_four_beads_and_never_goes_below_empty():
+    s, _ = threat.apply(fresh(bowl=6), {'op': 'beads', 'n': -4, 'reason': 'slept overnight'}, table())
+    assert s['bowl'] == 2 and 'slept overnight' in s['log'][-1]['text']
+    s, _ = threat.apply(s, {'op': 'beads', 'n': -4, 'reason': 'slept overnight'}, table())
+    assert s['bowl'] == 0
+
+
+def test_the_gm_can_empty_the_bowl_but_players_cannot():
+    s = play(fresh(bowl=12), 'fight')
+    s, _ = threat.apply(s, {'op': 'reset'}, table())
+    assert s['bowl'] == 0 and s['card']['status'] == 'done' and s['opportunity'] is None
+    assert 'reset' not in threat.PLAYER_OPS
+
+
 def test_the_bowl_caps_and_spills():
     s, _ = threat.apply(fresh(bowl=11), {'op': 'beads', 'n': 6}, table())
     assert s['bowl'] == threat.CAP and 'spilled' in s['log'][-1]['text']
@@ -109,24 +123,37 @@ def test_sneaking_past_is_the_counterspell_all_tokens_at_least_four():
     assert play(fresh(bowl=3), 'dilemma')   # a new card can be played straight after
 
 
-def test_bracing_a_big_fight_drops_it_to_low_with_the_same_creatures():
+def test_downgrading_a_big_fight_keeps_the_creatures_at_a_low_budget():
     t = table(tokens=4)
     s = play(fresh(bowl=12), 'big_fight', t)
     entry = s['card']['event']['ecology_id']
-    s, _ = threat.apply(s, {'op': 'brace'}, t)
-    assert s['card']['tier'] == 'Low' and s['card']['braced'] and t['tokens'] == 2
-    assert s['card']['event']['ecology_id'] == entry
-    with pytest.raises(threat.ThreatError):
-        threat.apply(s, {'op': 'brace'}, t)
+    s, _ = threat.apply(s, {'op': 'downgrade'}, t)
+    card = s['card']
+    assert (card['ability'], card['tier'], card['downgraded'], card['was']) == ('fight', 'Low', True, 'Big fight')
+    assert card['event']['ecology_id'] == entry and t['tokens'] == 2
+    with pytest.raises(threat.ThreatError, match='Already'):
+        threat.apply(s, {'op': 'downgrade'}, t)                       # once per card
 
 
-def test_bracing_a_normal_fight_takes_their_surprise_and_only_fights_can_be_braced():
-    t = table(tokens=4)
-    s = play(fresh(bowl=8), 'fight', t)
-    s, _ = threat.apply(s, {'op': 'brace'}, t)
-    assert s['card']['event']['surprise_available'] is False
+@pytest.mark.parametrize('ability,lower,category', [('fight', 'threat', 'ACTIVE_THREAT'),
+                                                    ('threat', 'dilemma', 'DILEMMA'),
+                                                    ('dilemma', 'complication', 'COMPLICATION')])
+def test_downgrading_deals_the_ability_below(ability, lower, category):
+    t = table(tokens=2)
+    s = play(fresh(bowl=12), ability, t)
+    s, _ = threat.apply(s, {'op': 'downgrade'}, t)
+    card = s['card']
+    assert card['ability'] == lower and card['event']['category'] == category and card['sign']
+    assert card['status'] == 'incoming' and t['tokens'] == 0
+    assert threat.view(s, t)['card']['was'] == threat.ABILITY[ability]['label']
+
+
+def test_a_downgraded_complication_fizzles_out():
+    t = table(tokens=2)
+    s, events = threat.apply(play(fresh(bowl=3), 'complication', t), {'op': 'downgrade'}, t)
+    assert s['card']['status'] == 'avoided' and t['tokens'] == 0 and not events
     with pytest.raises(threat.ThreatError):
-        threat.apply(play(fresh(bowl=3), 'complication', t), {'op': 'brace'}, t)
+        threat.apply(fresh(), {'op': 'downgrade'}, table(tokens=2))   # nothing incoming
 
 
 def test_the_shuffle_bag_deals_every_event_once_before_any_repeat():
@@ -182,14 +209,14 @@ def test_both_screens_show_the_same_four_token_uses_with_reasons():
     t = table(tokens=1)
     s = fresh(bowl=3)
     uses = {u['op']: u for u in threat.view(s, t)['token_uses']}
-    assert list(uses) == ['take_bead', 'sneak', 'brace', 'opening']
-    assert uses['take_bead']['ready'] and not uses['sneak']['ready'] and uses['opening']['ready'] and not uses['brace']['ready']
+    assert list(uses) == ['take_bead', 'sneak', 'downgrade', 'opening']
+    assert uses['take_bead']['ready'] and not uses['sneak']['ready'] and uses['opening']['ready'] and not uses['downgrade']['ready']
     assert uses['sneak']['why'] == 'You need at least 4 tokens'   # short on tokens says so first
     assert threat.view(s, t, gm=True)['token_uses'] == threat.view(s, t)['token_uses']
     t['tokens'] = 4
     s = play(fresh(bowl=8), 'fight', t)
     uses = {u['op']: u for u in threat.view(s, t)['token_uses']}
-    assert uses['sneak']['ready'] and uses['brace']['ready']
+    assert uses['sneak']['ready'] and uses['downgrade']['ready']
 
 
 def test_players_earn_tokens_with_a_reason_from_the_guide():

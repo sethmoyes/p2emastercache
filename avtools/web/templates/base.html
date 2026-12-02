@@ -20,6 +20,7 @@
         {% block content %}{% endblock %}
     </div>
     {% endblock %}
+    <script src="{{ url_for('static', filename='js/dialog.js') }}"></script>
     <script src="{{ url_for('static', filename='js/common.js') }}"></script>
     {% block scripts %}{% endblock %}
 </body>
