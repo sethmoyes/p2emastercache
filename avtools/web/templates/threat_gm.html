@@ -19,6 +19,9 @@
     .tb-bead.on { background: radial-gradient(circle at 35% 30%, #ff9b78, var(--ember) 60%, #6e1f0b); border-color: #e0724b; }
     .tb-count { font-family: var(--display); font-size: 2rem; color: var(--ink); }
     .tb-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .tb-bead-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .25rem; }
+    .tb-bead-btns .btn { width: 100%; min-height: 2.75rem; padding: 0 .5rem; white-space: nowrap; }
+    .tb-bead-btns .tb-wide { grid-column: 1 / -1; }
     .tb-full { background: #4a1d12; border: 1px solid var(--ember2); border-radius: 10px; padding: .5rem .75rem; font-weight: 700; color: #ffd9cc; margin-top: .5rem; }
     .tb-abilities { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
     .tb-ability { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .9rem .5rem; border-radius: var(--radius);
@@ -85,14 +88,12 @@
             </div>
             <div class="tb-row"><span class="tb-count" id="bowl-count">0</span><span class="muted" id="bowl-cap"></span></div>
             <div class="tb-beads" id="beads" aria-hidden="true"></div>
-            <div class="tb-row">
+            <div class="tb-bead-btns">
                 <button type="button" class="btn btn-danger" data-beads="1" data-reason="10 minutes">+1 &middot; 10 min</button>
                 <button type="button" class="btn btn-danger" data-beads="2" data-reason="noise">+2 &middot; Noise</button>
-                <button type="button" class="btn btn-ghost" data-beads="-1" data-reason="GM">&minus;1</button>
-            </div>
-            <div class="tb-row">
-                <button type="button" class="btn" data-beads="-4" data-reason="slept overnight" title="A night in a barricaded room: 4 beads out">&minus;4 &middot; Slept overnight</button>
-                <button type="button" class="btn btn-ghost" id="reset-btn" title="Back to Otari: empty the bowl and drop the card in play">Empty bowl</button>
+                <button type="button" class="btn" data-beads="-1" data-reason="GM">&minus;1 &middot; Take one</button>
+                <button type="button" class="btn" data-beads="-4" data-reason="slept overnight" title="A night in a barricaded room: 4 beads out">&minus;4 &middot; Overnight</button>
+                <button type="button" class="btn tb-wide" id="reset-btn" title="Back to Otari: empty the bowl and drop the card in play">Empty bowl &middot; back to town</button>
             </div>
             <div id="full" class="tb-full" hidden>The bowl is full. More beads spill and are lost: spend some.</div>
         </section>
