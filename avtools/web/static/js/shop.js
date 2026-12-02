@@ -114,10 +114,34 @@
         pb.querySelector('form').addEventListener('submit', () => setTimeout(() => pb.close(), 0));
     }
 
+    // ---- wishlist: a star on wished tiles, and a toggle in the details sheet
+    const wishKey = item => (item.scroll ? 'scroll:' : 'item:') + item.name;
+    function markWished() {
+        if (!window.Wishlist) return;
+        document.querySelectorAll('.tile[data-i]').forEach(tile => {
+            tile.closest('.item').classList.toggle('wished', Wishlist.has(wishKey(items[Number(tile.dataset.i)])));
+        });
+    }
+    if (window.Wishlist) { markWished(); Wishlist.onChange(markWished); }
+
     // ---- details sheet
     const sheet = document.getElementById('sheet');
     if (!sheet || typeof sheet.showModal !== 'function') return;  // old browsers follow the AoN link
     const $ = sel => sheet.querySelector(sel);
+    const wishButton = document.getElementById('sheet-wish');
+    let sheetItem = null;
+    function syncWish() {
+        if (!window.Wishlist || !sheetItem) return;
+        const on = Wishlist.has(wishKey(sheetItem));
+        wishButton.hidden = false;
+        wishButton.setAttribute('aria-pressed', String(on));
+        wishButton.querySelector('.wish-star').innerHTML = on ? '&#9733;' : '&#9734;';
+        wishButton.querySelector('.wish-label').textContent = on ? 'On your wishlist' : 'Add to wishlist';
+    }
+    if (wishButton) wishButton.addEventListener('click', () => {
+        if (sheetItem) Wishlist.toggle(wishKey(sheetItem), sheetItem.name);
+        syncWish();
+    });
     const icon = kind => `<svg class="ico" aria-hidden="true"><use href="${window.SHOP_ICONS}#i-${esc(kind)}"></use></svg>`;
 
     function openItem(item) {
@@ -131,6 +155,8 @@
         $('.summary').textContent = item.summary || '';
         $('.scroll-note').hidden = !item.scroll;
         $('.aon').href = item.url;
+        sheetItem = item;
+        syncWish();
         sheet.showModal();
         sheet.scrollTop = 0;
     }

@@ -19,6 +19,9 @@ let heroes = [];
 let conditionList = [];
 let conditionByKey = {};
 let openCondition = null;     // member id whose "add condition" form is open
+// The "group" each condition has in etc/conditions.json, in picker order
+const CONDITION_GROUPS = [['combat', 'Combat'], ['senses', 'Senses and detection'], ['dying', 'Dying and injury'],
+    ['attitude', 'Attitude'], ['object', 'Objects']];
 let focusAfter = null;        // data-focus of the input to focus after the next draw
 const statblocks = {};
 const openStatblocks = new Set();  // slots whose stat block is expanded
@@ -45,7 +48,7 @@ async function loadAll() {
         heroes = heroData.heroes;
         conditionList = condData.conditions;
         conditionByKey = Object.fromEntries(conditionList.map(c => [c.key, c]));
-        $('party-panel').open = !heroes.length;
+        $('party-panel').open = true;
         renderParty();
         render();
         loadRecentFights();
@@ -99,10 +102,10 @@ function renderStatus() {
         text = `Round ${fight.round} · ${current ? slotLabel(current) + "'s turn" : 'no one left standing'}`;
     }
     $('round-status').textContent = text;
-    $('next-btn').textContent = fight.round === 0 ? 'Start combat' : 'Next turn';
+    $('next-btn').querySelector('.btn-label').textContent = fight.round === 0 ? 'Start combat' : 'Next turn';
     $('undo-btn').disabled = !fight.can_undo;
     const unrolled = monsters.filter(s => s.init == null).length;
-    $('roll-btn').textContent = unrolled ? `Roll monster initiative (${unrolled})` : 'Reroll all monsters';
+    $('roll-btn').querySelector('.btn-label').textContent = unrolled ? `Roll monster initiative (${unrolled})` : 'Reroll all monsters';
 }
 
 function dieNote(slot) {
@@ -159,8 +162,14 @@ function initBlock(slot, i) {
 
 function renderOrder() {
     if (!fight.slots.length) {
-        $('order').innerHTML = `<li class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-gray-400">
-            No one in the fight. Add your party (right), then press <strong>New fight</strong>.</li>`;
+        const seated = heroes.filter(h => h.active);
+        $('order').innerHTML = seated.length
+            ? `<li class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-gray-400">
+                <p>No one in the fight yet. Your party is saved: <strong class="text-white">${esc(seated.map(h => h.name).join(', '))}</strong>.
+                They join on their own when you add monsters.</p>
+                <button type="button" data-seat-party class="btn btn-primary mt-3">Bring in the party</button></li>`
+            : `<li class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-gray-400">
+                No one in the fight. Add your heroes in <strong>Party</strong>: they are saved and join every fight from then on.</li>`;
         return;
     }
     $('order').innerHTML = fight.slots.map((slot, i) => slot.side === 'hero' ? heroCard(slot, i) : monsterCard(slot, i)).join('');
@@ -252,7 +261,11 @@ function conditionChips(member) {
 
 function conditionForm(slot, member) {
     if (openCondition !== member.id) return '';
-    const options = conditionList.map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join('');
+    const options = CONDITION_GROUPS.map(([group, label]) => {
+        const opts = conditionList.filter(c => (c.group || 'combat') === group)
+            .map(c => `<option value="${esc(c.key)}">${esc(c.name)}</option>`).join('');
+        return opts ? `<optgroup label="${label}">${opts}</optgroup>` : '';
+    }).join('');
     return `<form data-cond-form="${esc(member.id)}" class="flex flex-wrap items-end gap-2 bg-gray-900 rounded p-2 mt-2 text-sm">
         <label class="text-xs text-gray-400">Condition
             <select name="key" data-focus="cond-${esc(member.id)}" class="block bg-gray-800 border border-gray-600 rounded px-2 py-1 text-white">${options}</select></label>
@@ -600,7 +613,8 @@ $('order').addEventListener('click', e => {
     const t = e.target.closest('button');
     if (!t) return;
     const d = t.dataset;
-    if (d.heal) hpChange(d.heal, $(`dmg-${d.heal}`).value, true);
+    if (d.seatParty !== undefined) send({ op: 'new' });
+    else if (d.heal) hpChange(d.heal, $(`dmg-${d.heal}`).value, true);
     else if (d.color) send({ op: 'color', member: d.color, color: COLORS[(COLORS.indexOf(d.current) + 1) % COLORS.length] });
     else if (d.move) send({ op: 'move', slot: d.slot, by: parseInt(d.move, 10) });
     else if (d.remove) {

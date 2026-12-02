@@ -80,6 +80,19 @@ def test_new_fight_seats_the_active_heroes():
     assert [s['name'] for s in state['slots']] == ['Ezren', 'Merisiel']
 
 
+def test_monsters_into_an_empty_fight_bring_the_saved_party():
+    # The dungeon turn's Fight button or a search, with no New fight first
+    state = run(combat.new_state(), {'op': 'add', 'creatures': [{'key': MORLOCK['key'], 'count': 1}]})
+    assert [s['name'] for s in state['slots']] == ['Ezren', 'Merisiel', 'Morlock']
+
+
+def test_a_fight_the_gm_set_up_keeps_its_heroes_as_they_are():
+    state = fresh()
+    state = run(state, {'op': 'remove', 'slot': state['slots'][0]['id']},
+                {'op': 'add', 'creatures': [{'key': MORLOCK['key'], 'count': 1}]})
+    assert [s['name'] for s in state['slots']] == ['Merisiel', 'Morlock']
+
+
 def test_ties_go_to_the_monsters():
     state = fresh({'op': 'add', 'creatures': [{'key': MORLOCK['key'], 'count': 1}]})
     hero, monster = state['slots'][0], monsters(state)[0]
@@ -188,6 +201,13 @@ def test_clumsy_hits_ac_reflex_and_ranged_only():
     eff = effective(with_conditions({'key': 'clumsy', 'value': 1}))
     assert (eff['ac'], eff['saves']['ref'], eff['saves']['fort']) == (16, 10, 7)
     assert [s['bonus'] for s in eff['strikes']] == [9, 9, 7]
+
+
+def test_encumbered_brings_clumsy_1_and_dying_knocks_out():
+    eff = effective(with_conditions({'key': 'encumbered'}))
+    assert (eff['ac'], eff['saves']['ref']) == (16, 10)
+    eff = effective(with_conditions({'key': 'dying', 'value': 1}))
+    assert eff['ac'] == 17 - 4 - 2   # unconscious -4 status, off-guard -2 circumstance
 
 
 def test_stupefied_lowers_spells():
@@ -384,10 +404,13 @@ def test_room_index_is_sound():
 
 def test_conditions_are_sound():
     table = conditions()
+    # Every condition in Player Core, by remaster AoN page
+    assert sorted(int(c['url'].split('=')[1]) for c in table.values()) == list(range(58, 100))
     for key, cond in table.items():
         assert cond['url'].startswith('/Conditions.aspx?ID=')
+        assert cond['group'] in ('combat', 'senses', 'dying', 'attitude', 'object'), key
         for implied in cond.get('implies', []):
-            assert implied in table, (key, implied)
+            assert (implied['key'] if isinstance(implied, dict) else implied) in table, (key, implied)
         for p in cond.get('penalties', []):
             assert p['type'] in ('status', 'circumstance')
             for stat in p['stats']:

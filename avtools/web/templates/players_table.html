@@ -1,0 +1,33 @@
+{% extends 'players_base.html' %}
+{% block page_title %}At the table{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl sm:text-4xl font-bold mb-1">At the table</h1>
+<p class="text-gray-400 mb-6">The dice jar and the turn order, live from the GM's screen. Keep it open on your phone.
+    <span id="stamp" class="text-xs text-gray-500"></span></p>
+
+<div class="grid gap-4 lg:grid-cols-3">
+    <section aria-labelledby="jar-heading" class="bg-gray-800 border border-gray-700 rounded-lg p-4">
+        <h2 id="jar-heading" class="text-xl font-bold mb-2">Dice jar</h2>
+        <div id="jar" aria-live="polite"></div>
+        <p class="text-sm text-gray-400 mt-3">Every die is 10 minutes in the dungeon. When the jar reaches {{ view.roll_at }}, the GM rolls
+            for what finds you. <a href="/players/guide" class="text-blue-300 underline">How the jar works</a></p>
+    </section>
+
+    <section aria-labelledby="fight-heading" class="bg-gray-800 border border-gray-700 rounded-lg p-4 lg:col-span-2">
+        <div class="flex items-baseline justify-between gap-2 mb-2">
+            <h2 id="fight-heading" class="text-xl font-bold">Initiative</h2>
+            <span id="round" class="text-sm text-gray-300"></span>
+        </div>
+        <ol id="order" class="space-y-2" aria-live="polite"></ol>
+        <p class="text-xs text-gray-500 mt-3">Monsters show how hurt they look, never their numbers. Track your own HP in Pathbuilder.
+            <a href="/players/conditions" class="text-blue-300 underline">What a condition does</a></p>
+    </section>
+</div>
+
+<script type="application/json" id="table-data">{{ view | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/players_table.js') }}"></script>
+{% endblock %}

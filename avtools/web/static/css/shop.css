@@ -277,6 +277,17 @@ html:has(dialog[open]) { overflow: hidden; }
 .sheet-pills { margin: 0 0 .25rem; display: flex; flex-wrap: wrap; gap: .35rem; }
 .sheet-price { margin: 0; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .sheet-price .qty { font-size: 1rem; margin-left: .4rem; vertical-align: middle; }
+/* Wishlist: the sheet's toggle and a star on wished tiles (static/js/wishlist.js) */
+.sheet .wish {
+    margin-top: .5rem; padding: .35rem .75rem; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700;
+    background: transparent; color: var(--ink); border: 2px solid var(--soft);
+}
+.sheet .wish[aria-pressed="true"] { border-color: #d4a017; color: var(--ink); background: color-mix(in srgb, #d4a017 18%, transparent); }
+.wish-star { color: #d4a017; }
+.item.wished .tile::after {
+    content: "\2605"; position: absolute; top: .3rem; right: .45rem; font-size: 1.1rem; line-height: 1;
+    color: #d4a017; text-shadow: 0 0 3px rgba(0, 0, 0, .6);
+}
 .facts { margin: 1rem 0 0; padding-top: .6rem; border-top: 1px solid var(--line); }
 .facts div { margin: 0 0 .2rem; }
 .facts dt { display: inline; font-weight: 700; }

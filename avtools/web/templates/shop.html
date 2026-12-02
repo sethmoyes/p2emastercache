@@ -134,7 +134,7 @@ try {
     <div class="medallion medallion-small">{{ icon(theme.crest) }}</div>
     <div class="foot-band band">
         <nav class="foot-links" aria-label="Leave the shop">
-            <a href="#top">Back to top</a><a href="/players">All shops</a><a href="/atlas">Town map</a>
+            <a href="#top">Back to top</a><a href="/players">All shops</a><a href="/players/search">Wishlist and search</a><a href="/atlas">Town map</a>
         </nav>
     </div>
     <p class="credits">{{ shop.name }}, Otari. Item details from <a href="https://2e.aonprd.com" target="_blank" rel="noopener">Archives of Nethys</a>.
@@ -154,6 +154,9 @@ try {
             <div>
                 <p class="sheet-pills"></p>
                 <p class="sheet-price"></p>
+                <button type="button" class="wish" id="sheet-wish" aria-pressed="false" hidden>
+                    <span class="wish-star" aria-hidden="true"></span> <span class="wish-label">Add to wishlist</span>
+                </button>
             </div>
         </div>
         <dl class="facts"></dl>
@@ -210,5 +213,6 @@ try {
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='js/wishlist.js') }}"></script>
 <script src="{{ url_for('static', filename='js/shop.js') }}"></script>
 {% endblock %}

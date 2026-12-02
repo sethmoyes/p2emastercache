@@ -54,7 +54,13 @@ Data the tools read, in `etc/`:
   page and count, for the combat tracker. Hand-built from the floor docs' "Creatures
   by room" tables (remaster stat block where AoN has one; `as` keeps the book's name;
   `unresolved` lists what AoN lacks or the captions garble). Floor docs win.
-- **`conditions.json`** - PF2e conditions and what each does to a creature's numbers
+- **`conditions.json`** - every PF2e condition (remaster AoN IDs 58-99), what each does
+  to a creature's numbers, and a `group` (combat, senses, dying, attitude, object)
+- **`downtime_projects.json`** - presets for the party projects on `/players/downtime`
+  (Borbo's lessons, the cult folios, Aklo...), taken from the GM's campaign repo
+  (`~/Documents/Pathfider Second Edition Remastered/campaigns/<party>/notes/open-threads.md`
+  and the latest session). Re-read those before changing it. `gm_notes` never reach players.
+- **`otari_people.json`** - who's who in Otari from the Player's Guide, for `/players/people`
 - **`pathbuilder_items.json`** - rules text, traits and weapon/armor/shield numbers per
   item, for the shop pages' Pathbuilder export (`avtools/pathbuilder.py`); built by
   `bin/data_management/fetch_pathbuilder_items.py` from AoN
@@ -69,6 +75,18 @@ Data the tools read, in `etc/`:
 - Scroll rules (one use when cast; Learn a Spell for spellbook and familiar casters,
   spontaneous casters only at level-up or retraining) are worded once in
   `avtools/items.py` (`SCROLL_CASTING`, `SCROLL_LEARNING`).
+
+### Player tools (`avtools/web/players.py`, `avtools/downtime.py`)
+- `/players/search`: every shop's stock in one search; a wishlist kept in the browser
+  (`static/js/wishlist.js`, also starred on shop pages); `/players/pathbuilder.json`
+  exports picks from several shops as one pack.
+- `/players/downtime`: Earn Income, Craft, Learn a Spell and rune calculators (Player
+  Core tables in `avtools/downtime.py`) and the party projects, saved in
+  `DATA_DIR/state/projects.json`. Only the GM changes projects; players see no GM notes
+  and secret milestones read ??? until reached.
+- `/players/table`: the dice jar and initiative, polled live, with monsters shown as
+  unhurt/hurt/bloodied/down and never their numbers.
+- `/players/conditions`, `/players/people`: references; people notes stay in the browser.
 
 Lore that isn't data (the Player's Guide, the Inner Sea gazetteer, the older
 floor overview) lives in `common/campaign-reference/etc/`.

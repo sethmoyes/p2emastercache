@@ -212,7 +212,8 @@ def active_conditions(member):
         if key in active and (active[key] or 0) >= (value or 0):
             continue
         active[key] = value
-        pending += [(k, None) for k in table[key].get('implies', [])]
+        pending += [(k['key'], k.get('value')) if isinstance(k, dict) else (k, None)
+                    for k in table[key].get('implies', [])]
     return active
 
 
@@ -405,14 +406,18 @@ def apply(state, op, heroes=(), lookup=None):
     return state
 
 
+def _seat_party(state, heroes):
+    for hero in heroes:
+        if hero.get('active', True):
+            state['slots'].append(hero_slot(state, hero))
+
+
 def _new(state, op, heroes, lookup):
     keep_undo = state['undo']
     state.clear()
     state.update(new_state())
     state['undo'] = keep_undo
-    for hero in heroes:
-        if hero.get('active', True):
-            state['slots'].append(hero_slot(state, hero))
+    _seat_party(state, heroes)
 
 
 def _add_hero(state, op, heroes, lookup):
@@ -428,6 +433,8 @@ def _add(state, op, heroes, lookup):
     entries = op.get('creatures')
     if not isinstance(entries, list) or not entries:
         raise CombatError('Nothing to add')
+    if not state['slots']:
+        _seat_party(state, heroes)  # monsters into an empty fight: the saved party comes with them
     added, rolled = [], []
     for entry in entries[:20]:
         if not isinstance(entry, dict):

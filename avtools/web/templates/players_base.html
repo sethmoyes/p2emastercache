@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{# Layout for the players' tools: back to the market square, and the other tools #}
+{% block title %}{% block page_title %}{% endblock %} - Otari{% endblock %}
+{% block nav %}
+<nav class="flex flex-wrap items-center gap-2 mb-6 text-sm" aria-label="Players">
+    <a href="/players" class="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg">&larr; Market square</a>
+    {% for href, label in [('/players/search', 'Find an item'), ('/players/downtime', 'Downtime'), ('/players/table', 'At the table'),
+                           ('/players/conditions', 'Conditions'), ('/players/people', 'People of Otari')] %}
+    <a href="{{ href }}" class="px-3 py-2 rounded-lg {{ 'bg-blue-700 text-white' if request.path == href else 'bg-gray-800 hover:bg-gray-700 text-gray-200' }}"
+       {% if request.path == href %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+</nav>
+{% endblock %}

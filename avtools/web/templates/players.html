@@ -4,7 +4,24 @@
 {% block content %}
 {% include '_art.html' %}
 <h1 class="text-3xl sm:text-4xl font-bold mb-1">All Shops</h1>
-<p class="text-gray-400 mb-6">What's for sale in town this week.</p>
+<p class="text-gray-400 mb-4">What's for sale in town this week.</p>
+
+<section aria-labelledby="tools-heading" class="mb-6">
+    <h2 id="tools-heading" class="sr-only">Tools</h2>
+    <div class="grid gap-2 grid-cols-2 lg:grid-cols-5">
+        {% for href, icon, title, blurb in [
+            ('/players/search', '&#128269;', 'Find an item', 'Search every shop; keep a wishlist'),
+            ('/players/downtime', '&#9874;', 'Downtime', 'Your projects; earn, craft, learn, upgrade'),
+            ('/players/table', '&#127922;', 'At the table', 'Dice jar and turn order, live'),
+            ('/players/conditions', '&#9888;', 'Conditions', 'What each one does, in a line'),
+            ('/players/people', '&#128101;', 'People of Otari', "Who's who, with your notes")] %}
+        <a href="{{ href }}" class="flex items-start gap-3 bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-blue-500 rounded-lg p-3 transition">
+            <span class="text-2xl leading-none" aria-hidden="true">{{ icon | safe }}</span>
+            <span><span class="block font-bold">{{ title }}</span><span class="block text-xs text-gray-400">{{ blurb }}</span></span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
 
 <section aria-labelledby="shops-heading" class="mb-8">
     <h2 id="shops-heading" class="sr-only">Shops</h2>

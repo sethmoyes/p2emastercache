@@ -1,0 +1,74 @@
+{
+  "_about": "Presets for the party projects on the players' downtime page (/players/downtime): this campaign's own activities that build up a little at a time, mostly 10-minute dungeon-turn actions. Taken from the GM's campaign repo (Pathfider Second Edition Remastered/campaigns/<party>/notes/open-threads.md and the latest sessions/session-N.md); re-check those when they change. The GM adds a preset from the downtime page, then edits it there. gm_notes never reach the players; a milestone with secret: true reads ??? to them until the party reaches it. draft: true marks rules the GM still has to confirm.",
+  "parties": {
+    "party-1": {
+      "name": "Party 1 (Auri, Rhyomy, Chikara-gi, Juniper, Morwen, Nyara)",
+      "projects": [
+        {"id": "rhyomy-necrotic-ooze", "owner": "Rhyomy", "title": "Necrotic ooze for bombs",
+         "time": "10 minutes (adds 1 die to the jar)",
+         "check": "Crafting, DC set by the GM",
+         "success": "+1 dose of necrotic ooze", "critical": "+2 doses", "failure": "Nothing usable this time",
+         "unit": "doses", "goal": null, "start": 0, "draft": true,
+         "notes": "Collect necrotic ooze to craft the necrotic bombs for Rhyomy's launcher.",
+         "gm_notes": "From the GM's table talk (2026-11-16): Rhyomy gathers necrotic ooze and crafts necrotic bombs with a Crafting check. Not written up in the campaign repo yet: set the DC, how many doses make a bomb, and where the ooze can be found, then clear Draft.",
+         "milestones": []},
+        {"id": "auri-aklo", "owner": "Auri", "title": "Learning Aklo",
+         "time": "10 minutes of study (adds 1 die to the jar)",
+         "check": "Occultism or Society, DC set by the GM",
+         "success": "+1 progress", "critical": "+2 progress", "failure": "No progress",
+         "unit": "lessons", "goal": 10, "start": 0, "draft": true,
+         "notes": "Auri is teaching himself Aklo, the language scratched into the keep's walls.",
+         "gm_notes": "From the GM's table talk (2026-11-16): Auri is tracking progress toward learning Aklo. Not written up in the campaign repo yet: set the check, DC and goal. Payoffs in the book: Aklo gives +2 on the DC 22 Occultism check for the wrist bruises on Floor 5, reads the Challenger/Victor sigils, and lets him talk to the Floor 2 and Floor 8 creatures who speak only Aklo and Undercommon.",
+         "milestones": [
+           {"at": 5, "text": "Reads simple Aklo phrases and inscriptions"},
+           {"at": 10, "text": "Speaks and reads Aklo (add it to Pathbuilder)"}
+         ]}
+      ]
+    },
+    "party-2": {
+      "name": "Party 2 (Krev, Prunus, Sol Dera, Borbo)",
+      "projects": [
+        {"id": "borbo-first-steps", "owner": "Krev (anyone can help)", "title": "Borbo's first steps",
+         "time": "10 minutes (adds 1 die to the jar, like Treat Wounds)",
+         "check": "DC 18 Medicine or Crafting; others can Aid",
+         "success": "+1 step", "critical": "+2 steps", "failure": "No progress, but no harm",
+         "unit": "steps", "goal": 5, "start": 1,
+         "notes": "Borbo is awake in his doll body. Each lesson teaches him a little more.",
+         "gm_notes": "Session 10, Borbo's first steps. Step 1 was Krev's 10 minutes in B2. No fight in the lessons; the die in the jar is the price. Spotlight Prunus (a spirit new to a body herself): Aid with Nature or Medicine. The ancestry proof is Volluk's household ledger in C37's locked drawers, beside Korlok's contract.",
+         "milestones": [
+           {"at": 1, "text": "Moves his arms"},
+           {"at": 2, "text": "Sits up and turns his head; holds and hands over small things"},
+           {"at": 3, "text": "Stands and shuffles (Speed 10); can Interact, talk and Aid from a pack or a shoulder"},
+           {"at": 4, "text": "Walks at full Speed; Recall Knowledge and skill checks as normal"},
+           {"at": 5, "text": "Fights: Borbo joins as the fourth PC, at level 3"}
+         ]},
+        {"id": "cult-folios", "owner": "Krev (anyone can help)", "title": "The cult's folios",
+         "time": "10 minutes in a room with books (adds 1 die to the jar)",
+         "check": "DC 18 Religion or Occultism to decode a folio",
+         "success": "+1 folio", "critical": "+2 folios", "failure": "Nothing decoded",
+         "unit": "folios", "goal": 4, "start": 0,
+         "notes": "The cult's notes on bringing back the dead, scattered through every room with books. Each room only holds so many.",
+         "gm_notes": "Session 10, stage 2 of raising Augrael. Folios per room (book Bulk): C11 2, C14 2, C19 2, C27 1, C30 4, C33 6, C36 1, C37 2. Every two folios gives +1 to the ritual's checks, up to +2 (homebrew). The Pharasmin priest will want every folio burned afterward. Sol Dera's bardic lore and Prunus's Religion count.",
+         "milestones": [
+           {"at": 2, "text": "+1 to the rite's checks"},
+           {"at": 4, "text": "+2 to the rite's checks (the most the folios give)"}
+         ]},
+        {"id": "raise-augrael", "owner": "Krev", "title": "Raising Augrael",
+         "time": "Several sessions; one or two stages at a time",
+         "check": "Stages, mostly roleplay; the rite itself is a day of checks",
+         "success": "", "critical": "", "failure": "",
+         "unit": "stages", "goal": 6, "start": 0,
+         "notes": "A ghoul is dead, not sick, so nothing cures him: the only way back is the resurrect ritual. Augrael has to want it.",
+         "gm_notes": "Session 10, Krev's quest to raise Augrael. Rank 7 resurrect (he died years ago): 600 gp of diamonds (200 gp x level 3), a day to cast, a 13th-level leader with expert Religion (Pharasma's high priest in Absalom, via Vandy's letter to the Spiral Cross Cemetery), four secondary casters of level 2+ (Krev, Sol Dera, Prunus, Borbo). Fails at the first check if Augrael or Pharasma says no. Success: he lives, clumsy/drained/enfeebled 1 for a week. Crit: meets his god's agent, comes back changed. Crit fail: something else comes back. Stages need no order except the last.",
+         "milestones": [
+           {"at": 1, "text": "Ask him, and give him a reason to want a life again"},
+           {"at": 2, "text": "Decode the cult's folios (their own project)"},
+           {"at": 3, "text": "Gather 600 gp of diamonds"},
+           {"at": 4, "text": "Pay the priest's price", "secret": true},
+           {"at": 5, "text": "Destroy him, and keep a piece of him"},
+           {"at": 6, "text": "The rite in Absalom"}
+         ]}
+      ]
+    }
+  }
+}

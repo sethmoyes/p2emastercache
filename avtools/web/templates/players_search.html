@@ -1,0 +1,62 @@
+{% extends 'players_base.html' %}
+{% block page_title %}Find an item{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl sm:text-4xl font-bold mb-1">Find an item</h1>
+<p class="text-gray-400 mb-4">Everything for sale in Otari this week, across {{ shops | length }} shops. Star what you want: your
+    wishlist stays in this browser and shows where each item is in stock after every restock.</p>
+
+<section aria-labelledby="wish-heading" class="bg-gray-800 border border-gray-700 rounded-lg p-4 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <h2 id="wish-heading" class="text-lg font-bold">Your wishlist <span id="wish-count" class="text-sm text-gray-400 font-normal"></span></h2>
+        <div class="flex flex-wrap gap-2">
+            <button type="button" id="wish-export" class="bg-blue-700 hover:bg-blue-600 px-3 py-1.5 rounded text-sm" hidden>Add in-stock items to Pathbuilder</button>
+            <button type="button" id="wish-clear" class="bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded text-sm" hidden>Clear</button>
+        </div>
+    </div>
+    <p id="wish-empty" class="text-sm text-gray-400">Nothing yet. Tap the star next to an item, here or in any shop.</p>
+    <ul id="wish-list" class="divide-y divide-gray-700" role="list"></ul>
+</section>
+
+<div class="sticky top-0 z-10 bg-gray-900/95 backdrop-blur py-3 mb-2">
+    <div class="grid gap-2 grid-cols-2 sm:grid-cols-6">
+        <label class="col-span-2"><span class="sr-only">Search</span>
+            <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Name, trait, shop..."
+                   class="w-full bg-gray-800 border border-gray-600 focus:border-blue-500 focus:outline-none rounded-lg px-3 py-2"></label>
+        <label><span class="sr-only">Kind</span>
+            <select id="kind" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-2 py-2">
+                <option value="">Any kind</option>
+                {% for k in kinds %}<option value="{{ k }}">{{ k | capitalize }}</option>{% endfor %}
+            </select></label>
+        <label><span class="sr-only">Rarity</span>
+            <select id="rarity" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-2 py-2">
+                <option value="">Any rarity</option><option>common</option><option>uncommon</option><option>rare</option>
+            </select></label>
+        <label class="flex items-center gap-2 text-sm text-gray-300">Max level
+            <input id="maxlevel" type="number" min="0" max="25" inputmode="numeric" class="w-full min-w-0 bg-gray-800 border border-gray-600 rounded-lg px-2 py-2"></label>
+        <label class="flex items-center gap-2 text-sm text-gray-300">Max gp
+            <input id="maxgp" type="number" min="0" inputmode="numeric" class="w-full min-w-0 bg-gray-800 border border-gray-600 rounded-lg px-2 py-2"></label>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-sm">
+        <p id="result-count" class="text-gray-400" aria-live="polite"></p>
+        <label class="text-gray-300">Sort
+            <select id="sort" class="bg-gray-800 border border-gray-600 rounded px-2 py-1">
+                <option value="name">Name</option><option value="price">Price</option><option value="level">Level</option><option value="shop">Shop</option>
+            </select></label>
+    </div>
+</div>
+
+<ul id="results" class="divide-y divide-gray-800" role="list"></ul>
+<button type="button" id="more" class="mt-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded" hidden>Show more</button>
+
+<form id="pb-form" method="post" action="/players/pathbuilder.json" hidden></form>
+<p class="text-xs text-gray-500 mt-8">The Pathbuilder export needs Pathbuilder's paid version. <a href="/players/pathbuilder" class="underline">How to import it</a>.
+    Item details from <a href="https://2e.aonprd.com" target="_blank" rel="noopener" class="underline">Archives of Nethys</a>.</p>
+
+<script type="application/json" id="stock-data">{{ stock | tojson }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wishlist.js') }}"></script>
+<script src="{{ url_for('static', filename='js/players_search.js') }}"></script>
+{% endblock %}

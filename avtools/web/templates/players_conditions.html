@@ -1,0 +1,65 @@
+{% extends 'players_base.html' %}
+{% block page_title %}Conditions{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl sm:text-4xl font-bold mb-1">Conditions</h1>
+<p class="text-gray-400 mb-4">Every condition in Player Core, in a line each. Tap a name for the full rules on Archives of Nethys.</p>
+
+<div class="sticky top-0 z-10 bg-gray-900/95 backdrop-blur py-3 mb-4">
+    <label for="cond-filter" class="sr-only">Find a condition</label>
+    <input id="cond-filter" type="search" autocomplete="off" enterkeyhint="search" placeholder="Find: frightened, off-guard, flat check..."
+           class="w-full bg-gray-800 border border-gray-600 focus:border-blue-500 focus:outline-none rounded-lg px-3 py-2">
+</div>
+
+<div class="bg-gray-800 border border-gray-700 rounded-lg p-4 mb-6 text-sm text-gray-300">
+    <p><strong class="text-white">Penalties of the same type don't stack.</strong> Frightened 2 and sickened 1 are both status
+        penalties, so you take -2, not -3. A status penalty and a circumstance penalty (like off-guard) do add up.</p>
+</div>
+
+{% for label, conds in groups if conds %}
+<section class="mb-8 cond-group" aria-labelledby="g-{{ loop.index }}">
+    <h2 id="g-{{ loop.index }}" class="text-xl font-bold mb-2">{{ label }}</h2>
+    <dl class="grid gap-2 sm:grid-cols-2">
+        {% for c in conds %}
+        <div class="cond bg-gray-800 border border-gray-700 rounded-lg p-3"
+             data-search="{{ (c.name ~ ' ' ~ c.summary) | lower }}" id="{{ c.key }}">
+            <dt class="font-bold">
+                <a href="{{ c.url }}" target="_blank" rel="noopener" class="hover:underline">{{ c.name }}</a>
+                {% if c.valued %}<span class="text-xs text-gray-400 font-normal">has a value</span>{% endif %}
+            </dt>
+            <dd class="text-sm text-gray-300 mt-1">{{ c.summary }}
+                {% if c.implies %}<span class="block text-xs text-gray-400 mt-1">Also:
+                    {% for i in c.implies %}{% set k = i.key if i is mapping else i %}<a href="#{{ k }}" class="underline">{{ names[k] }}{{ ' ' ~ i.value if i is mapping and i.value }}</a>{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}
+            </dd>
+        </div>
+        {% endfor %}
+    </dl>
+</section>
+{% endfor %}
+<p id="cond-none" class="text-gray-400" hidden>No condition matches that.</p>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Hide conditions (and empty groups) that don't match the filter
+(function () {
+    const input = document.getElementById('cond-filter');
+    input.addEventListener('input', () => {
+        const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let any = false;
+        document.querySelectorAll('.cond-group').forEach(group => {
+            let shown = 0;
+            group.querySelectorAll('.cond').forEach(c => {
+                const hit = words.every(w => c.dataset.search.includes(w));
+                c.hidden = !hit;
+                shown += hit;
+            });
+            group.hidden = !shown;
+            any = any || shown > 0;
+        });
+        document.getElementById('cond-none').hidden = any;
+    });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+})();
+</script>
+{% endblock %}
