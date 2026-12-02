@@ -7,11 +7,18 @@ import pytest
 from avtools.web.render import render_markdown
 
 
-@pytest.mark.parametrize('url', ['/', '/players', '/players/shop/wrins_wonders', '/players/guide', '/players/pathbuilder',
+@pytest.mark.parametrize('url', ['/', '/players', '/players/shop/wrins_wonders', '/players/rules', '/players/pathbuilder',
                                  '/gm', '/gm/admin', '/atlas', '/healthz', '/api/maps', '/api/session',
                                  '/api/gm-merchants', '/api/gm-doc/quick-reference', '/api/merchant-generator'])
 def test_pages_load(client, url):
     assert client.get(url).status_code == 200
+
+
+@pytest.mark.parametrize('url', ['/gm', '/gm/threat', '/gm/combat', '/gm/admin', '/players', '/players/dungeon',
+                                 '/players/table', '/players/search', '/players/conditions', '/players/people',
+                                 '/players/rules', '/players/pathbuilder', '/players/shop/wrins_wonders', '/atlas'])
+def test_every_page_links_back_to_the_main_menu(client, url):
+    assert 'href="/"' in client.get(url).get_data(as_text=True)
 
 
 @pytest.mark.parametrize('method,url', [('POST', '/api/view-doc'), ('GET', '/api/download-doc?path=/etc/passwd'),

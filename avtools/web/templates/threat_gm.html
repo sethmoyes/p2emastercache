@@ -1,0 +1,138 @@
+{% extends 'gm_base.html' %}
+{% block title %}Threat bowl - GM{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+    /* Phone: one column in the order the GM reaches for things (data-order); laptop: two columns */
+    .tb-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .tb-col { display: contents; }
+    .tb-col > [data-order="1"] { order: 1; } .tb-col > [data-order="2"] { order: 2; } .tb-col > [data-order="3"] { order: 3; }
+    .tb-col > [data-order="4"] { order: 4; } .tb-col > [data-order="5"] { order: 5; } .tb-col > [data-order="6"] { order: 6; }
+    @media (min-width: 900px) {
+        .tb-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+        .tb-col { display: flex; flex-direction: column; gap: .75rem; }
+        .tb-col > [data-order] { order: 0; }
+    }
+    .tb-beads { display: flex; flex-wrap: wrap; gap: .35rem; margin: .75rem 0 .5rem; }
+    .tb-bead { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--bg2); border: 1px solid var(--line); }
+    .tb-bead.on { background: radial-gradient(circle at 35% 30%, #ff9b78, var(--ember) 60%, #6e1f0b); border-color: #e0724b; }
+    .tb-count { font-family: var(--display); font-size: 2rem; color: var(--ink); }
+    .tb-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .tb-full { background: #4a1d12; border: 1px solid var(--ember2); border-radius: 10px; padding: .5rem .75rem; font-weight: 700; color: #ffd9cc; margin-top: .5rem; }
+    .tb-abilities { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+    .tb-ability { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .9rem .5rem; border-radius: var(--radius);
+                  background: var(--surface); border: 1px solid var(--line2); color: var(--ink); cursor: pointer; font: inherit; }
+    .tb-ability:hover:not(:disabled) { border-color: var(--accent); background: var(--raised); }
+    .tb-ability:disabled { opacity: .4; cursor: not-allowed; }
+    .tb-ability .ico { width: 2.6rem; height: 2.6rem; color: var(--accent); }
+    .tb-ability .name { font-family: var(--display); font-weight: 700; }
+    .tb-ability .cost { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 7rem; }
+    .tb-ability .cost i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--ember); }
+    .tb-sign { font-style: italic; color: var(--ink2); }
+    .tb-status { border-radius: var(--radius); padding: .75rem 1rem; margin-bottom: .6rem; }
+    .tb-status.incoming { background: #3b1010; border: 1px solid #ef4444; }
+    .tb-status.avoided { background: #0f3a24; border: 1px solid #22c55e; }
+    .tb-where { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1.25rem; }
+    .tb-where h1 { flex-basis: 100%; margin: 0; }
+    .tb-where .tb-floor { flex: 1 1 16rem; }
+    .tb-where .stepper { width: 9rem; }
+    .tb-where .tb-open { flex-basis: 100%; }
+    .tb-ability .pool { font-size: .8125rem; color: var(--soft); }
+    .tb-uses { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .45rem; }
+    .tb-uses li { display: flex; gap: .6rem; align-items: baseline; }
+    .tb-uses .coins { flex: none; min-width: 2.2rem; color: #6ee7a8; font-weight: 800; }
+    .tb-log { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .85rem; }
+    .tb-log .players { color: #9fe0bd; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="panel tb-where" aria-label="Where the party is">
+    <h1 class="panel-title big">Threat bowl</h1>
+    <div class="tb-field tb-floor">
+        <label for="tb-floor" class="eyebrow">Floor the party is on</label>
+        <select id="tb-floor" class="field"></select>
+    </div>
+    <div class="tb-field">
+        <label for="tb-level" class="eyebrow">Party level</label>
+        <div class="stepper">
+            <button type="button" data-step="tb-level" data-by="-1" aria-label="Lower party level">&minus;</button>
+            <input id="tb-level" type="number" min="1" max="20" class="field">
+            <button type="button" data-step="tb-level" data-by="1" aria-label="Raise party level">+</button>
+        </div>
+    </div>
+    <div class="tb-field">
+        <label for="tb-size" class="eyebrow">Party size</label>
+        <div class="stepper">
+            <button type="button" data-step="tb-size" data-by="-1" aria-label="Fewer heroes">&minus;</button>
+            <input id="tb-size" type="number" min="1" max="8" class="field">
+            <button type="button" data-step="tb-size" data-by="1" aria-label="More heroes">+</button>
+        </div>
+    </div>
+    <label class="check tb-open"><input type="checkbox" id="open-table"> Players can act from their phones
+        (<a href="/players/dungeon" class="underline">/players/dungeon</a>)</label>
+</section>
+
+<div id="error" aria-live="assertive"></div>
+
+<div class="tb-grid">
+    <div class="tb-col">
+        <section class="panel" aria-labelledby="bowl-heading" data-order="1">
+            <div class="panel-head">
+                <h2 id="bowl-heading" class="panel-title">The bowl</h2>
+                <span id="floor" class="muted text-sm"></span>
+            </div>
+            <div class="tb-row"><span class="tb-count" id="bowl-count">0</span><span class="muted" id="bowl-cap"></span></div>
+            <div class="tb-beads" id="beads" aria-hidden="true"></div>
+            <div class="tb-row">
+                <button type="button" class="btn btn-danger" data-beads="1" data-reason="10 minutes">+1 &middot; 10 min</button>
+                <button type="button" class="btn btn-danger" data-beads="2" data-reason="noise">+2 &middot; Noise</button>
+                <button type="button" class="btn" data-beads="6" data-reason="long rest">+6 &middot; Long rest</button>
+                <button type="button" class="btn btn-ghost" data-beads="-1" data-reason="GM">&minus;1</button>
+            </div>
+            <div id="full" class="tb-full" hidden>The bowl is full. More beads spill and are lost: spend some.</div>
+        </section>
+
+        <section class="panel" aria-labelledby="party-heading" data-order="5">
+            <h2 id="party-heading" class="panel-title" style="margin-bottom:.6rem">Prepared tokens</h2>
+            <div class="tb-row">
+                <span>Prepared tokens: <b id="tokens">0</b></span>
+                <button type="button" class="btn btn-sm btn-icon" id="token-minus" aria-label="One fewer token">&minus;</button>
+                <button type="button" class="btn btn-sm btn-icon" id="token-plus" aria-label="One more token">+</button>
+            </div>
+            <p class="eyebrow" style="margin-top:.9rem">What the players can spend them on</p>
+            <ul class="tb-uses" id="token-uses"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="log-heading" data-order="6">
+            <h2 id="log-heading" class="panel-title" style="margin-bottom:.6rem">What happened</h2>
+            <ol class="tb-log" id="log" aria-live="polite"></ol>
+        </section>
+    </div>
+
+    <div class="tb-col">
+        <section class="panel" aria-labelledby="abilities-heading" data-order="2">
+            <h2 id="abilities-heading" class="panel-title" style="margin-bottom:.6rem">Spend beads</h2>
+            <div class="tb-abilities" id="abilities"></div>
+            <p class="text-sm muted mt-2">Each deals an event of that type from <b id="pool-floor"></b> out of the event pool, sized to the party. Nothing repeats until the pile for this floor runs out. The players see a warning first, then you reveal it.</p>
+        </section>
+
+        <section aria-labelledby="play-heading" data-order="3">
+            <h2 id="play-heading" class="sr-only">In play</h2>
+            <div id="played"></div>
+        </section>
+
+        <section aria-labelledby="opp-heading" data-order="4">
+            <h2 id="opp-heading" class="sr-only">The players' last search</h2>
+            <div id="opportunity"></div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>const ICONS = "{{ url_for('static', filename='icons/icons.svg') }}";</script>
+<script src="{{ url_for('static', filename='js/encounter_card.js') }}"></script>
+<script src="{{ url_for('static', filename='js/threat_gm.js') }}"></script>
+{% endblock %}

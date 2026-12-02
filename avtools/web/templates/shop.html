@@ -29,7 +29,7 @@ try {
 <div class="shop" data-shop="{{ theme.slug }}">
 
 <header class="runhead band" id="top">
-    <a href="/players" class="runhead-back">&larr; All shops</a>
+    <span class="runhead-links"><a href="/players" class="runhead-back">&larr; All shops</a><a href="/" class="runhead-back">Main menu</a></span>
     <span class="runhead-title">Otari</span>
     <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Switch light or dark">
         <span class="mode-dark">Dark</span><span class="mode-light">Light</span>
@@ -134,7 +134,7 @@ try {
     <div class="medallion medallion-small">{{ icon(theme.crest) }}</div>
     <div class="foot-band band">
         <nav class="foot-links" aria-label="Leave the shop">
-            <a href="#top">Back to top</a><a href="/players">All shops</a><a href="/players/search">Wishlist and search</a><a href="/atlas">Town map</a>
+            <a href="#top">Back to top</a><a href="/players">All shops</a><a href="/players/search">Wishlist and search</a><a href="/atlas">Town map</a><a href="/">Main menu</a>
         </nav>
     </div>
     <p class="credits">{{ shop.name }}, Otari. Item details from <a href="https://2e.aonprd.com" target="_blank" rel="noopener">Archives of Nethys</a>.

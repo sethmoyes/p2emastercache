@@ -12,7 +12,7 @@
         <img src="{{ p.portrait }}" alt="{{ p.name }}" class="w-full h-40 object-cover object-top" loading="lazy">
         {% else %}
         <div class="w-full h-40 flex items-center justify-center text-5xl font-bold text-white/80" aria-hidden="true"
-             style="background:linear-gradient(135deg,{{ (p.tint or ('#1f2937', '#4b5563'))[0] }},{{ (p.tint or ('#1f2937', '#4b5563'))[1] }})">{{ p.icon or p.name[0] }}</div>
+             style="background:linear-gradient(135deg,{{ (p.tint or ('#5a2410', '#9b5a26'))[0] }},{{ (p.tint or ('#5a2410', '#9b5a26'))[1] }})">{{ p.icon or p.name[0] }}</div>
         {% endif %}
         <div class="p-4 flex flex-col flex-grow">
             <h2 id="person-{{ loop.index }}" class="text-lg font-bold">{{ p.name }}</h2>

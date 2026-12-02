@@ -133,7 +133,21 @@ body.gm-page {
 }
 .gm-out a:hover { color: var(--ink) !important; background: rgba(255, 255, 255, .06); }
 .gm-out a .ico { width: .95rem; height: .95rem; }
+.gm-tabs a { white-space: nowrap; }
+.gm-out a.gm-home { color: var(--accent) !important; font-weight: 700; }
 
+/* Laptops: Shops and Atlas keep only their icons, so the page tabs stay on one line */
+@media (max-width: 1400px) {
+    .gm-out a:not(.gm-home) span { display: none; }
+}
+/* Small laptops and tablets: the wordmark goes (the logo stays), the tabs tighten, the chip loses its pips */
+@media (max-width: 1100px) { .gm-brand-name { display: none; } }
+@media (max-width: 1000px) {
+    .gm-tabs a { padding: 0 .6rem; }
+    .gm-status .pips { display: none; }
+}
+/* Just above the phone layout the tabs drop their icons (the bottom bar brings them back) */
+@media (min-width: 761px) and (max-width: 900px) { .gm-tabs a .ico { display: none; } }
 /* Medium screens: the status chip drops its labels */
 @media (max-width: 1100px) {
     .gm-status .lbl { display: none; }
@@ -144,6 +158,7 @@ body.gm-page {
     .gm-nav-inner { gap: .5rem; }
     .gm-brand-name { font-size: 1rem; }
     .gm-out a span { display: none; }
+    .gm-out a.gm-home span { display: inline; }   /* the way out keeps its words on a phone */
     .gm-tabs {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         gap: 0; padding: 0 0 env(safe-area-inset-bottom, 0px);

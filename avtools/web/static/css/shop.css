@@ -45,6 +45,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .runhead a, .runhead button { color: var(--band-ink); font: inherit; font-weight: 600; }
 .runhead-back { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .25rem; text-decoration: none; }
+.runhead-links { display: flex; flex-wrap: wrap; column-gap: .9rem; }
 .runhead-title {
     font-family: var(--display), var(--serif); font-weight: var(--display-weight);
     color: var(--trim); letter-spacing: .14em; text-transform: uppercase; font-size: .9375rem;

@@ -1,0 +1,259 @@
+{% extends 'players_base.html' %}
+{% from '_icons.html' import icon %}
+{% block page_title %}How the dungeon works{% endblock %}
+
+{% block page_head %}
+<style>
+    /* The rules page: two systems, each a picture first (a flow of steps), then cards. */
+    .rl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .rl * { min-width: 0; }   /* long text wraps instead of pushing the page wider than a phone */
+    .rl .ico { display: block; }
+    .rl-switch { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    .rl-pick { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.1rem; border-radius: 1.1rem; text-decoration: none;
+               color: var(--ink); background: var(--surface); border: 2px solid var(--line); min-height: 5rem; }
+    .rl-pick:hover { border-color: var(--accent); }
+    .rl-pick .medal { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center;
+                      background: radial-gradient(circle at 35% 30%, var(--band2), var(--band)); color: var(--trim); box-shadow: 0 0 0 2px var(--trim) inset; }
+    .rl-pick .medal .ico { width: 1.8rem; height: 1.8rem; }
+    .rl-pick b { display: block; font-family: var(--display); font-size: 1.25rem; }
+    .rl-pick small { color: var(--soft); font-size: .95rem; }
+    .rl-tag { display: inline-block; font-size: .75rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase;
+              border-radius: 999px; padding: .1rem .55rem; margin-left: .35rem; vertical-align: middle; background: var(--accent); color: var(--on-accent); }
+
+    .rl-sys { scroll-margin-top: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; }
+    .rl-sys > h2 { font-size: 1.8rem; color: var(--accent); margin: 0 0 .25rem; display: flex; align-items: center; gap: .6rem; }
+    .rl-sys > h2 .ico { width: 2rem; height: 2rem; }
+    .rl-sys > p.lead { color: var(--soft); margin: 0 0 1.25rem; font-size: 1.05rem; max-width: 46rem; }
+    .rl-sys h3 { font-size: 1.25rem; margin: 1.75rem 0 .75rem; color: var(--ink); }
+
+    /* The flow: numbered steps, joined by arrows (down on a phone, across on a laptop) */
+    .rl-flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.6rem; counter-reset: step; }
+    .rl-step { position: relative; display: flex; gap: .9rem; align-items: center; background: var(--bg2); border: 1px solid var(--line);
+               border-radius: 1rem; padding: .85rem 1rem; counter-increment: step; }
+    .rl-step::before { content: counter(step); position: absolute; top: -.7rem; left: -.5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+                       display: grid; place-items: center; font-weight: 900; font-size: .875rem; background: var(--accent); color: var(--on-accent); }
+    .rl-step:not(:last-child)::after { content: ""; position: absolute; left: 50%; bottom: -1.35rem; width: 0; height: 0;
+                                       border: .55rem solid transparent; border-top: .7rem solid var(--trim); transform: translateX(-50%); }
+    .rl-pic { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; }
+    .rl-pic .ico { width: 1em; height: 1em; }
+    .rl-step b { display: block; font-size: 1.1rem; }
+    .rl-step span.txt { color: var(--soft); line-height: 1.35; }
+    @media (min-width: 60rem) {
+        .rl-flow { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1.4rem; }
+        .rl-step { flex-direction: column; text-align: center; padding: 1.1rem .75rem; }
+        .rl-step:not(:last-child)::after { left: auto; right: -1.3rem; top: 50%; bottom: auto; transform: translateY(-50%);
+                                           border: .55rem solid transparent; border-left: .7rem solid var(--trim); }
+    }
+    .p-red { background: rgba(239, 68, 68, .16); color: #fca5a5; }
+    .p-gold { background: rgba(245, 158, 11, .16); color: #fcd34d; }
+    .p-green { background: rgba(34, 197, 94, .16); color: #86efac; }
+    .p-blue { background: rgba(59, 130, 246, .18); color: #93c5fd; }
+    .p-violet { background: rgba(167, 139, 250, .18); color: #c4b5fd; }
+
+    /* Price list and card grids */
+    .rl-cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+    .rl-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 1rem; padding: .9rem; display: flex; gap: .75rem; align-items: flex-start; }
+    .rl-card .rl-pic { width: 3rem; height: 3rem; font-size: 1.6rem; }
+    .rl-card b { display: block; font-size: 1.05rem; }
+    .rl-card p { margin: .2rem 0 0; color: var(--soft); line-height: 1.35; }
+    .rl-dots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: .4rem; max-width: 8rem; }
+    .rl-dots i { width: .65rem; height: .65rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9b78, #b8401d 60%, #5e1a09); }
+    .rl-coin { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; vertical-align: -2px;
+               background: radial-gradient(circle at 35% 30%, #bbf7d0, #22c55e 55%, #14532d); }
+
+    /* Tokens: earn on the left, spend on the right, the purse between */
+    .rl-econ { display: grid; gap: 1rem; align-items: center; }
+    @media (min-width: 60rem) { .rl-econ { grid-template-columns: 1fr auto 1fr; } }
+    .rl-econ ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+    .rl-econ li { background: var(--bg2); border: 1px solid var(--line); border-radius: .85rem; padding: .6rem .8rem; display: flex; gap: .6rem; align-items: baseline; }
+    .rl-econ li .amt { flex: none; font-weight: 900; min-width: 3.1rem; }
+    .rl-econ .earn .amt { color: #86efac; }
+    .rl-econ .spend .amt { color: #fca5a5; }
+    .rl-purse { text-align: center; padding: .5rem; }
+    .rl-purse .stack { display: flex; justify-content: center; gap: .25rem; margin-bottom: .4rem; }
+    .rl-purse .stack .rl-coin { width: 1.6rem; height: 1.6rem; }
+    .rl-purse .arrows { font-size: 1.6rem; color: var(--trim); font-weight: 900; }
+    .rl-purse .rt { display: none; }
+    @media (min-width: 60rem) { .rl-purse .rt { display: inline; } .rl-purse .dn { display: none; } }
+    .rl-econ h4 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 .5rem; }
+
+    /* The jar's odds: one bar, about how often each thing happens */
+    .rl-bar { display: flex; height: 3.25rem; border-radius: 1rem; overflow: hidden; border: 1px solid var(--line); }
+    .rl-bar div { display: grid; place-items: center; font-weight: 900; color: #10151b; font-size: .95rem; text-align: center; padding: 0 .25rem; }
+    .rl-key { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: .75rem; }
+    .rl-key div { display: flex; gap: .6rem; align-items: flex-start; color: var(--soft); }
+    .rl-key i { flex: none; width: 1rem; height: 1rem; border-radius: 4px; margin-top: .25rem; }
+    .rl-key b { color: var(--ink); }
+
+    .rl-two { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+    .rl-list { background: var(--bg2); border: 1px solid var(--line); border-radius: 1rem; padding: .9rem 1rem; }
+    .rl-list h4 { margin: 0 0 .5rem; font-size: 1.05rem; display: flex; align-items: center; gap: .5rem; }
+    .rl-list ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+    .rl-facts { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .rl-fact { border-left: 4px solid var(--accent); background: var(--bg2); border-radius: .6rem; padding: .6rem .8rem; }
+    .rl-more { margin-top: 1.25rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl sm:text-4xl font-bold">How the dungeon works</h1>
+<p>Time is the enemy in the Gauntlight. Your GM uses one of two systems to decide what finds you. Pick the one your table plays.</p>
+
+<div class="rl">
+    <nav class="rl-switch" aria-label="The two systems">
+        <a href="#bowl" class="rl-pick"><span class="medal">{{ icon('light') }}</span>
+            <span><b>The threat bowl <span class="rl-tag">New</span></b><small>Beads fill a bowl; the GM spends them; you push back with tokens.</small></span></a>
+        <a href="#jar" class="rl-pick"><span class="medal">{{ icon('barrel') }}</span>
+            <span><b>The dice jar</b><small>Dice fill a jar; at {{ roll_at }}, the GM rolls them all.</small></span></a>
+    </nav>
+
+    <!-- ============================================================ the bowl -->
+    <section class="rl-sys" id="bowl" aria-labelledby="bowl-title">
+        <h2 id="bowl-title">{{ icon('light') }} The threat bowl</h2>
+        <p class="lead">Time you spend in the dungeon fills a bowl with beads. The GM spends those beads to send trouble at you,
+            but you always get a warning first, and Prepared tokens let you fight back. Play it on <a href="/players/dungeon" class="underline">The dungeon</a> page.</p>
+
+        <ol class="rl-flow" aria-label="One round of the threat bowl">
+            <li class="rl-step"><span class="rl-pic p-gold">{{ icon('candle') }}</span>
+                <span><b>Time passes</b><span class="txt">Every 10 minutes, a bead drops in. Loud? 2 more.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-red"><span class="rl-dots" style="margin:0;max-width:2rem"><i></i><i></i><i></i><i></i></span></span>
+                <span><b>The bowl fills</b><span class="txt">It holds {{ cap }}. Past that, beads spill.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-red">{{ icon('crossed-swords') }}</span>
+                <span><b>The GM spends beads</b><span class="txt">On trouble, from the price list below.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-violet">{{ icon('eyes') }}</span>
+                <span><b>You get a warning</b><span class="txt">What kind of trouble, and a clue: a sound, a track, a smell.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-blue">{{ icon('shield') }}</span>
+                <span><b>You choose</b><span class="txt">Sneak past, brace, or face it.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-green">{{ icon('sunrise') }}</span>
+                <span><b>It happens</b><span class="txt">The GM reveals it and you play it out.</span></span></li>
+        </ol>
+
+        <h3>What beads buy (the GM's price list)</h3>
+        {% set means = {'complication': 'Something slows you down.', 'dilemma': 'A hard choice, with a cost either way.',
+                        'threat': 'A trap, a hazard or sudden danger.', 'fight': 'Something attacks.', 'big_fight': 'Something big attacks.'} %}
+        {% set pics = {'complication': 'snare', 'dilemma': 'scroll', 'threat': 'bomb', 'fight': 'crossed-swords', 'big_fight': 'axe'} %}
+        <div class="rl-cards">
+            {% for a in abilities %}
+            <div class="rl-card"><span class="rl-pic p-red">{{ icon(pics[a.key]) }}</span>
+                <span><b>{{ a.label }}</b><span class="rl-dots" aria-label="{{ a.cost }} beads">{% for _ in range(a.cost) %}<i></i>{% endfor %}</span>
+                    <p>{{ a.cost }} beads. {{ means[a.key] }}</p></span></div>
+            {% endfor %}
+        </div>
+
+        <h3>Prepared tokens: earn them, spend them</h3>
+        <div class="rl-econ">
+            <div class="earn">
+                <h4><span class="rl-coin"></span> Earn</h4>
+                <ul>{% for w in earn %}<li><span class="amt">+1</span><span>{{ w.rule }}</span></li>{% endfor %}</ul>
+            </div>
+            <div class="rl-purse" aria-hidden="true">
+                <div class="arrows"><span class="dn">&darr;</span><span class="rt">&rarr;</span></div>
+                <div class="stack"><span class="rl-coin"></span><span class="rl-coin"></span><span class="rl-coin"></span></div>
+                <div style="font-weight:800">The party's purse</div>
+                <div style="color:var(--soft)">up to {{ token_max }}</div>
+                <div class="arrows"><span class="dn">&darr;</span><span class="rt">&rarr;</span></div>
+            </div>
+            <div class="spend">
+                <h4>Spend</h4>
+                <ul>{% for u in uses %}<li><span class="amt">{% if u.all %}ALL<br><small style="font-weight:600">{{ u.cost }}+</small>{% else %}{% for _ in range(u.cost) %}<span class="rl-coin"></span> {% endfor %}{% endif %}</span>
+                    <span><b>{{ u.label }}</b> ({{ u.when | lower }}). {{ u.does }}</span></li>{% endfor %}</ul>
+            </div>
+        </div>
+
+        <h3>Good to know</h3>
+        <div class="rl-facts">
+            <div class="rl-fact">Everyone's phone shows the same bowl and the same tokens. Tokens belong to the whole party.</div>
+            <div class="rl-fact">Tap <b>Earn a token</b> on The dungeon page when you earn one. The GM sees who did.</div>
+            <div class="rl-fact">Tokens never expire. Save them for the moment that matters.</div>
+            <div class="rl-fact">Only the GM adds beads. You can take one out for a token.</div>
+        </div>
+    </section>
+
+    <!-- ============================================================ the jar -->
+    <section class="rl-sys" id="jar" aria-labelledby="jar-title">
+        <h2 id="jar-title">{{ icon('barrel') }} The dice jar</h2>
+        <p class="lead">The classic system. Time you spend drops dice into a jar; when it holds {{ roll_at }}, the GM rolls them all and
+            the total decides what finds you. See it live on <a href="/players/table" class="underline">At the table</a>.</p>
+
+        <ol class="rl-flow" aria-label="How the dice jar works">
+            <li class="rl-step"><span class="rl-pic p-gold">{{ icon('candle') }}</span>
+                <span><b>Spend 10 minutes</b><span class="txt">Search, treat wounds, pick a lock, rest...</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-violet">{{ icon('gem') }}</span>
+                <span><b>+1 die in the jar</b><span class="txt">One die for every 10 minutes.</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-red">{{ icon('barrel') }}</span>
+                <span><b>The jar reaches {{ roll_at }}</b><span class="txt">The GM rolls all {{ roll_at }} dice (5d20).</span></span></li>
+            <li class="rl-step"><span class="rl-pic p-green">{{ icon('star') }}</span>
+                <span><b>Something happens</b><span class="txt">Or nothing does. See the odds below.</span></span></li>
+        </ol>
+
+        <h3>What a roll brings (about)</h3>
+        <div class="rl-bar" role="img" aria-label="About half the time nothing happens, a quarter trouble, a quarter something to deal with">
+            <div style="flex:50;background:#86efac">Quiet: half</div>
+            <div style="flex:25;background:#fca5a5">Trouble</div>
+            <div style="flex:25;background:#fcd34d">A situation</div>
+        </div>
+        <div class="rl-key">
+            <div><i style="background:#86efac"></i><span><b>Quiet passage.</b> Nothing finds you. About half of all rolls.</span></div>
+            <div><i style="background:#fca5a5"></i><span><b>Trouble.</b> A fight or a sudden danger. About a quarter.</span></div>
+            <div><i style="background:#fcd34d"></i><span><b>A situation.</b> An opportunity, a complication or a hard choice. About a quarter.</span></div>
+            <div><i style="background:#ef4444"></i><span><b>Extreme roll.</b> Very rare (about 1 roll in 500): a deadly fight.</span></div>
+        </div>
+
+        <h3>What costs time</h3>
+        <div class="rl-two">
+            <div class="rl-list"><h4><span class="rl-coin" style="background:radial-gradient(circle at 35% 30%,#ff9b78,#b8401d 60%,#5e1a09)"></span> Adds dice</h4>
+                <ul>
+                    <li>Searching a room thoroughly, studying, picking a hard lock: 1 die</li>
+                    <li>Treat Wounds, Refocus, Detect Magic, Scout, Search: 1 die each (about 10 minutes)</li>
+                    <li>Moving between floors: 1 die</li>
+                    <li>A short rest (10 minutes): 1 die; a long rest (1 hour): 6 dice</li>
+                </ul></div>
+            <div class="rl-list"><h4><span class="rl-coin" style="background:none;border:2px dashed var(--soft)"></span> Free</h4>
+                <ul>
+                    <li>A quick look around, opening an unlocked door</li>
+                    <li>Moving quickly through rooms</li>
+                    <li>A brief conversation</li>
+                    <li>Combat (tracked separately)</li>
+                </ul></div>
+        </div>
+
+        <h3>Prepared tokens in the jar</h3>
+        <div class="rl-facts">
+            <div class="rl-fact">Earn them the same ways as above: Scout, Cover Tracks, Track, preparing, thorough options, good information.</div>
+            <div class="rl-fact"><span class="rl-coin"></span> <b>Spend one</b> whenever you'd add dice: add 1 fewer (never below 0).</div>
+            <div class="rl-fact">Invest time when it's safe, save time when it's dangerous.</div>
+        </div>
+
+    </section>
+
+    <!-- ============================================================ activities -->
+    <section class="rl-sys" id="explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">{{ icon('boots') }} Exploring: what you can do</h2>
+        <p class="lead">Between fights you explore. Each of these takes about 10 minutes: a bead in the bowl, or a die in the jar.
+            The ones marked <span class="rl-coin"></span> also earn the party a Prepared token.
+            <a href="https://2e.aonprd.com/Rules.aspx?ID=470" target="_blank" rel="noopener" class="underline">Full rules on Archives of Nethys</a>.</p>
+        <div class="rl-cards">
+            {% for name, pic, colour, does, token in [
+                ('Scout', 'eyes', 'p-violet', 'Range ahead and behind at half speed. Everyone gets +1 to initiative in the next fight.', True),
+                ('Cover Tracks', 'herb', 'p-green', 'Move at half speed and hide your trail. Anyone tracking you has a harder time.', True),
+                ('Track', 'horseshoe', 'p-gold', 'Follow a trail at half speed with Survival.', True),
+                ('Search', 'light', 'p-gold', 'Look for hidden doors, traps and secrets as you move.', False),
+                ('Avoid Notice', 'cloak', 'p-blue', 'Sneak along with Stealth, and roll Stealth for initiative.', False),
+                ('Defend', 'shield', 'p-blue', 'Move with your shield raised, ready when a fight starts.', False),
+                ('Detect Magic', 'wand', 'p-violet', 'Keep casting detect magic as you go, and notice magic nearby.', False),
+                ('Investigate', 'book', 'p-violet', 'Recall Knowledge as you go, to learn about what you find.', False),
+                ('Repeat a Spell', 'staff', 'p-violet', 'Cast the same spell over and over as you move.', False),
+                ('Hustle', 'boots', 'p-red', 'Double your travel speed for a while (10 minutes times your Constitution, at least 10).', False),
+                ('Treat Wounds', 'potion', 'p-green', 'Heal an ally with Medicine. Ten minutes per patient.', False),
+                ('Refocus', 'candle', 'p-gold', 'Regain 1 Focus Point.', False)] %}
+            <div class="rl-card"><span class="rl-pic {{ colour }}">{{ icon(pic) }}</span>
+                <span><b>{{ name }}{% if token %} <span class="rl-coin" title="Earns a Prepared token"></span>{% endif %}</b><p>{{ does }}</p></span></div>
+            {% endfor %}
+        </div>
+        <h3>Other ways to earn a token</h3>
+        <div class="rl-facts">
+            {% for w in earn if w.key in ('prepare', 'thorough', 'information') %}<div class="rl-fact"><span class="rl-coin"></span> {{ w.rule }}</div>{% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

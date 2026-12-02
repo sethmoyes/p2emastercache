@@ -3,7 +3,8 @@
   "_schema": {
     "creature entry": "creature (scaled count, capped by max_count) plus optional fixed companions, OR a fixed group of {creature, count}",
     "hazard/event entry": "immediate_action, success, failure, skills; optional level and consequence",
-    "weight": "relative chance among the entries that fit the encounter budget (book residents 3, kin 2, rare or extreme 1)"
+    "weight": "relative chance among the entries that fit the encounter budget (book residents 3, kin 2, rare or extreme 1)",
+    "sign": "optional: a small clue the threat bowl shows players when this entry is in the GM's hand (a sound, a track, a smell), never the creature itself; entries without one get a generic clue"
   },
   "floors": {
     "1": {
@@ -249,6 +250,7 @@
           "book_source": "Graveyard (five skeleton guards, scattered, move quickly toward any fight)",
           "why_here": "Belcorra's dead guards are scattered, never within 30 feet of one another, but they converge on any fight or distraction.",
           "description": "Bones clatter in the dark ahead. Skeletal guards in rusted scraps of livery turn their empty sockets toward your light and advance in step.",
+          "sign": "Two rows of small scrape marks in the dust, evenly spaced, as if someone marched here on bare bone.",
           "tactics": "They arrive in ones and twos rather than all at once, so stealth and ranged attacks can thin them out. Mindless: no morale, no talking.",
           "lore_hook": "Their tabards still bear Belcorra's sigil, a ring of eyes around an empty center."
         },
@@ -262,6 +264,7 @@
           "book_source": "Graveyard (three zombie shamblers)",
           "why_here": "The slow dead follow the noise of the living. They are what's left of Belcorra's servants.",
           "description": "Wet footsteps drag on stone. Bloated servants in rotted aprons lurch out of a side passage, jaws working.",
+          "sign": "A wet grey smear runs along the wall at hip height, and the air smells of old meat.",
           "tactics": "They Grab, then bite with jaws. They are slow, so the party can outpace them, but they never stop following the noise.",
           "lore_hook": "One wears a majordomo's key-chain, now empty. These were Belcorra's household staff."
         },
@@ -275,6 +278,7 @@
           "book_source": "B8 (morlock scavengers dragging ballista parts from B21)",
           "why_here": "The morlocks strip every room for parts for Graulgust's throne and traps.",
           "description": "Pale, hunched figures grunt under a load of timber and gears, dragging a broken ballista arm toward their lair. They snarl and hiss when they see you.",
+          "sign": "Fresh drag marks and a scatter of brass gears lead off into the dark.",
           "tactics": "Scuttling Attack. They fight until only one is left standing, and that one flees to King Graulgust (B12) to warn him.",
           "lore_hook": "'Ghost Queen will be pleased!' They're building for her return."
         },
@@ -288,6 +292,7 @@
           "book_source": "B9 (two Ghost Queen morlocks tinkering with a clockwork assistant, -2 Initiative)",
           "why_here": "Graulgust posts sentries, and they would rather tinker than watch.",
           "description": "Two morlocks crouch over a broken clockwork servant, poking its gears with filthy fingers and arguing in grunts.",
+          "sign": "A loose cog rolls out of the dark and wobbles to a stop at your feet. Somewhere ahead, someone grunts.",
           "tactics": "They roll initiative at -2 while distracted and flank where possible. Instinctual Tinker. If a fleeing scavenger runs past, they fall back to defend the trap hall (B10).",
           "lore_hook": "Morlocks worship Belcorra as the Ghost Queen. Mention her and they freeze, unsure whether you're her servants."
         },
@@ -301,6 +306,7 @@
           "book_source": "B10 (the morlocks' scavenged trap gauntlet)",
           "why_here": "The morlocks keep extending their gauntlet of traps toward Graulgust's throne.",
           "description": "Morlocks string fresh trip cord between two wall brackets, lashing a spring-loaded spike into place with stolen rope.",
+          "sign": "A cut length of new rope and a bent spike lie beside a freshly drilled wall bracket.",
           "tactics": "They fight from behind their half-built trap. Treat their work area as hazardous terrain: anyone who rushes them risks setting it off.",
           "lore_hook": "The trap is made from parts of the majordomo's old ceiling traps."
         },
@@ -314,6 +320,7 @@
           "book_source": "B22 (morlock engineers assembling ballistae; try to capture intruders)",
           "why_here": "Presenting captives to Graulgust would ease his frustration with their endless rebuilds.",
           "description": "Morlocks with junk-launchers strapped to their arms grin when they see you. 'Gifts for the king,' one hisses.",
+          "sign": "A sharpened table leg, fletched with rags, juts from a doorframe like a crossbow bolt.",
           "tactics": "They prefer projectile launchers from range and try to capture rather than kill: knocked-out heroes are stripped of gear and dragged to the B24 cells.",
           "lore_hook": "A captured party is offered Graulgust's choice: serve as Lackeys of the Ghost Queen, or be enslaved."
         },
@@ -327,6 +334,7 @@
           "book_source": "B13 (grothlut Graulgust rescued from a cage deeper in the Vaults)",
           "why_here": "It dotes on the morlocks like a loyal dog and goes looking for them when it hears trouble.",
           "description": "A shambling heap of fused flesh with a too-human face lumbers out of the dark, moaning, and lurches toward you.",
+          "sign": "A low moan, almost a word, echoes from somewhere ahead, and then stops.",
           "tactics": "Claws and digestive spew. It attacks anyone but Graulgust and fights to the death.",
           "lore_hook": "It's a fleshwarp from far below. Who made it, and where?"
         },
@@ -340,6 +348,7 @@
           "book_source": "Arrival (a scalathrax teleported in by the Gauntlight's beam)",
           "why_here": "The Gauntlight's test-fires pull aberrations across space and drop them in the dungeon.",
           "description": "A flash of sickly light, and the Gauntlight's glow dies. A spider-like aberration bristling with quills is suddenly among you.",
+          "sign": "The Gauntlight glow seeping through a crack overhead flickers and dims for a heartbeat.",
           "tactics": "It uses Stealth for initiative, attacks immediately, and fights to the death. Leg quills from range, then jaws with scalathrax venom (DC 21 Fortitude).",
           "lore_hook": "DC 20 Arcana or Occultism: it was teleported here by the beam. Someone is testing the lighthouse."
         },
@@ -353,6 +362,7 @@
           "book_source": "B5 (blood siphon: Volluk made an undead guardian from a giant leech); B19 dripping walls",
           "why_here": "Volluk Azrinae kept giant leeches for his experiments. Some escaped into the damp halls.",
           "description": "Something like a wet, rotting log stirs in a puddle and stretches toward your warmth. It's a leech as long as a man.",
+          "sign": "A puddle ahead ripples, though nothing has touched it.",
           "tactics": "Grab, then Blood Drain. Amphibious, so it retreats into water.",
           "lore_hook": "Volluk loved leeches. On Floor 4 you will find out how much."
         },
@@ -366,6 +376,7 @@
           "book_source": "B15 (the majordomo, bound as a shadow by loyalty to Belcorra and the Gauntlight's necromantic energy)",
           "why_here": "The majordomo is not the only servant whose soul the Gauntlight has bound.",
           "description": "Your torchlight throws one shadow too many. It peels off the wall and reaches for yours.",
+          "sign": "For a moment, your shadow moves half a second after you do.",
           "tactics": "Incorporeal. Steal Shadow creates shadow spawn. Light and positive energy are your friends.",
           "lore_hook": "It whispers the household rules: 'Doors shut. Lamps trimmed. The mistress is coming home.'"
         },
@@ -379,6 +390,7 @@
           "book_source": "B30 (the web lurker's lair with dream spiders)",
           "why_here": "The web lurker in the illusory city keeps dream spiders, and they range out to feed.",
           "description": "Pale, glassy spiders scuttle across the ceiling, trailing silk that shimmers like a half-remembered dream.",
+          "sign": "A strand of silk across a doorway catches the light and shimmers like something half-remembered.",
           "tactics": "They web from the ceiling, then bite. Dream spider venom: DC 16 Fortitude.",
           "lore_hook": "Their silk leads back toward the 'ghost city' diorama (B29-B30)."
         },
@@ -392,6 +404,7 @@
           "book_source": "C1 stairs; C15 and C18 (ghouls living on ripened morlock flesh)",
           "why_here": "The Cult of the Canker on Floor 3 lives on morlock flesh, and they come up the stairs to harvest it.",
           "description": "Robed ghouls drag a dead morlock toward the stairs down, tongues lolling. They stop and look you over the way a butcher looks at a side of beef.",
+          "sign": "A trail of blood leads toward the stairs down, with long-nailed handprints beside it.",
           "tactics": "Paralytic claws (DC 15 Fortitude) and ghoul fever. They try to drag a paralyzed victim away rather than finish the fight.",
           "lore_hook": "'Fresh flesh for the canker!' The morlocks are prey to whatever lives below."
         },
@@ -404,6 +417,7 @@
           "book_source": "B10 (spike launchers, level 0, triggered by trip lines 1 ft off the floor)",
           "why_here": "The morlocks know where their lines are. You don't.",
           "description": "A nearly invisible cord is stretched a foot above the floor between two wall brackets.",
+          "sign": "A spike is buried in the wall at knee height. Something launched it.",
           "immediate_action": "DC 14 Perception to spot the trip line, then DC 14 Thievery to cut it safely.",
           "success": "Disarmed. Its spike is a good piece of scrap to trade with morlocks.",
           "failure": "A jagged spike launches from the wall (use the B10 spike launcher's strike). The twang carries: ADD 1 DIE TO JAR.",
@@ -421,6 +435,7 @@
           "book_source": "B20 (brown mold disguised as moldy roots)",
           "why_here": "Brown mold spreads in the damp, cold corners of the level.",
           "description": "A tangle of what looks like moldy roots carpets a low stretch of floor. The air above it is strangely cold.",
+          "sign": "Your breath fogs in one low stretch of corridor, and only there.",
           "immediate_action": "DC 16 Nature or Perception to recognize brown mold before stepping in.",
           "success": "You route around it. Note: fire makes brown mold grow.",
           "failure": "Someone steps in it. Use the Core Rulebook brown mold hazard; it drains heat as cold damage.",
@@ -438,6 +453,7 @@
           "book_source": "B35 (the ribbon: 2d6 negative, DC 16 basic Reflex; undead heal)",
           "why_here": "The Gauntlight's mounting power churns through the dungeon as ribbons of necromantic light.",
           "description": "A 5-foot burst of churning, colorless light coils in the passage ahead, pulsing in time with something far above.",
+          "sign": "Colorless light pulses faintly from around the next corner, in time with something far above.",
           "immediate_action": "Cross quickly or find another way. A living creature ending its turn in it takes 2d6 negative damage (DC 16 basic Reflex).",
           "success": "You time your crossing between pulses. No damage.",
           "failure": "2d6 negative damage. Any undead nearby that step into it regain that much HP.",
@@ -464,6 +480,7 @@
           "book_source": "C11 (robed ghouls fetch books and flesh; ask for 'donations')",
           "why_here": "Ghouls in pale blue robes run errands between the stacks and the Temple of the Canker.",
           "description": "Ghouls in long pale-blue robes block the aisle. They lick their lips and look over your 'fleshy bits'. 'Have you come to donate flesh for the canker?'",
+          "sign": "A pale-blue thread is snagged on a shelf corner, and a book lies face-down in the aisle.",
           "tactics": "Paralytic claws (DC 15 Fortitude) and ghoul fever. If a fight lasts more than 4 rounds or is loud, more ghouls come to investigate.",
           "lore_hook": "A hero who agrees must give up a finger, toe or ear. A ghoul scurries off with it to the Temple (C34)."
         },
@@ -477,6 +494,7 @@
           "book_source": "C18 (three ghouls feasting on a morlock)",
           "why_here": "Ripened morlock flesh is the cult's staple, and they eat wherever they find it.",
           "description": "Wet tearing sounds. Three ghouls crouch over a dead morlock, faces red to the eyes.",
+          "sign": "Wet tearing sounds come from somewhere among the stacks, then silence.",
           "tactics": "Distracted: the heroes can try for surprise. The first ghoul hurt flees to fetch Aller Rosk, the cult's notary (C19).",
           "lore_hook": "The morlock's skin is half-covered in a careful tattoo: a portrait of Belcorra."
         },
@@ -490,6 +508,7 @@
           "book_source": "C24 (canker cultists worshipping, irate if interrupted)",
           "why_here": "The cult's priests walk the halls between rites.",
           "description": "Two ghouls in stained vestments chant over a carried reliquary of rotting meat. They go silent and turn, slowly.",
+          "sign": "Low chanting drifts between the shelves, and the air smells of sweet rot.",
           "tactics": "Occult spells, then jaws and claws with paralysis. If anyone damages their relic, they are slowed 1 for a round from the shock and then focus every attack on the blasphemer.",
           "lore_hook": "DC 20 Religion: they revere the dead gibbering mouther in C24 as holy."
         },
@@ -511,6 +530,7 @@
           "book_source": "C33 (a canker cultist and four ghouls; offer an 'audience with Nhakazarin' as a ruse)",
           "why_here": "The cult is repairing rotten shelves and leading 'guests' to their betrayal.",
           "description": "A canker cultist steps forward with a strained smile. 'Our High Priestess Nhakazarin would grant you an audience.' Four ghouls fan out behind her.",
+          "sign": "Someone has swept this aisle and laid a strip of red cloth down it, like a welcome runner.",
           "tactics": "It's a ruse. She has only +3 Deception, will likely fail, get frustrated, and order the attack.",
           "lore_hook": "Nhakazarin is stitching a 15-foot statue of Belcorra out of decaying meat."
         },
@@ -524,6 +544,7 @@
           "book_source": "C38 (two ghoul cultists arguing about violet-fungus-ripened meat)",
           "why_here": "The cult's gourmands have opinions.",
           "description": "Two cultists bicker loudly over whether flesh ripened by violet fungus tastes better than meat left to rot on its own.",
+          "sign": "Two raised voices argue somewhere ahead, too far away to make out the words.",
           "tactics": "They're distracted enough to miss nearby combat noise. The heroes can sneak past or strike first.",
           "lore_hook": "'Violet-ripened is for heretics.' The cult has factions even over dinner."
         },
@@ -537,6 +558,7 @@
           "book_source": "C40 (gibbering mouther that crawls the tunnel to C2 to hunt bats and rats)",
           "why_here": "The book says it periodically crawls out to hunt.",
           "description": "Dozens of voices babble at once, then a heaving mass of eyes and mouths flows around the corner.",
+          "sign": "A dead bat lies on the floor, half-dissolved, ringed with tiny bite marks.",
           "tactics": "Spittle burns eyes, and its jaws cause bleed and Grab. It doesn't tell heroes from ghouls or morlocks, so a canny party can lure it into the cult.",
           "lore_hook": "The cult worships a dead mouther (C24). Does it know?"
         },
@@ -550,6 +572,7 @@
           "book_source": "C23 (violet fungi cultivated to season flesh; won't attack ghouls)",
           "why_here": "The cult's flesh-ripening fungus is half-trained and keeps creeping out of its garden.",
           "description": "A purple, tentacled stalk shuffles across the floor toward the smell of living meat.",
+          "sign": "A purple smear leads across the floor from a planter box that is now empty.",
           "tactics": "Tentacles inflict violet rot (DC 20 Fortitude). It ignores undead entirely.",
           "lore_hook": "Its tentacles trail bits of 'seasoned' meat."
         },
@@ -563,6 +586,7 @@
           "book_source": "C40 and C2 (the mouther hunts bats and rats in the tunnel)",
           "why_here": "The tunnel bats are scattered and frantic.",
           "description": "A shrieking cloud of bats explodes out of a vent and tangles in your hair, biting.",
+          "sign": "Fresh bat droppings speckle the floor under a vent, and the vent is far too quiet.",
           "tactics": "An area attack scatters the swarm. Running is fine: they're fleeing too.",
           "lore_hook": "Something big is hunting in the tunnels behind them."
         },
@@ -576,6 +600,7 @@
           "book_source": "C15 and C18 (the cult's morlock flesh supply)",
           "why_here": "Morlock captives sometimes break loose, and morlock hunters sometimes come down for revenge.",
           "description": "Panicked morlocks barrel around a bookcase, one still trailing a chain, and freeze when they see you, cornered and desperate.",
+          "sign": "A broken iron shackle lies in the aisle, its chain snapped at the last link.",
           "tactics": "Cornered and desperate, they fight wildly. If shown a way out, they flee. A Ghost Queen name-drop can turn them into temporary allies.",
           "lore_hook": "'The hungry dead eat us!' Floor 2 and Floor 3 are at war over flesh."
         },
@@ -589,6 +614,7 @@
           "book_source": "C13 and C36 (scholars who died during the library's gruesome end now haunt it)",
           "why_here": "Belcorra's scholars died badly here. Some still pace the stacks.",
           "description": "A translucent scribe drifts between the shelves re-shelving a book that isn't there, then notices you and wails.",
+          "sign": "A book slides an inch out of its shelf, then back in. The air there is cold.",
           "tactics": "Frightful Moan (DC 21 Will). It may stop if the heroes speak kindly of Belcorra's library, and it gets furious if they speak ill of Belcorra.",
           "lore_hook": "It mutters about the 'canker' and the 'gruesome scheme' the other scholars cooked up."
         },
@@ -601,6 +627,7 @@
           "book_source": "C24 (sickening smell: DC 18 Fortitude or sickened 1; success gives 24-hour immunity)",
           "why_here": "The smell from the cult's shrine drifts along the halls in the wake of its processions.",
           "description": "A wave of sweet rot rolls down the corridor, thick enough to taste.",
+          "sign": "A faint sweetness hangs in the air, like fruit left too long in the sun.",
           "immediate_action": "Each living creature: DC 18 Fortitude.",
           "success": "No effect, and immune for 24 hours.",
           "failure": "Sickened 1. A cult procession is nearby: the next COMBAT roll on this floor is cultists.",
@@ -617,6 +644,7 @@
           "book_source": "C15 (ribbon: 4d6 negative, DC 18 basic Reflex; undead heal)",
           "why_here": "The Gauntlight's power churns through the library. The ghouls use it to heal.",
           "description": "Colorless light churns in a 5-foot burst between the shelves. Grease-stained cushions are piled around it, a ghoul lounge.",
+          "sign": "A pale, colorless glow pulses between the shelves farther on.",
           "immediate_action": "A living creature ending its turn in it takes 4d6 negative damage (DC 18 basic Reflex).",
           "success": "You skirt it. Note that ghouls below half HP will shove each other into it to heal.",
           "failure": "4d6 negative damage. Any undead in it regain that much.",
@@ -635,6 +663,7 @@
           "book_source": "C33 (the cult keeps repairing shelves because the ancient wood is rotten)",
           "why_here": "Five centuries of damp have rotted the library's great shelves.",
           "description": "A towering bookcase groans as you pass, its uprights soft with rot.",
+          "sign": "A splinter of soft, black wood crumbles in your fingers. The shelves here creak.",
           "immediate_action": "DC 18 Perception to notice the lean in time, then DC 18 Reflex to get clear.",
           "success": "You dodge the collapse. Among the scattered books is a crumbling volume on Belcorra's necromancy (DC 18 Arcana for a clue).",
           "failure": "3d6 bludgeoning, and you're pinned (grabbed, Escape DC 18). The crash carries through the stacks: ADD 1 DIE TO JAR.",
@@ -881,6 +910,7 @@
           "book_source": "E1 (rejected experiments: grothluts lurking around the bends of the shaft)",
           "why_here": "The seugathi dump failed fleshwarps on this level to keep them out of the way.",
           "description": "A low, mindless moan rises from the dark, and misshapen figures of fused human flesh shamble into the light.",
+          "sign": "A low, mindless moan rises somewhere below, and another answers it.",
           "tactics": "Claws and digestive spew. They attack as soon as they detect anyone and fight until destroyed. Their moan doesn't affect other grothluts.",
           "lore_hook": "Grothluts are fleshwarped from humans. Some still wear scraps of Otari clothing."
         },
@@ -902,6 +932,7 @@
           "book_source": "E1 (two grothluts and a gibbering mouther)",
           "why_here": "The book's E1 trio has drifted out of the shaft room.",
           "description": "Moaning and gibbering overlap into one awful chorus as two grothluts and a heaving mouther come at you together.",
+          "sign": "Moaning and babbling drift up the shaft together, two different kinds of wrong.",
           "tactics": "The grothluts are immune to the mouther's gibbering, but the mouther is not immune to their moan. They won't pursue anyone who retreats up stairs.",
           "lore_hook": "The shaft drops 80 feet, past the laboratories (F1) to the prison level (G1)."
         },
@@ -915,6 +946,7 @@
           "book_source": "E1 (gibbering mouther sprawled near the east door)",
           "why_here": "A failed experiment with nowhere to be.",
           "description": "Eyes open all over a puddle of flesh as it notices you, and every mouth starts talking.",
+          "sign": "Something on the walkway ahead glistens, and you could swear it blinked.",
           "tactics": "Gibbering, spittle that burns eyes, and jaws that Grab. It fights until destroyed.",
           "lore_hook": "Some of its mouths speak Aklo. One keeps repeating 'perfect soldier'."
         },
@@ -928,6 +960,7 @@
           "book_source": "E3 (three shanrigol heaps); F26 (discarded flesh spontaneously rose as shanrigol heaps)",
           "why_here": "Jafaki's discarded flesh rises on its own in an arena 'imbued with the essence of death'.",
           "description": "A pile of offal in the corner twitches, then slides toward you, bones and teeth churning inside it.",
+          "sign": "A pile of offal in the corner seems a little closer than it was a minute ago.",
           "tactics": "Motionless until disturbed, then they all slither forward together. They ooze between bars, so doors and cell bars don't stop them. Sapping Squeeze when grabbed. They fight until destroyed.",
           "lore_hook": "Jafaki finds them fascinating. In the arena below, a whole heap has grown into a behemoth (F26)."
         },
@@ -949,6 +982,7 @@
           "book_source": "F26 (Jafaki had driders drag shanrigol heaps to the E3 holding cells for study)",
           "why_here": "Jafaki's minions haul specimens up from the arena for study.",
           "description": "A drider backs down the hall, hauling a chained, writhing heap of flesh on a hook. It sees you and lets go of the chain.",
+          "sign": "A hooked drag mark smeared with flesh runs toward the holding cells, beside rows of pointed tracks.",
           "tactics": "The drider shoots its longbow and fights with glaive and venom. The released heap attacks whoever is nearest, including the drider if it's closer.",
           "lore_hook": "The heap is tagged with a seugathi glyph and a number: specimen 31."
         },
@@ -962,6 +996,7 @@
           "book_source": "Arena features (Jafaki and the seugathi use this level as a dumping ground)",
           "why_here": "The seugathi come up from Floor 6 to dispose of their failures.",
           "description": "A wormlike seugathi glides by, pushing a cart of twitching flesh with its mind, and turns its eyeless head toward you. 'Specimens,' it hums telepathically. 'Unexpected.'",
+          "sign": "Cart ruts in the grime, and a dropped scrap of flesh that still twitches.",
           "tactics": "Occult spells and seugathi venom. It would rather observe and capture than kill, and it retreats down the shaft to report.",
           "lore_hook": "Jafaki is still pursuing the perfect soldier Belcorra asked for centuries ago."
         },
@@ -975,6 +1010,7 @@
           "book_source": "E10 (mated pair of basilisks nesting among petrified victims)",
           "why_here": "The basilisks guard their territory and hunt at its edges.",
           "description": "A morlock frozen in mid-scream, in stone, stands in the hall. Beyond it, something low and eight-legged lifts its head.",
+          "sign": "A stone rat sits in the corridor, frozen mid-scurry.",
           "tactics": "Petrifying Gaze (DC 22 Fortitude). Avert your eyes or fight blind. They won't pursue fleeing foes.",
           "lore_hook": "The seugathi keep sending fleshwarps to clear these two. All of them have become statues."
         },
@@ -988,6 +1024,7 @@
           "book_source": "E10 (seugathi occasionally send a fleshwarped creature to clear the basilisks; a petrified mulventok stands there)",
           "why_here": "Another fleshwarp has been sent to clear E10, and you are in its way.",
           "description": "A towering fleshwarp with too many joints strides toward the arena concourse, a ring-bladed tamchal chakram spinning in one hand.",
+          "sign": "A deep, ring-shaped gouge scars the wall at head height, as if something round and sharp bit the stone.",
           "tactics": "Chakram strikes deal extra mental damage. It's single-minded, so heroes who get out of its way (DC 23 Diplomacy or Deception to point it at the basilisks) may be ignored.",
           "lore_hook": "Its twin stands petrified in E10. Restoring that one is worth XP."
         },
@@ -1001,6 +1038,7 @@
           "book_source": "E4 (spectre of a morlock Jafaki amputated and abandoned)",
           "why_here": "Jafaki leaves subjects to die in agony, and some rise to share it.",
           "description": "A limbless, translucent shape drags itself through the wall, mouth stretched in a scream with no sound.",
+          "sign": "The cold here comes in waves, and something scratches slowly through the wall beside you.",
           "tactics": "Spectral Corruption on its vile touch. It's terrified of operating tables and bright light (sunlight powerlessness).",
           "lore_hook": "It flinches from the surgical lamps in E4."
         },
@@ -1014,6 +1052,7 @@
           "book_source": "E12 (gibtas bounders Jafaki trapped and couldn't mutate or train)",
           "why_here": "Jafaki gave up on them, and they don't stay put.",
           "description": "A rubbery, mouth-heavy aberration ricochets off the walls toward you, spitting acid.",
+          "sign": "Acid pits pock the walls and ceiling in a pattern that makes no sense, as if something bounced.",
           "tactics": "Bouncing Slam leaps, and its acid spit splashes. It bounces around the edges of a fight.",
           "lore_hook": "Jafaki's notes call them 'untrainable, unmutable, uninteresting'."
         },
@@ -1027,6 +1066,7 @@
           "book_source": "E13 (two mimics, recently arrived)",
           "why_here": "The mimics are new arrivals still finding their spots.",
           "description": "An ironbound chest sits in the middle of the hall. It wasn't there an hour ago.",
+          "sign": "A trail of slime leads to a perfectly square patch of clean floor.",
           "tactics": "Adhesive: anything that touches it sticks. A DC 20 Perception check notices it's breathing.",
           "lore_hook": "A gladiator's rusted helmet is stuck to its side."
         },
@@ -1040,6 +1080,7 @@
           "book_source": "E22 (alchemically modified black pudding that rouses from torpor and pursues relentlessly)",
           "why_here": "Jafaki's sludge experiment woke up and followed the smell of living things.",
           "description": "A wave of black, glistening sludge rolls out of a drain, dissolving the door frame as it comes.",
+          "sign": "A doorframe ahead has a smooth, melted bite out of it, still wet and black.",
           "tactics": "Its corrosive touch ruins weapons and armor. It pursues relentlessly, and splitting it makes more puddings.",
           "lore_hook": "Glass vials float half-dissolved in it, each with a seugathi label."
         },
@@ -1053,6 +1094,7 @@
           "book_source": "E25 (gladiator bones hold the 'grim memory of death and combat'); Arena features",
           "why_here": "Hundreds of gladiators died here, and their bones still answer the call to fight.",
           "description": "Scattered bones rattle and leap together into skeletal gladiators. They salute you with rusted blades.",
+          "sign": "Faint, echoing cheers rise from the empty arena, then die away.",
           "tactics": "They fight in formation and give no quarter. A DC 20 Performance salute makes them pause for a round.",
           "lore_hook": "Belcorra wanted a premier gladiator facility to pick her best soldiers."
         },
@@ -1065,6 +1107,7 @@
           "book_source": "E15 (fungal rot, level 6 disease, each minute with exposed skin)",
           "why_here": "Spores from the white fungus in the old waiting room drift along the halls.",
           "description": "Tiny white spores hang in the air like dust motes. Where they land on skin, it itches.",
+          "sign": "Tiny white specks drift in your torchlight, and the back of your hand starts to itch.",
           "immediate_action": "DC 22 Nature to recognize the danger, then cover exposed skin. Anyone who doesn't: DC 22 Fortitude.",
           "success": "You cover up and push through.",
           "failure": "You contract fungal rot (level 6 disease, see E15).",
@@ -1082,6 +1125,7 @@
           "book_source": "E2 (rusty grate collapses under any significant weight; DC 20 Athletics to climb the pits)",
           "why_here": "The arena's pits are covered with grates that have rusted through.",
           "description": "The floor ahead is an iron grate, flaking orange, over a pit that smells of something below.",
+          "sign": "Flakes of orange rust have drifted across the floor ahead, and something below smells foul.",
           "immediate_action": "DC 20 Perception to see how rotten it is. Crossing anyway: DC 20 Reflex.",
           "success": "You find the solid rim, or test it and step back in time.",
           "failure": "The grate collapses and you fall into the pit (falling damage). DC 20 Athletics to climb out. The pit may lead down to the laboratories (F2).",
@@ -1099,6 +1143,7 @@
           "book_source": "Arena environmental cues (dust with strange tracks, gouges, bits of broken claw or carapace)",
           "why_here": "Every masterless horror on this level leaves sign.",
           "description": "The dust is churned with tracks: some dragged, some hopping, some like a dozen feet at once. Fresh gouges score the wall at shoulder height.",
+          "sign": "A broken piece of claw, as long as your finger, lies in the dust.",
           "immediate_action": "DC 20 Survival to read the tracks.",
           "success": "You know what passed and which way it went. REMOVE 1 DIE FROM JAR by avoiding it, and the next COMBAT roll may be skipped by detouring.",
           "failure": "You can't make sense of them. No effect.",
@@ -1124,6 +1169,7 @@
           "book_source": "F8 (seugathi researcher observing the destrachan); F20 (seugathi observing the behemoth)",
           "why_here": "Jafaki's researchers wander the labs observing anything that might be a useful specimen.",
           "description": "A seugathi coils in a doorway, a slate in its tentacles, and begins to take notes on you. 'Continue,' it hums in your mind. 'Behave naturally.'",
+          "sign": "A slate lies on the floor, covered in tidy notes. The last line reads: 'Subjects approaching.'",
           "tactics": "Psychic spells and venom. It would rather watch something else fight you, so it lures heroes toward other specimens.",
           "lore_hook": "'Jafaki needs specimens!' Surface dwellers would make fine fleshwarp candidates."
         },
@@ -1137,6 +1183,7 @@
           "book_source": "F1 (grothlut chained to the handrail as a guard)",
           "why_here": "Guard grothluts slip their chains, or get unchained to go fetch something.",
           "description": "A broken chain drags behind a moaning, mindless grothlut. Two more follow it.",
+          "sign": "A broken chain hangs from a handrail, its last link wrenched open.",
           "tactics": "They're mindless: claws and acid spew, no tactics, no fear.",
           "lore_hook": "Each has a lab number branded on its back."
         },
@@ -1150,6 +1197,7 @@
           "book_source": "F20 (two drider bodyguards); F25 (Jafaki's drider)",
           "why_here": "Driders guard the seugathi and do their hauling.",
           "description": "Two driders pick their way down the corridor, glaives over their shoulders, escorting an empty cage on wheels.",
+          "sign": "Two sets of eight-legged tracks, with the thin ruts of a wheeled cage between them.",
           "tactics": "Longbow volleys, then glaive and venom. They aim to drag a subdued hero back in the cage.",
           "lore_hook": "Morlocks at the Warped Brew dream of becoming driders."
         },
@@ -1171,6 +1219,7 @@
           "book_source": "F20 (seugathi servant and two drider bodyguards)",
           "why_here": "Senior researchers travel with an escort.",
           "description": "A seugathi with a heavy tome glides between two driders. All three stop. The seugathi opens the tome to a fresh page.",
+          "sign": "A dropped quill and a scrap of vellum lie between rows of pointed tracks.",
           "tactics": "The driders screen and the seugathi casts and records. If it falls, the driders retreat to report.",
           "lore_hook": "The tome is labelled 'Behemoth Growth Observations' (F26)."
         },
@@ -1184,6 +1233,7 @@
           "book_source": "F11 (Warped Brew morlocks, one complaining how long she's waiting for her fleshwarping; they flee below 10 HP)",
           "why_here": "Morlocks drift between the Warped Brew and the labs, hoping to be remade.",
           "description": "A gaggle of drunk morlocks stumbles around the corner, arguing about who gets fleshwarped first. They see surface folk and bristle.",
+          "sign": "Spilled, sour-smelling brew and a broken mug lie in the corridor. Someone nearby is singing badly.",
           "tactics": "They're all bluster: they flee below 10 HP. Peaceful intent (DC 20 Diplomacy) defuses them. Mentioning Shadow Malice, the band, wins them over fast.",
           "lore_hook": "'Driders get the best seats at the Brew.' They idolize the band Shadow Malice."
         },
@@ -1197,6 +1247,7 @@
           "book_source": "F6 (ochre jellies that feed on trash; they expect food and attack if none is offered)",
           "why_here": "The jellies have learned that things walking toward them bring food.",
           "description": "A yellow-brown jelly squelches out of a refuse chute and slides eagerly toward you, like a dog at the dinner bell.",
+          "sign": "The floor under a refuse chute is scrubbed bare, cleaner than anything else here.",
           "tactics": "Offer it food immediately and it stops to digest. Otherwise it attacks to the death. Its acid harms only flesh.",
           "lore_hook": "Half-dissolved lab notes float inside it."
         },
@@ -1210,6 +1261,7 @@
           "book_source": "F21 (four ghasts caged and tortured by Jafaki's minions; freed, they attack any living creature)",
           "why_here": "One cage latch rusted through.",
           "description": "The stench arrives first, then ghasts: gaunt, scarred by surgery, and starving.",
+          "sign": "A cage door hangs open, its bars bent outward. The stench around it is unbearable.",
           "tactics": "Stench, paralysis and ghast fever. They attack ANY living creature, so lure them into the seugathi.",
           "lore_hook": "They're kin to the Cult of the Canker on Floor 3. Jafaki was studying their hunger."
         },
@@ -1223,6 +1275,7 @@
           "book_source": "F24 (1-in-3 chance a zebub is invisibly patrolling; it dimension doors back to alert the others)",
           "why_here": "Urevian's devils are scouting the labs for an incursion.",
           "description": "A faint buzzing with no visible source circles your head.",
+          "sign": "A faint buzzing passes your ear. You see nothing.",
           "tactics": "Invisible. DC 20 Perception to pinpoint it. If it spots the heroes undetected, it dimension doors away to alert its barbazu: the next COMBAT roll is the devils.",
           "lore_hook": "'Urevian's law is absolute!' The devils torture any of Jafaki's minions they catch."
         },
@@ -1244,6 +1297,7 @@
           "book_source": "F24 (Urevian sent a barbazu and two zebubs to secure a foothold)",
           "why_here": "The devils are expanding their foothold.",
           "description": "A bearded devil drags a morlock corpse toward an iron maiden while two fly-bodied zebubs buzz overhead, taking notes.",
+          "sign": "A whiff of brimstone, and a bloody drag mark leading toward an iron maiden standing open.",
           "tactics": "The barbazu inflicts infernal wounds and Avernal fever (beard). The zebubs go invisible and harass. Devils respect a contract, so DC 23 Diplomacy might buy passage.",
           "lore_hook": "They're scouting the labs for Urevian's prison (Floor 7)."
         },
@@ -1257,6 +1311,7 @@
           "book_source": "F9 (destrachan, hungry for fresh meat, pursues fleeing foes)",
           "why_here": "The seugathi let it out to test its hunting.",
           "description": "Every crystal in the room hums, then shatters. A blind, beaked aberration steps through the dust, tasting the echoes.",
+          "sign": "A glass vial on a shelf hums, then cracks with a sharp ping.",
           "tactics": "Destructive Harmonics (sonic). It hunts by echolocation, so silence magic hampers it. It pursues relentlessly.",
           "lore_hook": "A seugathi somewhere is taking notes on how you do."
         },
@@ -1270,6 +1325,7 @@
           "book_source": "F10 (a fleshwarp guard weakened by the devils' infernal malediction; slaughters anyone not escorted by a seugathi)",
           "why_here": "The guard paces the halls, tense and restless.",
           "description": "A towering fleshwarp twitches in a doorway, muscles jumping under grafted skin, and screams when it sees you have no seugathi escort.",
+          "sign": "Long, uneven scratches score a doorframe higher than any person could reach.",
           "tactics": "It fights to the death. DC 23 Occultism reveals the devils' slow curse on it, which the floor-7 wisps are feeding on.",
           "lore_hook": "Urevian's will-o'-wisps suggested the 'slow curse' so they could feed on its fear."
         },
@@ -1283,6 +1339,7 @@
           "book_source": "F26 (dumped flesh in the arena rises as shanrigol heaps)",
           "why_here": "The arena floor's flesh pile keeps spawning heaps, and some crawl into the labs.",
           "description": "A wet trail leads up the stairs from the arena. At its end, a heap of meat and bone rears up.",
+          "sign": "A wet trail of meat and bone leads up the stairs from the arena.",
           "tactics": "Grab and Sapping Squeeze. They're slow, so you can outpace them.",
           "lore_hook": "Jafaki deliberately grew one into a behemoth (F26)."
         },
@@ -1295,6 +1352,7 @@
           "book_source": "F15 (yellow mold hazard)",
           "why_here": "Yellow mold spreads from F15 wherever the damp reaches.",
           "description": "A powdery yellow growth coats a doorframe. Brushing it would release a cloud.",
+          "sign": "Fine yellow dust has settled near a doorframe, and your nose tickles.",
           "immediate_action": "DC 24 Perception or Nature to notice it before you brush against it.",
           "success": "You avoid it. Burned or cut away from a distance, it's gone.",
           "failure": "A spore cloud bursts. Use the Core Rulebook yellow mold hazard (as in F15).",
@@ -1313,6 +1371,7 @@
           "book_source": "F4 (Jafaki induced a chemical stupor in the hydras); lab ecology",
           "why_here": "Jafaki's sedatives are made in bulk, and the lab vents leak.",
           "description": "A sweet, cloying haze seeps from a vent grille. Your eyelids feel heavy.",
+          "sign": "A sweet smell, and a sudden yawn runs through the party.",
           "immediate_action": "DC 22 Fortitude for each hero who breathes it. DC 22 Crafting to seal the vent.",
           "success": "You hold your breath and push through, or seal the vent.",
           "failure": "Slowed 1 for 1 minute. The party loses time recovering: ADD 1 DIE TO JAR.",
@@ -1330,6 +1389,7 @@
           "book_source": "F11 and F18 (the Warped Brew and the Shadow Malice band; 1-in-4 chance they're on stage)",
           "why_here": "When the band plays, the whole floor hears it.",
           "description": "A wall-shaking din of drums and ratfolk vocals booms down the corridors from the Warped Brew.",
+          "sign": "A thump of drums carries faintly up through the stone floor.",
           "immediate_action": "Use the noise? DC 22 Stealth to move under cover of the music.",
           "success": "Nobody hears you over the band: REMOVE 1 DIE FROM JAR.",
           "failure": "No cover. A tipsy morlock wanders out to dance and spots you.",

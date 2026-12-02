@@ -4,7 +4,7 @@ import json
 import os
 import time
 
-from flask import Blueprint, Response, abort, jsonify, render_template, request
+from flask import Blueprint, Response, abort, jsonify, redirect, render_template, request
 
 from avtools import items
 from avtools.merchants import MERCHANT_CONFIGS, merchant_slug
@@ -125,8 +125,9 @@ def player_pathbuilder_help():
 
 @bp.route('/players/guide')
 def player_guide():
-    title, html = markdown_page(os.path.join(PROJECT_ROOT, 'docs', 'DUNGEON_EXPLORATION_GUIDE.md'))
-    return render_template('doc.html', title=title or 'Exploration Guide', html=html)
+    """The old exploration guide's address: the rules page (in pictures) replaced it.
+    docs/DUNGEON_EXPLORATION_GUIDE.md stays as the GM's text reference (/api/gm-doc)."""
+    return redirect('/players/rules', code=301)
 
 @bp.route('/gm')
 def gm():

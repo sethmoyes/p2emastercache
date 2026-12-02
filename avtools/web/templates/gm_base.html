@@ -3,6 +3,7 @@
 {% from '_icons.html' import icon %}
 {% set gm_pages = [
     ('/gm', 'Dungeon turn', 'candle'),
+    ('/gm/threat', 'Threat bowl', 'gem'),
     ('/gm/combat', 'Combat', 'crossed-swords'),
     ('/gm/admin', 'Restock', 'barrel'),
 ] %}
@@ -27,7 +28,8 @@
             {% endfor %}
         </nav>
         <a class="gm-status" id="gm-status" href="/gm" hidden title="The session: floor, dice jar and party level"></a>
-        <nav class="gm-out" aria-label="Player views">
+        <nav class="gm-out" aria-label="Leave the GM screen">
+            <a href="/" class="gm-home" title="Back to the main menu" aria-label="Main menu">&larr; <span>Menu</span></a>
             <a href="/players" title="What the players see">{{ icon('coins') }}<span>Shops</span></a>
             <a href="/atlas" title="Maps">{{ icon('star') }}<span>Atlas</span></a>
         </nav>

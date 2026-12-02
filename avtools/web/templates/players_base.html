@@ -1,13 +1,44 @@
 {% extends 'base.html' %}
-{# Layout for the players' tools: back to the market square, and the other tools #}
+{# Every player tool outside the shops: the town header (the Otari Market band), the tool tabs, and static/css/players.css #}
+{% from '_icons.html' import icon %}
+{% set town_tabs = [
+    ('/players', 'Market square', 'coins'),
+    ('/players/search', 'Find an item', 'item'),
+    ('/players/table', 'At the table', 'crossed-swords'),
+    ('/players/dungeon', 'The dungeon', 'light'),
+    ('/players/conditions', 'Conditions', 'poison'),
+    ('/players/people', 'People', 'hat'),
+    ('/players/rules', 'Rules', 'open-book'),
+] %}
 {% block title %}{% block page_title %}{% endblock %} - Otari{% endblock %}
-{% block nav %}
-<nav class="flex flex-wrap items-center gap-2 mb-6 text-sm" aria-label="Players">
-    <a href="/players" class="bg-gray-700 hover:bg-gray-600 px-3 py-2 rounded-lg">&larr; Market square</a>
-    {% for href, label in [('/players/search', 'Find an item'), ('/players/table', 'At the table'),
-                           ('/players/conditions', 'Conditions'), ('/players/people', 'People of Otari')] %}
-    <a href="{{ href }}" class="px-3 py-2 rounded-lg {{ 'bg-blue-700 text-white' if request.path == href else 'bg-gray-800 hover:bg-gray-700 text-gray-200' }}"
-       {% if request.path == href %}aria-current="page"{% endif %}>{{ label }}</a>
-    {% endfor %}
-</nav>
+
+{% block head %}
+<link rel="preload" href="{{ url_for('static', filename='fonts/alegreya-sc.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/players.css') }}">
+<style>:root { {{ TOWN_VARS }} }</style>
+{% block page_head %}{% endblock %}
+{% endblock %}
+
+{% block body_class %}town-page{% endblock %}
+
+{% block body %}
+<header class="town-head band">
+    <div class="town-head-inner">
+        <a href="/" class="town-back">&larr; Main menu</a>
+        <a href="/players" class="town-title" aria-label="Otari market square">{{ icon('coins') }}<span>Otari</span></a>
+        <a href="/atlas" class="town-map">{{ icon('star') }}<span>Map</span></a>
+    </div>
+    <nav class="town-tabs" aria-label="Player tools">
+        {% for href, label, ico in town_tabs %}
+        <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ icon(ico) }}<span>{{ label }}</span></a>
+        {% endfor %}
+    </nav>
+</header>
+<script>   // on a phone the tab strip scrolls: bring this page's tab into view
+    (function () { const tab = document.querySelector('.town-tabs [aria-current]'); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'center' }); })();
+</script>
+
+<main class="town-main {% block width %}{% endblock %}" id="main">
+    {% block content %}{% endblock %}
+</main>
 {% endblock %}

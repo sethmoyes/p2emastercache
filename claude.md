@@ -72,7 +72,13 @@ Data the tools read, in `etc/`:
   spontaneous casters only at level-up or retraining) are worded once in
   `avtools/items.py` (`SCROLL_CASTING`, `SCROLL_LEARNING`).
 
-### Player tools (`avtools/web/players.py`)
+### Player tools (`avtools/web/players.py`, `static/css/players.css`)
+- Every page outside the shops extends `players_base.html`: the Otari Market palette and
+  band (`TOWN_VARS` from `themes.py`), a Main menu link, and the tool tabs (`town_tabs`).
+- `/players/rules`: the threat bowl, the dice jar and exploration activities in pictures,
+  with every number read from the code. `/players/guide` redirects there;
+  `docs/DUNGEON_EXPLORATION_GUIDE.md` is the same rules in text for the GM's viewer: keep
+  the two in step when the rules change.
 - `/players/search`: every shop's stock in one search; a wishlist kept in the browser
   (`static/js/wishlist.js`, also starred on shop pages); `/players/pathbuilder.json`
   exports picks from several shops as one pack.
@@ -122,6 +128,41 @@ Defaults (all adjustable from the GM page's Restock panel):
   normal rolls) by party level and party size.
 - Boss NPCs and unique named entities never appear as random encounters.
 - Hazards vs creatures: sinkholes, traps, wards, manifestations, effects = hazards.
+
+### Threat Bowl prototype (`avtools/threat.py`, `avtools/web/threat.py`)
+An alternative to the dice jar, run on phones; the jar still works alongside it.
+- `/gm/threat` (GM login) and `/players/dungeon`. State in `DATA_DIR/state/threat.json`;
+  floor, party and Prepared tokens come from the GM session, and every card
+  revealed (and search find) goes into the session's roll history.
+- Beads: +1 per 10 minutes, +2 for noise; the bowl holds 12 and the rest spill.
+- The GM page sets the party's floor, level and size (the GM session, shared with `/gm`).
+- The GM spends beads on fixed abilities (`ABILITIES`, no drawing): complication
+  3, dilemma 3, threat 5, fight 8 (Low), big fight 12 (Moderate). Each deals an
+  event from the party's floor out of the whole pool (`threat.candidates`): fights
+  from the floor's ecology sized by the XP budget; threats from its hazards/events
+  (70%) or ACTIVE_THREAT templates; complications, dilemmas and opportunities from
+  the templates. A shuffle bag per floor and type (`state['used']`) deals each once
+  before any repeat; templates and hazards more than `LEVEL_REACH` (3) levels above
+  the party are left out. The GM tiles show the pile size and how many are unseen.
+- A played card is INCOMING first: players see its kind and its Sign (the floor
+  entry's `sign` in `floor_ecology.json`; floors 2, 3, 5, 6 written so far, the
+  rest and all templates get a generic clue). Then the GM reveals it, then marks it done.
+- Prepared tokens buy `TOKEN_USES`, one list rendered on both screens: remove a
+  bead (1); sneak past an incoming card (ALL the party's tokens, at least `SNEAK_MIN` = 4:
+  the counterspell); brace for an incoming fight (2: big
+  fight drops to Low, a Low fight loses its surprise); find an opening (1: draw an
+  OPPORTUNITY from the floor). There is no search roll.
+- Players earn tokens themselves (`EARN_WAYS`, the rules from
+  `docs/DUNGEON_EXPLORATION_GUIDE.md`: Scout, Cover Tracks, Track, Tactical Preparation
+  (+1 bead), Thorough Analysis, Information Gathering), up to 9. The log names the player.
+- Players can send only `threat.PLAYER_OPS` (the token uses and `earn`), and only while
+  the GM has opened the table. 3-7 phones at once: every player move carries
+  `tokens_seen`, and a stale count gets a 409 with the fresh view, so simultaneous taps
+  never double-spend. Players clear revealed cards and openings on their own phone only.
+  Players never see GM notes, stats or an unrevealed card's title; they do see `ABILITIES`
+  (what beads buy).
+- The player page is picture-first (a ring of beads, big icon alerts, big buttons);
+  see the `ui-ux` skill before restyling it.
 
 ## Important Rules
 

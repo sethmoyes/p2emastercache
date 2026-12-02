@@ -12,7 +12,7 @@ import os
 
 from flask import Blueprint, Response, jsonify, render_template, request
 
-from avtools import combat
+from avtools import combat, threat
 from avtools.data import AON_BASE, conditions, etc_path, read_json
 from avtools.pathbuilder import build_pack, price_gp
 from avtools.web.combat import load_combat
@@ -137,6 +137,18 @@ def table_page():
 @bp.route('/api/players/table')
 def get_table():
     return jsonify(table_view())
+
+
+# ------------------------------------------------------------------ rules
+
+@bp.route('/players/rules')
+def rules_page():
+    """How the dungeon works: the threat bowl and the dice jar, in pictures.
+    Every number comes from the code (avtools.threat, the jar size), so the page
+    can't drift from how the app plays."""
+    return render_template('players_rules.html', cap=threat.CAP, abilities=threat.ABILITIES,
+                           uses=threat.TOKEN_USES, earn=threat.EARN_WAYS, token_max=threat.TOKEN_MAX,
+                           roll_at=JAR_ROLL_AT)
 
 
 # -------------------------------------------------------------- references

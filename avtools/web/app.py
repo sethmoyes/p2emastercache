@@ -12,7 +12,7 @@ import secrets
 
 from flask import Flask, jsonify, session
 
-from avtools.web import atlas, combat, core, pages, players, restock, table
+from avtools.web import atlas, combat, core, pages, players, restock, table, themes, threat
 from avtools.web.core import json_body
 
 app = Flask(__name__)
@@ -27,8 +27,13 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=60 * 60 * 24 * 30,
 )
 
-for module in (pages, table, atlas, restock, combat, players):
+for module in (pages, table, atlas, restock, combat, players, threat):
     app.register_blueprint(module.bp)
+
+# The players' tools (players_base.html) wear the Otari Market shop's dark palette
+# and band, so the town looks like one place; tests/test_themes.py holds it to AA.
+app.jinja_env.globals['TOWN_VARS'] = themes.css_vars({**themes.THEMES['otari_market']['dark'],
+                                                     **themes.THEMES['otari_market']['band']})
 
 
 @app.route('/api/gm-login', methods=['POST'])

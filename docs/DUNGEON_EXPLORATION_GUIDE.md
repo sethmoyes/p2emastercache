@@ -1,317 +1,120 @@
-# Dungeon Exploration Guide for Players
+# Dungeon Exploration Guide
 
-## The Dice Jar System
+Players see these rules as pictures at `/players/rules` (How the dungeon works). This is
+the same thing in text, for the GM's document viewer. The numbers come from the code:
+the bowl from `avtools/threat.py`, the jar from `avtools/dungeon_turn.py` and
+`avtools/web/table.py`. If they ever disagree, the code wins.
 
-### How It Works
-Every time you spend **10 minutes** doing something in the dungeon, the GM adds **1 die** to a jar. When the jar reaches **5 dice**, the GM rolls all of them and something happens based on the total.
-
-### What Adds Dice?
-- Searching a room thoroughly
-- Treating wounds
-- Picking complex locks
-- Studying inscriptions or maps
-- Setting up traps or defenses
-- Resting or taking breaks
-- Moving between floors (up or down stairs)
-- Any activity that takes about 10 minutes
-
-Common 10-minute exploration activities include:
-- **Avoid Notice** - Sneaking through areas
-- **Defend** - Protecting the party while they work
-- **Detect Magic** - Repeatedly casting Detect Magic
-- **Hustle** - Moving at double speed (Constitution × 10 minutes)
-- **Investigate** - Using Recall Knowledge to discover clues
-- **Refocus** - Regaining 1 Focus Point
-- **Repeat a Spell** - Repeatedly casting the same spell
-- **Scout** - Ranging ahead to spot danger
-- **Search** - Looking for hidden doors, traps, and secrets
-- **Track** - Following tracks or trails
-- **Treat Wounds** - Healing the party (takes 10 minutes per person)
-
-For the complete list of exploration activities, see [Archives of Nethys: Exploration Activities](https://2e.aonprd.com/Rules.aspx?ID=470).
-
-**Important:** Most exploration activities take 10 minutes, which means they add 1 die to the jar. Plan accordingly!
-
-### What Doesn't Add Dice?
-- Quick actions (looking around, opening unlocked doors)
-- Combat (tracked separately)
-- Moving through rooms quickly
-- Brief conversations
+Time is the enemy in the Gauntlight. The longer you spend, the more likely something
+finds you. The GM runs one of two systems.
 
 ---
 
-## Prepared Tokens - Strategic Time Investment
+## The threat bowl (new)
 
-### What Are Prepared Tokens?
-Some events let you spend extra time preparing, earning a **Prepared Token**. This token can be spent later to **reduce time costs** - you add 1 fewer die to the jar next time (minimum 0).
+1. **Time passes.** Every 10 minutes the GM drops a bead in the bowl; being loud adds 2 more.
+2. **The bowl fills.** It holds 12. Beads past 12 spill and are lost.
+3. **The GM spends beads** on one of five moves, each dealt from the floor you're on:
 
-### How to Get Tokens
-**Basic Exploration Activities that can get you tokens**
-All of the following basic exploration abilities now provide:
-+1 Prepared Token
+   | Move | Beads | What it means |
+   |---|---|---|
+   | Complication | 3 | Something slows you down |
+   | Dilemma | 3 | A hard choice, with a cost either way |
+   | Threat | 5 | A trap, a hazard or sudden danger |
+   | Fight | 8 | Something attacks (a Low-threat fight) |
+   | Big fight | 12 | Something big attacks (a Moderate-threat fight) |
 
-*Scout*
-Traits:Concentrate Exploration 
-Source Player Core pg. 439
-You scout ahead and behind the group to watch danger, moving at half speed. At the start of the next encounter, every creature in your party gains a +1 circumstance bonus to their initiative rolls.
+4. **You get a warning.** Your phones show what kind of trouble is coming and a Sign:
+   a sound, a track, a smell.
+5. **You choose:** sneak past it, brace for it, or face it.
+6. **It happens.** The GM reveals it and you play it out.
 
-*Cover Tracks*
-Traits:Concentrate Exploration Move 
-Source Player Core pg. 246
-You cover your tracks, moving up to half your travel Speed. You don't need to attempt a Survival check to cover your tracks, but anyone tracking you must succeed at a Survival check against your Survival DC if it is higher than the normal DC to Track.
+Nothing repeats on a floor until the GM has dealt everything of that kind there.
 
-In some cases, you might Cover Tracks in an encounter. In this case, Cover Tracks is a single action and doesn't have the exploration trait.
+### Prepared tokens in the bowl
 
-*Track*
-Concentrate Exploration Move 
-Source Player Core pg. 246
-You follow tracks, moving at up to half your travel Speed. After a successful check to Track, you can continue following the tracks at half your Speed without attempting additional checks for up to 1 hour.
+The party shares one purse of up to 9 tokens. Tap **Earn a token** on The dungeon page
+when you earn one; the log shows who.
 
-In some cases, you might Track in an encounter. In this case, Track is a single action and doesn't have the exploration trait, but you might need to roll more often because you're in a tense situation. The GM determines how often you must attempt this check.
-
-You attempt your Survival check when you start Tracking, once every hour you continue tracking, and any time something significant changes in the trail. The GM determines the DCs for such checks, depending on the freshness of the trail, the weather, and the type of ground.
-
-Success You find the trail or continue to follow the one you're already following.
-Failure You lose the trail but can try again after a 1-hour delay.
-Critical Failure You lose the trail and can't try again for 24 hours.
-
-**Event Driven Tokens**
-
-*Tactical Preparation:* 
-When you find defensive positions or tactical advantages but no immediate combat, you can spend 10 minutes (ADD 1 DIE) preparing fallback plans and earn a token.
-
-*Thorough Analysis:* 
-Some events offer a "quick" option (5 min) or "thorough" option (10 min). The thorough option gives you the benefit PLUS a Prepared token.
-
-*Efficient Information Gathering:* 
-When you successfully gather information or assistance, you automatically earn a Prepared token - you learned something useful!
-
-### How to Use Tokens
-When you would normally add dice to the jar, you can **spend a Prepared token** to add 1 fewer die (minimum 0).
-
-**Example:**
-- You find a defensive position with no enemies nearby
-- You spend 10 minutes preparing fallback positions (ADD 1 DIE, gain token)
-- Later, moving between floors would cost 1 die
-- You spend your Prepared token and add 0 dice instead
-- Net result: You prepared for the future at no time cost!
-
-### Why This Matters
-**Invest time when safe, save time when dangerous!**
-- Prepare when you have breathing room
-- Use tokens when time pressure is high
-- Rewards tactical thinking beyond immediate combat
-- Makes "boring" preparation feel valuable
-
-### Tracking Tokens
-Mark Prepared tokens on your character sheet or party tracker. You can hold multiple tokens and spend them separately. They don't expire - save them for when you really need them!
+| Spend | Tokens | When | What it does |
+|---|---|---|---|
+| Remove a bead | 1 | Any time | One bead out of the bowl: 10 minutes back |
+| Sneak past | All (at least 4) | When a warning appears | The incoming card never happens. It's the counterspell, so it takes every token the party holds |
+| Brace | 2 | When a fight is coming | A big fight becomes a normal one; a normal fight loses its surprise |
+| Find an opening | 1 | Any time | Draw an Opportunity from this floor: a shortcut, a cache, an ally |
 
 ---
 
-## Why This Matters
+## The dice jar (classic)
 
-**Time is a resource!** The more time you spend, the more likely something will happen. You need to balance:
-- **Thoroughness** (searching everything) vs **Speed** (moving quickly)
-- **Preparation** (setting traps, healing) vs **Urgency** (getting through fast)
-- **Caution** (being careful) vs **Boldness** (taking risks)
+1. Every 10 minutes of activity, the GM adds 1 die to the jar.
+2. When the jar holds 5, the GM rolls all five (5d20) and the jar empties.
+3. Roughly what a roll brings:
+   - **Quiet passage**, nothing finds you: about half of all rolls.
+   - **Trouble**, a fight or a sudden danger: about a quarter.
+   - **A situation**, an opportunity, a complication or a hard choice: about a quarter.
+   - **Extreme roll**, a deadly fight: very rare, about 1 roll in 500.
 
----
+### What costs time
 
-## What Can Happen?
+| Adds dice | Free |
+|---|---|
+| Searching a room thoroughly, studying, picking a hard lock: 1 die | A quick look around, opening an unlocked door |
+| An exploration activity (below): 1 die | Moving quickly through rooms |
+| Moving between floors: 1 die | A brief conversation |
+| A short rest (10 minutes): 1 die; a long rest (1 hour): 6 dice | Combat (tracked separately) |
 
-The dice jar can trigger different types of events:
+### Prepared tokens in the jar
 
-### Good Things (Low Rolls)
-- **Opportunities:** Find shortcuts, supplies, helpful NPCs, or tactical advantages
-- **Rewards:** Using your skills creatively pays off!
-
-### Challenges (Middle Rolls)
-- **Complications:** Locked doors, unstable floors, magical wards - problems you need to solve
-- **Dilemmas:** Tough choices where you have to pick between two options (fast vs safe, loud vs quiet)
-- **Active Threats:** Immediate danger! Patrols approaching, floors collapsing, alarms ringing
-
-### Danger (High Rolls)
-- **Combat:** Actual fights with monsters
-- **But:** Even combat encounters can often be avoided with clever thinking!
+Whenever you would add dice, spend a token to add 1 fewer (never below 0). Invest time
+when it's safe; save time when it's dangerous.
 
 ---
 
-## Your Skills Matter!
+## Earning Prepared tokens (both systems)
 
-The dungeon rewards using **ALL** your skills, not just combat abilities:
+- **Scout**, **Cover Tracks** or **Track** (exploration activities): +1 token each.
+- **Tactical Preparation:** a safe spot and no fight coming. Spend 10 minutes (a bead, or
+  a die) preparing fallback plans: +1 token.
+- **Thorough Analysis:** when an event offers a quick or a thorough option, the thorough
+  one also gives +1 token.
+- **Efficient Information Gathering:** succeed at gathering information or help: +1 token.
 
-### Skills You Should Use
-- **Acrobatics:** Balance across unstable floors, tumble through tight spaces
-- **Athletics:** Climb walls, force open doors, swim through flooded areas
-- **Crafting:** Repair items, build traps, understand mechanisms
-- **Deception:** Lie to guards, create diversions, disguise yourselves
-- **Diplomacy:** Negotiate with creatures, gather information, make allies
-- **Intimidation:** Scare off enemies, coerce information, demoralize foes
-- **Medicine:** Treat wounds, identify poisons, diagnose conditions
-- **Nature:** Identify plants/animals, find food/water, predict weather
-- **Occultism/Arcana:** Understand magic, identify spells, dispel wards
-- **Performance:** Entertain guards, impersonate others, distract enemies
-- **Religion:** Understand religious symbols, deal with undead, recall deity lore
-- **Society:** Recall knowledge about cultures, decipher writing, understand customs
-- **Stealth:** Sneak past enemies, hide from patrols, move silently
-- **Survival:** Track creatures, find safe paths, sense direction
-- **Thievery:** Pick locks, disable traps, palm objects
+Tokens never expire.
 
 ---
 
-## Combat Is Optional
+## Exploration activities
 
-Many encounters can be **avoided** or **resolved without fighting**:
+Each takes about 10 minutes: a bead in the bowl, or a die in the jar.
+Full rules: [Archives of Nethys](https://2e.aonprd.com/Rules.aspx?ID=470).
 
-### Ways to Avoid Combat
-- **Stealth:** Sneak past enemies who haven't noticed you
-- **Diplomacy:** Talk your way out of fights
-- **Intimidation:** Scare enemies into backing down
-- **Deception:** Trick enemies into leaving or looking elsewhere
-- **Distraction:** Create diversions to slip past
-- **Waiting:** Let enemies pass by or finish what they're doing
-
-### When You Do Fight
-- Look for **tactical advantages** (high ground, cover, traps)
-- Use the **environment** (oil to spill, chandeliers to drop)
-- Consider **surprise rounds** (ambush distracted enemies)
-- Remember **retreat is an option** (live to fight another day)
-
----
-
-## Making Choices
-
-You'll face many **dilemmas** where you have to choose:
-
-### Common Trade-offs
-- **Fast vs Safe:** Quick route (risky) or slow route (safer)
-- **Loud vs Quiet:** Force door open (fast, noisy) or pick lock (slow, silent)
-- **Now vs Later:** Loot now (takes time) or mark for later (might be gone)
-- **Help vs Ignore:** Free prisoner (time cost, potential ally) or leave them
-- **Fight vs Flee:** Combat now (while fresh) or avoid (they might reinforce later)
-
-### No "Right" Answer
-These choices have **trade-offs**. Think about:
-- How much time do we have?
-- How are our resources (HP, spells, items)?
-- What are the consequences of each choice?
-- What's our goal right now?
+| Activity | What it does | Token |
+|---|---|---|
+| Scout | Range ahead and behind at half speed; everyone gets +1 to initiative in the next fight | +1 |
+| Cover Tracks | Move at half speed and hide your trail | +1 |
+| Track | Follow a trail at half speed with Survival | +1 |
+| Search | Look for hidden doors, traps and secrets as you move | |
+| Avoid Notice | Sneak along with Stealth, and roll Stealth for initiative | |
+| Defend | Move with your shield raised, ready when a fight starts | |
+| Detect Magic | Keep casting detect magic as you go | |
+| Investigate | Recall Knowledge as you go, to learn about what you find | |
+| Repeat a Spell | Cast the same spell over and over as you move | |
+| Hustle | Double travel speed for 10 minutes times your Constitution (at least 10) | |
+| Treat Wounds | Heal an ally with Medicine; 10 minutes per patient | |
+| Refocus | Regain 1 Focus Point | |
 
 ---
 
-## The Living Dungeon
+## Playing well in the dungeon
 
-Monsters aren't just waiting around to fight you. They have **lives**:
-
-### What You Might See
-- **Feeding:** Creatures eating, distracted by their meal
-- **Fighting:** Two groups of monsters fighting each other
-- **Sleeping:** Exhausted creatures resting
-- **Working:** Monsters hauling supplies, repairing things
-- **Patrolling:** Guards making their rounds
-- **Arguing:** Internal conflicts and disagreements
-- **Rituals:** Ceremonies or magical practices
-
-### How to Use This
-- **Distracted enemies** are easier to sneak past or ambush
-- **Fighting monsters** might weaken each other
-- **Sleeping creatures** can be avoided entirely
-- **Working monsters** might not be hostile if you don't threaten them
-- **Patrols** have predictable routes you can learn
-
----
-
-## Tips for Success
-
-### 1. Communicate
-Talk to your party! Discuss options before acting. But when there's **immediate danger**, act fast!
-
-### 2. Be Creative
-Think outside the box. The GM rewards creative solutions. Don't just default to "I attack."
-
-### 3. Use Your Character
-If you're a Rogue, use Thievery and Stealth. If you're a Cleric, use Religion and Medicine. Everyone has unique skills!
-
-### 4. Track Resources
-Keep an eye on HP, spell slots, and items. Sometimes avoiding a fight is smarter than winning it.
-
-### 5. Learn from Consequences
-Your choices matter. If you trigger an alarm, enemies will be alert. If you help someone, they might help you later.
-
-### 6. Ask Questions
-"Can I use Crafting to brace this floor?" "Can I use Performance to distract the guards?" The answer is often YES!
-
-### 7. Don't Rush
-But also don't dawdle. Find the balance between thorough and efficient.
-
-### 8. Retreat Is Valid
-If things go badly, running away is a legitimate strategy. Live to fight another day.
-
----
-
-## Common Scenarios
-
-### "We find a locked door"
-**Options:**
-- Pick the lock (Thievery) - quiet but takes time
-- Force it open (Athletics) - fast but loud
-- Find the key (explore more)
-- Go around (find alternate route)
-
-### "We hear enemies ahead"
-**Options:**
-- Sneak past (Stealth)
-- Prepare an ambush (ready actions)
-- Negotiate (Diplomacy)
-- Create a distraction (Deception)
-- Wait for them to leave
-- Fight them
-
-### "We find treasure but hear footsteps approaching"
-**Options:**
-- Grab it quickly (might get caught)
-- Hide and wait (takes time)
-- Mark it and come back (might be gone)
-- Set a trap and take the treasure (risky)
-
-### "A patrol is coming this way!"
-**Options:**
-- Hide immediately (Stealth)
-- Prepare to fight (ready weapons)
-- Flee to another room
-- Pretend to belong here (Deception)
-
----
-
-## Remember
-
-### The Goal Is Fun!
-- Use your skills creatively
-- Make interesting choices
-- Engage with the dungeon
-- Work together as a team
-- Don't be afraid to try new things
-
-### You're Not Alone
-- Your party members have different skills - use them!
-- NPCs might help if you're friendly
-- The environment can be your ally
-- Information is power
-
-### Every Choice Matters
-- Time is a resource
-- Consequences are real
-- Creativity is rewarded
-- There's usually more than one solution
-
----
-
-## Questions?
-
-Ask your GM! They want you to succeed and have fun. If you're not sure if something will work, ask: "Can I try...?"
-
-The answer is usually: "Yes! Roll for it!"
-
----
-
-**Good luck, adventurers! The dungeon awaits!**
+- **Every skill matters.** Athletics forces doors, Thievery picks them quietly, Diplomacy
+  and Deception talk you past guards, Survival finds safe paths. Ask "can I try...?"; the
+  answer is usually yes.
+- **Combat is optional.** Sneak past, talk, scare, distract, or wait for a patrol to pass.
+  When you do fight, look for high ground, cover and the room itself. Retreat is valid.
+- **Choices cost time.** Fast or safe, loud or quiet, loot now or come back later. There's
+  rarely a right answer: weigh your time, your HP and spells, and your goal.
+- **The dungeon is alive.** Creatures eat, sleep, argue, haul supplies and patrol.
+  Distracted ones are easier to slip past or ambush; patrols have routes you can learn.
+- **Talk as a party,** but when danger is immediate, act.

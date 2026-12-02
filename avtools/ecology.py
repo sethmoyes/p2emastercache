@@ -105,12 +105,14 @@ def _weighted_choice(options):
     return random.choices(options, weights=[o[0].get('weight', 1) for o in options])[0]
 
 
-def choose_creature_encounter(floor_num, creatures, party_level, threat, party_size=4):
-    """Pick a creature entry for this floor that fits the budget, or None if the floor has none."""
+def choose_creature_encounter(floor_num, creatures, party_level, threat, party_size=4, entry_id=None, exclude=()):
+    """Pick a creature entry for this floor that fits the budget, or None if the floor has none.
+    entry_id builds that one entry; exclude skips entries (the threat bowl's already-dealt ones)."""
     floor = floor_ecology().get(floor_num)
     if not floor:
         return None
-    entries = [e for e in floor['entries'] if e['kind'] == 'creature']
+    entries = [e for e in floor['entries']
+               if e['kind'] == 'creature' and entry_id in (None, e['id']) and e['id'] not in exclude]
     if not entries:
         return None
     budget = encounter_budget(threat, party_size)
@@ -142,9 +144,9 @@ def choose_creature_encounter(floor_num, creatures, party_level, threat, party_s
 
 
 def build_ecology_combat_event(floor_num, floor_data, party_level, creatures, dice_sum,
-                               threat='Low', party_size=4, extreme=False):
-    """A COMBAT event from the floor's ecology, or None to fall back to the old generator."""
-    choice = choose_creature_encounter(floor_num, creatures, party_level, threat, party_size)
+                               threat='Low', party_size=4, extreme=False, entry_id=None, exclude=()):
+    """A COMBAT event from the floor's ecology (or from one entry), or None if there's none."""
+    choice = choose_creature_encounter(floor_num, creatures, party_level, threat, party_size, entry_id, exclude)
     if not choice:
         return None
     entry, (roster, total_xp), budget = choice
@@ -207,12 +209,12 @@ def build_ecology_combat_event(floor_num, floor_data, party_level, creatures, di
     }
 
 
-def build_ecology_threat_event(floor_num, floor_data):
-    """An ACTIVE_THREAT event from the floor's hazards and events, or None."""
+def build_ecology_threat_event(floor_num, floor_data, entry_id=None):
+    """An ACTIVE_THREAT event from the floor's hazards and events (or one entry), or None."""
     floor = floor_ecology().get(floor_num)
     if not floor:
         return None
-    entries = [e for e in floor['entries'] if e['kind'] in ('hazard', 'event')]
+    entries = [e for e in floor['entries'] if e['kind'] in ('hazard', 'event') and entry_id in (None, e['id'])]
     if not entries:
         return None
     entry = random.choices(entries, weights=[e.get('weight', 1) for e in entries])[0]

@@ -8,7 +8,14 @@ A small Flask app and a few scripts for running Abomination Vaults out of Otari:
   with fair digital d20s for the monsters, monster HP and conditions. Monsters come
   from a room code (`A10`), a name search on the Archives of Nethys, or a
   dungeon-turn roll's "Fight" button.
-- **Players page** (`/players`): Otari's shops and the exploration guide.
+- **Threat bowl** (`/gm/threat`, players on `/players/dungeon`): a prototype
+  alternative to the dice jar, played on phones. Time and noise fill a bowl,
+  the GM spends it on fixed abilities (complication, dilemma, threat, fight,
+  big fight) dealt from the party's floor without repeats, and the players get
+  a warning and spend Prepared tokens to sneak past, brace, remove a bead or
+  find an opening.
+- **Players page** (`/players`): Otari's shops and the player tools, all in the town
+  look; `/players/rules` explains the threat bowl, the dice jar and exploring in pictures.
 - **Atlas** (`/atlas`): tiled maps of Otari, Absalom, Kortos and the Inner Sea with
   clickable places.
 

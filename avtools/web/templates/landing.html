@@ -17,13 +17,13 @@
         <a href="/players" class="block text-center bg-gradient-to-br from-blue-600 to-blue-800 hover:from-blue-500 hover:to-blue-700 rounded-2xl p-8 border-2 border-blue-400 transition">
             <div class="text-5xl mb-3" aria-hidden="true">🗡️</div>
             <h3 class="text-2xl font-bold mb-1">Players</h3>
-            <p class="text-blue-200">Otari's shops and the town map</p>
+            <p class="text-blue-200">Otari's shops, the table and the dungeon</p>
         </a>
         {# Already logged in: straight to the table, no password #}
         <{{ 'a href="/gm"' | safe if gm else 'button type="button"' | safe }} id="gm-btn" class="block text-center bg-gradient-to-br from-purple-600 to-purple-900 hover:from-purple-500 hover:to-purple-800 rounded-2xl p-8 border-2 border-purple-400 transition">
             <div class="text-5xl mb-3" aria-hidden="true">🎲</div>
             <h3 class="text-2xl font-bold mb-1">GM</h3>
-            <p class="text-purple-200">Dungeon turn, combat, restocking</p>
+            <p class="text-purple-200">Dungeon turn, threat bowl, combat, restocking</p>
         </{{ 'a' if gm else 'button' }}>
         <a href="/atlas" class="block text-center bg-gradient-to-br from-emerald-600 to-teal-800 hover:from-emerald-500 hover:to-teal-700 rounded-2xl p-8 border-2 border-emerald-400 transition">
             <div class="text-5xl mb-3" aria-hidden="true">🗺️</div>
