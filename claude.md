@@ -82,8 +82,10 @@ Data the tools read, in `etc/`:
 - `/players/search`: every shop's stock in one search; a wishlist kept in the browser
   (`static/js/wishlist.js`, also starred on shop pages); `/players/pathbuilder.json`
   exports picks from several shops as one pack.
-- `/players/table`: the dice jar and initiative, polled live, with monsters shown as
-  unhurt/hurt/bloodied/down and never their numbers.
+- `/players/table`: the threat bowl at a glance (linking to `/players/dungeon`) or the
+  dice jar, a toggle kept per phone (bowl by default), and initiative, polled live. Each
+  monster shows an original pixel face (`face()` in `players_table.js`) that gets bloodier
+  every 25% of HP lost (`health()` in `players.py`), never its numbers.
 - `/players/conditions`, `/players/people`: references; people notes stay in the browser.
 
 Lore that isn't data (the Player's Guide, the Inner Sea gazetteer, the older

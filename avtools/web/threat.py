@@ -54,6 +54,11 @@ def _current(gm):
         return threat.view(load_threat(), _table(load_session()), gm=gm)
 
 
+def player_view():
+    """What a player's phone sees of the bowl (the table page shows it at a glance)."""
+    return _current(gm=False)
+
+
 def _run(op, gm):
     if not isinstance(op, dict):
         return jsonify({'error': 'Send an op'}), 400

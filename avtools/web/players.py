@@ -1,10 +1,10 @@
 """
 The players' tools beyond the shops: one search across every shop (with a
-wishlist and one Pathbuilder export from several shops), the table (dice jar
-and initiative, live), a conditions reference, and Otari's people.
+wishlist and one Pathbuilder export from several shops), the table (the threat
+bowl at a glance or the dice jar, and initiative, live), a conditions reference, and Otari's people.
 
 Everything here is read-only for players, and the table view shows the fight
-without monster HP or stats.
+without monster HP or stats: a face per monster that gets bloodier every 25%.
 """
 
 import json
@@ -19,6 +19,7 @@ from avtools.web.combat import load_combat
 from avtools.web.core import merchant_path
 from avtools.web.pages import _entries, _shop, pick_key, shop_list
 from avtools.web.table import JAR_ROLL_AT, load_session
+from avtools.web.threat import player_view
 
 bp = Blueprint('players', __name__)
 
@@ -92,14 +93,32 @@ def multi_shop_pathbuilder():
 
 # --------------------------------------------------------------- the table
 
+# How hurt a monster looks, a quarter of its HP at a time (face 0-4 picks the
+# picture on the table page; 0 is fresh, 4 is down). Never the numbers.
+HEALTH = ['scratched', 'hurt', 'bloodied', 'failing', 'down']
+
+
 def health(member, stats):
-    """How hurt a monster looks, never its numbers."""
+    """(word, face) for how hurt a monster looks, never its numbers."""
     if member['hp'] <= 0:
-        return 'down'
+        return 'down', 4
     top = combat.effective(member, stats)['max_hp']
     if member['hp'] >= top:
-        return 'unhurt'
-    return 'bloodied' if member['hp'] * 2 <= top else 'hurt'
+        return 'unhurt', 0
+    left = member['hp'] / top
+    face = 0 if left > .75 else 1 if left > .5 else 2 if left > .25 else 3
+    return HEALTH[face], face
+
+
+def bowl_view():
+    """The threat bowl at a glance: how full, what's coming, tokens. Players' view."""
+    v = player_view()
+    card = v['card']
+    if card and card.get('status') == 'done':
+        card = None
+    return {'bowl': v['bowl'], 'cap': v['cap'], 'open': v['open'], 'tokens': v['tokens'],
+            'card': card and {k: card.get(k) for k in ('kind', 'label', 'tier', 'sign', 'status', 'title')},
+            'abilities': [{'label': a['label'], 'cost': a['cost']} for a in v['abilities']]}
 
 
 def table_view():
@@ -116,21 +135,21 @@ def table_view():
             shown['defeated'] = combat.defeated(slot)
             shown['members'] = [{
                 'label': combat.label(slot, m) if len(slot['members']) > 1 or m['num'] > 1 else slot['name'],
-                'color': m['color'], 'health': health(m, stats),
+                'color': m['color'], **dict(zip(('health', 'face'), health(m, stats))),
                 'conditions': [f"{names.get(c['key'], c['key'])}{' ' + str(c['value']) if c.get('value') else ''}"
                                for c in m['conditions']],
             } for m in slot['members']]
         order.append(shown)
     return {
         'jar': session['dice_jar'], 'roll_at': JAR_ROLL_AT, 'prepared': session['prepared_tokens'],
-        'floor': session['floor'],
+        'floor': session['floor'], 'bowl': bowl_view(),
         'fight': {'round': fight['round'], 'version': fight['version'], 'order': order},
     }
 
 
 @bp.route('/players/table')
 def table_page():
-    """The dice jar and whose turn it is, live, for phones at the table"""
+    """The threat bowl (or the dice jar) and whose turn it is, live, for phones"""
     return render_template('players_table.html', view=table_view())
 
 

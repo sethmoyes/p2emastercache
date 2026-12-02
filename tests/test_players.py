@@ -69,9 +69,19 @@ def test_table_view_hides_monster_numbers(client, monkeypatch):
     morlocks = view['fight']['order'][1]
     assert morlocks['current'] and not view['fight']['order'][0]['current']
     assert [m['health'] for m in morlocks['members']] == ['bloodied', 'down']
+    assert [m['face'] for m in morlocks['members']] == [2, 4]
+    assert view['bowl']['cap'] == 12 and 'log' not in view['bowl']
     assert morlocks['members'][0]['conditions'] == ['Frightened 1']
     text = json.dumps(view)
     assert '"hp"' not in text and '"ac"' not in text and 'max_hp' not in text
+
+
+@pytest.mark.parametrize('hp, word, face', [(38, 'unhurt', 0), (30, 'scratched', 0), (20, 'hurt', 1),
+                                             (19, 'bloodied', 2), (9, 'failing', 3), (0, 'down', 4)])
+def test_monster_health_in_quarters(hp, word, face):
+    from avtools.web.players import health
+    member = {'hp': hp, 'max_hp': 38, 'conditions': []}
+    assert health(member, {'hp': 38}) == (word, face)
 
 
 # ----------------------------------------------------------- references
