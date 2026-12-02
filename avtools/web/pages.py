@@ -24,7 +24,7 @@ def healthz():
 @bp.route('/')
 def index():
     """Landing page with PLAYER and GM buttons"""
-    return render_template('landing.html')
+    return render_template('landing.html', gm=is_gm())
 
 # Stand-in art for shops without a proprietor portrait: an icon for what the shop sells
 SHOP_ART = {

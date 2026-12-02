@@ -39,12 +39,13 @@ function renderSession(state) {
 
     const slots = Math.max(state.roll_at, state.dice_jar);
     $('jar-dice').innerHTML = Array.from({ length: slots }, (_, i) =>
-        `<span class="w-5 h-5 rounded ${i < state.dice_jar ? (i < state.roll_at ? 'bg-purple-500' : 'bg-red-500') : 'bg-gray-700'}"></span>`).join('');
+        `<span class="die${i < state.dice_jar ? (i < state.roll_at ? ' on' : ' over') : ''}"></span>`).join('');
     const full = state.dice_jar >= state.roll_at;
-    $('jar-count').textContent = `(${state.dice_jar}/${state.roll_at}${full ? ': roll!' : ''})`;
-    $('roll-btn').classList.toggle('ring-4', full);
-    $('roll-btn').classList.toggle('ring-red-500', full);
+    $('jar-count').textContent = `${state.dice_jar}/${state.roll_at}${full ? ', roll!' : ''}`;
+    $('jar-count').classList.toggle('full', full);
+    $('roll-btn').classList.toggle('ready', full);
     $('token-count').textContent = state.prepared_tokens;
+    updateGmStatus(state);
 
     renderHistory();
 }
@@ -52,17 +53,16 @@ function renderSession(state) {
 function renderHistory() {
     const list = $('history');
     if (!session.history.length) {
-        list.innerHTML = '<li class="text-gray-500">No rolls yet</li>';
+        list.innerHTML = '<li class="none">No rolls yet this session.</li>';
         return;
     }
     list.innerHTML = session.history.slice().reverse().map((entry, i) => {
         const e = entry.event;
         const style = (typeof CATEGORY_STYLE !== 'undefined' && CATEGORY_STYLE[e.category]) || { label: 'Quiet' };
-        return `<li><button type="button" data-history="${session.history.length - 1 - i}"
-                    class="w-full text-left bg-gray-900 hover:bg-gray-700 rounded px-2 py-1">
-                    <span class="text-gray-400 font-mono">F${esc(e.floor ?? '?')} &middot; ${esc(e.sum)}</span>
-                    <span class="text-gray-300">${esc(style.label)}</span>
-                    <span class="block truncate">${esc(e.title)}</span>
+        return `<li><button type="button" data-history="${session.history.length - 1 - i}" class="hist-item" data-cat="${esc(e.category)}">
+                    <span class="cat-dot"></span>
+                    <span class="hist-meta">Floor ${esc(e.floor ?? '?')} &middot; ${esc(e.sum)} &middot; ${esc(style.label)}</span>
+                    <span class="hist-title">${esc(e.title)}</span>
                 </button></li>`;
     }).join('');
 }
@@ -88,7 +88,7 @@ async function getEncounter(sum, label) {
     if (rolling) return;
     rolling = true;
     $('roll-btn').disabled = true;
-    $('encounter').innerHTML = '<div class="bg-gray-800 rounded-lg p-6 text-gray-400">Rolling...</div>';
+    $('encounter').innerHTML = '<div class="panel rolling">Rolling...</div>';
     try {
         const event = await api('/api/encounter', {
             method: 'POST',
@@ -116,6 +116,14 @@ function roll5d20() {
 $('floor-select').addEventListener('change', e => changeSession({ set: { floor: parseInt(e.target.value, 10) } }));
 $('party-level').addEventListener('change', e => changeSession({ set: { party_level: parseInt(e.target.value, 10) || 1 } }));
 $('party-size').addEventListener('change', e => changeSession({ set: { party_size: parseInt(e.target.value, 10) || 1 } }));
+// The - and + beside party level and size
+document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+    const input = $(button.dataset.step);
+    const value = Math.min(+input.max, Math.max(+input.min, (parseInt(input.value, 10) || 0) + parseInt(button.dataset.by, 10)));
+    if (value === parseInt(input.value, 10)) return;
+    input.value = value;
+    input.dispatchEvent(new Event('change'));
+}));
 $('jar-plus').addEventListener('click', () => changeSession({ add: { dice_jar: 1 } }));
 $('jar-minus').addEventListener('click', () => changeSession({ add: { dice_jar: -1 } }));
 $('jar-reset').addEventListener('click', () => changeSession({ set: { dice_jar: 0 } }));
@@ -157,21 +165,30 @@ $('history').addEventListener('click', e => {
 // --------------------------------------------------------------- quick tools
 
 function showTab(name) {
-    document.querySelectorAll('.tab').forEach(tab => {
+    const tabs = [...document.querySelectorAll('.tab')];
+    tabs.forEach(tab => {
         const on = tab.dataset.tab === name;
-        tab.classList.toggle('bg-purple-700', on);
-        tab.classList.toggle('bg-gray-700', !on);
         tab.setAttribute('aria-selected', on);
+        tab.tabIndex = on ? 0 : -1;
+        if (on) $('tool-panel').setAttribute('aria-labelledby', tab.id);
     });
-    document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('hidden', panel.dataset.panel !== name));
+    document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
     $('tool-output').innerHTML = '';
     if (name === 'travelers') loadTravelers();
 }
 document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => showTab(tab.dataset.tab)));
+// Arrow keys move between the tabs
+document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const tabs = [...document.querySelectorAll('.tab')];
+    const next = tabs[(tabs.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    showTab(next.dataset.tab);
+    next.focus();
+});
 
 async function toolOutput(load) {
     const out = $('tool-output');
-    out.innerHTML = '<p class="text-gray-400">Loading...</p>';
+    out.innerHTML = '<p class="muted">Loading...</p>';
     try {
         out.innerHTML = await load();
     } catch (error) {
@@ -186,7 +203,7 @@ async function loadTravelers() {
         select.innerHTML = '<option value="">Choose a traveling merchant...</option>' + data.merchants.map(m =>
             `<option value="${esc(m.file)}">${esc(m.name)} (rolled ${esc(new Date(m.updated * 1000).toLocaleDateString())})</option>`).join('');
         if (!data.merchants.length) {
-            $('tool-output').innerHTML = '<p class="text-gray-400">No traveling merchants yet. Roll some from Restock &amp; admin.</p>';
+            $('tool-output').innerHTML = '<p class="muted">No traveling merchants yet. Roll some from <a href="/gm/admin">Restock</a>.</p>';
         }
     } catch (error) {
         $('tool-output').innerHTML = errorCard(error.message);
@@ -198,13 +215,13 @@ $('traveler-select').addEventListener('change', e => {
     // Merchant pages are rendered by the server from our own markdown
     toolOutput(async () => {
         const data = await api(`/api/gm-merchant/${encodeURIComponent(e.target.value)}`);
-        return `<h3 class="text-2xl font-bold mb-3">${esc(data.title)}</h3><div class="md">${data.html}</div>`;
+        return `<h3 class="panel-title big" style="margin-bottom:.75rem">${esc(data.title)}</h3><div class="md">${data.html}</div>`;
     });
 });
 
 $('npc-btn').addEventListener('click', () => toolOutput(async () => {
     const data = await api('/api/generate-npc');
-    return `<pre class="whitespace-pre-wrap bg-gray-900 p-4 rounded">${esc(data.content)}</pre>`;
+    return `<pre>${esc(data.content)}</pre>`;
 }));
 
 $('hazard-form').addEventListener('submit', e => {
@@ -212,7 +229,7 @@ $('hazard-form').addEventListener('submit', e => {
     const level = parseInt($('hazard-level').value, 10);
     toolOutput(async () => {
         const data = await api('/api/generate-hazard', { method: 'POST', body: { level } });
-        return `<pre class="whitespace-pre-wrap bg-gray-900 p-4 rounded">${esc(data.content)}</pre>`;
+        return `<pre>${esc(data.content)}</pre>`;
     });
 });
 
@@ -220,7 +237,7 @@ $('doc-select').addEventListener('change', e => {
     if (!e.target.value) { $('tool-output').innerHTML = ''; return; }
     toolOutput(async () => {
         const data = await api(`/api/gm-doc/${encodeURIComponent(e.target.value)}`);
-        return `<div class="md bg-gray-900 p-4 rounded"><h1>${esc(data.title)}</h1>${data.html}</div>`;
+        return `<div class="md"><h1>${esc(data.title)}</h1>${data.html}</div>`;
     });
 });
 

@@ -19,11 +19,12 @@
             <h3 class="text-2xl font-bold mb-1">Players</h3>
             <p class="text-blue-200">Otari's shops and the town map</p>
         </a>
-        <button type="button" id="gm-btn" class="text-center bg-gradient-to-br from-purple-600 to-purple-900 hover:from-purple-500 hover:to-purple-800 rounded-2xl p-8 border-2 border-purple-400 transition">
+        {# Already logged in: straight to the table, no password #}
+        <{{ 'a href="/gm"' | safe if gm else 'button type="button"' | safe }} id="gm-btn" class="block text-center bg-gradient-to-br from-purple-600 to-purple-900 hover:from-purple-500 hover:to-purple-800 rounded-2xl p-8 border-2 border-purple-400 transition">
             <div class="text-5xl mb-3" aria-hidden="true">🎲</div>
             <h3 class="text-2xl font-bold mb-1">GM</h3>
-            <p class="text-purple-200">Dungeon turn, merchants, restocking</p>
-        </button>
+            <p class="text-purple-200">Dungeon turn, combat, restocking</p>
+        </{{ 'a' if gm else 'button' }}>
         <a href="/atlas" class="block text-center bg-gradient-to-br from-emerald-600 to-teal-800 hover:from-emerald-500 hover:to-teal-700 rounded-2xl p-8 border-2 border-emerald-400 transition">
             <div class="text-5xl mb-3" aria-hidden="true">🗺️</div>
             <h3 class="text-2xl font-bold mb-1">Atlas</h3>
@@ -51,7 +52,8 @@
 <script src="{{ url_for('static', filename='js/art.js') }}"></script>
 <script>
 const dialog = document.getElementById('gm-dialog');
-document.getElementById('gm-btn').addEventListener('click', () => dialog.showModal());
+const gmButton = document.getElementById('gm-btn');
+if (gmButton.tagName === 'BUTTON') gmButton.addEventListener('click', () => dialog.showModal());
 document.getElementById('gm-cancel').addEventListener('click', () => dialog.close());
 document.getElementById('gm-form').addEventListener('submit', async e => {
     e.preventDefault();

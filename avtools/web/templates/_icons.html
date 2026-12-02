@@ -1,0 +1,2 @@
+{# icon('candle'): a symbol from static/icons/icons.svg (game-icons.net, see static/icons/CREDITS.md) #}
+{% macro icon(name, cls='') %}<svg class="ico {{ cls }}" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='icons/icons.svg') }}#i-{{ name }}"></use></svg>{% endmacro %}

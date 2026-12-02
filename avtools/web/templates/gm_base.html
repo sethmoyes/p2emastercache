@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{# Every GM page: the nav bar (pages, the live session chip, the way out to the players' side) and static/css/gm.css #}
+{% from '_icons.html' import icon %}
+{% set gm_pages = [
+    ('/gm', 'Dungeon turn', 'candle'),
+    ('/gm/combat', 'Combat', 'crossed-swords'),
+    ('/gm/admin', 'Restock', 'barrel'),
+] %}
+
+{% block head %}
+<link rel="preload" href="{{ url_for('static', filename='fonts/cinzel.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gm.css') }}">
+{% endblock %}
+
+{% block body_class %}gm-page{% endblock %}
+
+{% block body %}
+<header class="gm-nav">
+    <div class="gm-nav-inner">
+        <a class="gm-brand" href="/gm" aria-label="Gauntlight GM screen, dungeon turn">
+            <svg class="ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 28.1 9v14L16 30 3.9 23V9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.5 22.5 20h-13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 2v6.5M3.9 9l5.6 11M28.1 9l-5.6 11M9.5 20 16 30l6.5-10" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
+            <span><span class="gm-brand-name">Gauntlight</span><span class="gm-brand-sub">GM screen</span></span>
+        </a>
+        <nav class="gm-tabs" aria-label="GM pages">
+            {% for href, label, ico in gm_pages %}
+            <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ icon(ico) }}<span>{{ label }}</span></a>
+            {% endfor %}
+        </nav>
+        <a class="gm-status" id="gm-status" href="/gm" hidden title="The session: floor, dice jar and party level"></a>
+        <nav class="gm-out" aria-label="Player views">
+            <a href="/players" title="What the players see">{{ icon('coins') }}<span>Shops</span></a>
+            <a href="/atlas" title="Maps">{{ icon('star') }}<span>Atlas</span></a>
+        </nav>
+    </div>
+</header>
+
+<main class="gm-main" id="main">
+    {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/gm_nav.js') }}"></script>
+{% endblock %}
