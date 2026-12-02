@@ -56,10 +56,6 @@ Data the tools read, in `etc/`:
   `unresolved` lists what AoN lacks or the captions garble). Floor docs win.
 - **`conditions.json`** - every PF2e condition (remaster AoN IDs 58-99), what each does
   to a creature's numbers, and a `group` (combat, senses, dying, attitude, object)
-- **`downtime_projects.json`** - presets for the party projects on `/players/downtime`
-  (Borbo's lessons, the cult folios, Aklo...), taken from the GM's campaign repo
-  (`~/Documents/Pathfider Second Edition Remastered/campaigns/<party>/notes/open-threads.md`
-  and the latest session). Re-read those before changing it. `gm_notes` never reach players.
 - **`otari_people.json`** - who's who in Otari from the Player's Guide, for `/players/people`
 - **`pathbuilder_items.json`** - rules text, traits and weapon/armor/shield numbers per
   item, for the shop pages' Pathbuilder export (`avtools/pathbuilder.py`); built by
@@ -76,14 +72,10 @@ Data the tools read, in `etc/`:
   spontaneous casters only at level-up or retraining) are worded once in
   `avtools/items.py` (`SCROLL_CASTING`, `SCROLL_LEARNING`).
 
-### Player tools (`avtools/web/players.py`, `avtools/downtime.py`)
+### Player tools (`avtools/web/players.py`)
 - `/players/search`: every shop's stock in one search; a wishlist kept in the browser
   (`static/js/wishlist.js`, also starred on shop pages); `/players/pathbuilder.json`
   exports picks from several shops as one pack.
-- `/players/downtime`: Earn Income, Craft, Learn a Spell and rune calculators (Player
-  Core tables in `avtools/downtime.py`) and the party projects, saved in
-  `DATA_DIR/state/projects.json`. Only the GM changes projects; players see no GM notes
-  and secret milestones read ??? until reached.
 - `/players/table`: the dice jar and initiative, polled live, with monsters shown as
   unhurt/hurt/bloodied/down and never their numbers.
 - `/players/conditions`, `/players/people`: references; people notes stay in the browser.

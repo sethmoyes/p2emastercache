@@ -1,26 +1,22 @@
 """
 The players' tools beyond the shops: one search across every shop (with a
-wishlist and one Pathbuilder export from several shops), downtime calculators
-and the party's projects, the table (dice jar and initiative, live), a
-conditions reference, and Otari's people.
+wishlist and one Pathbuilder export from several shops), the table (dice jar
+and initiative, live), a conditions reference, and Otari's people.
 
-Everything here is read-only for players. The projects change only through the
-GM (the same password as every other write), and the table view shows the
-fight without monster HP or stats.
+Everything here is read-only for players, and the table view shows the fight
+without monster HP or stats.
 """
 
 import json
 import os
-import threading
-import time
 
 from flask import Blueprint, Response, jsonify, render_template, request
 
-from avtools import combat, downtime
-from avtools.data import AON_BASE, DATA_DIR, conditions, etc_path, read_json
+from avtools import combat
+from avtools.data import AON_BASE, conditions, etc_path, read_json
 from avtools.pathbuilder import build_pack, price_gp
 from avtools.web.combat import load_combat
-from avtools.web.core import gm_write, is_gm, json_body, merchant_path, write_json_atomic
+from avtools.web.core import merchant_path
 from avtools.web.pages import _entries, _shop, pick_key, shop_list
 from avtools.web.table import JAR_ROLL_AT, load_session
 
@@ -92,57 +88,6 @@ def multi_shop_pathbuilder():
         return jsonify({'error': 'Pick at least one item that is in stock.'}), 400
     return Response(json.dumps(build_pack(entries), indent=1), mimetype='application/json', headers={
         'Content-Disposition': 'attachment; filename="otari-pathbuilder.json"'})
-
-
-# ------------------------------------------------------------------ downtime
-
-PROJECTS_PATH = os.path.join(DATA_DIR, 'state', 'projects.json')
-projects_lock = threading.Lock()
-
-
-def load_projects():
-    try:
-        with open(PROJECTS_PATH, 'r', encoding='utf-8') as f:
-            return {**downtime.new_state(), **json.load(f)}
-    except (FileNotFoundError, json.JSONDecodeError):
-        return downtime.new_state()
-
-
-def projects_view(state):
-    return state if is_gm() else downtime.player_view(state)
-
-
-@bp.route('/players/downtime')
-def downtime_page():
-    """Earn Income, Craft, Learn a Spell and rune calculators, and the party's projects"""
-    session = load_session()
-    gm = bool(is_gm())
-    presets = downtime.presets() if gm else {}
-    return render_template('players_downtime.html', tables=downtime.tables(), party_level=session['party_level'],
-                           projects=projects_view(load_projects()), gm=gm, presets=presets)
-
-
-@bp.route('/api/projects', methods=['GET'])
-def get_projects():
-    return jsonify(projects_view(load_projects()))
-
-
-@bp.route('/api/projects', methods=['POST'])
-@gm_write
-def change_projects():
-    """Body: {"op": ..., "version"?}; see avtools.downtime.apply."""
-    op = json_body()
-    with projects_lock:
-        state = load_projects()
-        if 'version' in op and op['version'] != state['version']:
-            return jsonify({'error': 'The projects changed on another screen; showing the latest.',
-                            'projects': state}), 409
-        try:
-            state = downtime.apply(state, op, when=time.strftime('%Y-%m-%d'))
-        except downtime.ProjectError as error:
-            return jsonify({'error': str(error)}), 400
-        write_json_atomic(PROJECTS_PATH, state)
-    return jsonify(state)
 
 
 # --------------------------------------------------------------- the table
