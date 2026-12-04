@@ -121,6 +121,9 @@
     }
 
     // --------------------------------------------------------------- the fight
+    // Each monster's colour (the token on the table) as a bar down its left edge
+    const colour = m => SWATCH[m.color] || '#9ca3af';
+    const bar = m => `<span class="tb-bar" style="background:${colour(m)}" aria-hidden="true"></span>`;
     const conds = m => m.conditions.map(c => `<span class="text-xs bg-amber-900 text-amber-100 rounded px-1.5">${esc(c)}</span>`).join(' ');
 
     function renderFight() {
@@ -148,11 +151,12 @@
                     <div class="flex flex-wrap items-center gap-2 text-sm"><span class="text-gray-300">${WORD[m.health] || ''}</span>${conds(m)}</div></div></div>`;
             } else {
                 body = `<div class="flex items-center justify-between gap-2">${name}${tag}</div>
-                    ${ms.length ? `<ul class="mt-2 grid gap-2 sm:grid-cols-2">${ms.map(m => `<li class="tb-mon text-sm">${face(m.face)}
-                        <div class="min-w-0"><div class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background:${SWATCH[m.color] || '#9ca3af'}" aria-hidden="true"></span>${esc(m.label)}</div>
+                    ${ms.length ? `<ul class="mt-2 grid gap-2 sm:grid-cols-2">${ms.map(m => `<li class="tb-mon text-sm">${bar(m)}${face(m.face)}
+                        <div class="min-w-0"><div>${esc(m.label)} <span class="sr-only">(${esc(m.color)})</span></div>
                         <div class="flex flex-wrap items-center gap-1.5"><span class="text-gray-300">${WORD[m.health] || ''}</span>${conds(m)}</div></div></li>`).join('')}</ul>` : ''}`;
             }
-            return `<li class="rounded-lg p-3 ${s.current ? 'bg-blue-950 border-2 border-blue-500' : 'bg-gray-900 border border-gray-700'} ${s.defeated ? 'opacity-50' : ''}">${body}</li>`;
+            const lone = ms.length === 1 ? ` style="box-shadow: inset .5rem 0 0 ${colour(ms[0])}; padding-left: 1.25rem"` : '';
+            return `<li${lone} class="rounded-lg p-3 ${s.current ? 'bg-blue-950 border-2 border-blue-500' : 'bg-gray-900 border border-gray-700'} ${s.defeated ? 'opacity-50' : ''}">${body}</li>`;
         }).join('');
     }
 
