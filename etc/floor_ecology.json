@@ -4,7 +4,7 @@
     "creature entry": "creature (scaled count, capped by max_count) plus optional fixed companions, OR a fixed group of {creature, count}",
     "hazard/event entry": "immediate_action, success, failure, skills; optional level and consequence",
     "weight": "relative chance among the entries that fit the encounter budget (book residents 3, kin 2, rare or extreme 1)",
-    "sign": "optional: a small clue the threat bowl shows players when this entry is in the GM's hand (a sound, a track, a smell), never the creature itself; entries without one get a generic clue"
+    "sign": "a small clue the threat bowl shows players while this entry is incoming (a sound, a track, a smell), never the creature itself or the title; every entry has one (tests/test_threat.py checks)"
   },
   "floors": {
     "1": {
@@ -23,7 +23,8 @@
           "why_here": "The Mud Lickers' boss sends its mitflits out to forage for mushrooms and grubs, and they bicker the whole way.",
           "description": "Shrill Undercommon squabbling echoes off wet stone. A knot of blue-gray mitflits is wrestling over a fat, glowing blue grub, and none of them is watching the hall.",
           "tactics": "They roll Perception for initiative at -2 while they squabble, unless the heroes announce themselves. They hurl darts from range. Any mitflit that runs out of darts or takes damage tries to run to their boss (A10) to warn it.",
-          "lore_hook": "'For the Sky King!' A captured mitflit brags that their boss will soon ride a giant fly war-steed to rule Otari."
+          "lore_hook": "'For the Sky King!' A captured mitflit brags that their boss will soon ride a giant fly war-steed to rule Otari.",
+          "sign": "A faint blue glow smears the wet stone ahead, and small voices are arguing over something."
         },
         {
           "id": "f1-maggot-training",
@@ -44,7 +45,8 @@
           "why_here": "Their boss ordered the Mud Lickers to train and breed the maggots they found in A5. They hope a trained maggot keeps its training once it matures into a fly.",
           "description": "Two mitflits are coaxing a pale giant maggot down the corridor with a stick and a dangling scrap of meat, squeaking commands it plainly does not understand.",
           "tactics": "The maggot lunges at whatever is closest, which may include its handlers. When the mitflits sight the heroes, they send one runner to warn their boss.",
-          "lore_hook": "The mitflits call the maggot a 'war steed in training'. Their boss plans to lead the whole gang mounted on giant flies."
+          "lore_hook": "The mitflits call the maggot a 'war steed in training'. Their boss plans to lead the whole gang mounted on giant flies.",
+          "sign": "A stick with a scrap of meat tied to the end lies dropped in the corridor. Something squeaks a command, over and over."
         },
         {
           "id": "f1-loose-maggots",
@@ -57,7 +59,8 @@
           "why_here": "The giant fly in A6 seeds every carcass it finds, and the maggots hatch hungry.",
           "description": "A bloated frog carcass in a puddle twitches, then splits. Giant maggots spill out, mandibles working, straight toward the nearest warmth.",
           "tactics": "They attack anything within 10 feet and chase relentlessly, fighting to the death. They Grab with their mandibles, then Gnaw Flesh.",
-          "lore_hook": "Mitflit footprints circle the carcass. Someone has been 'farming' these."
+          "lore_hook": "Mitflit footprints circle the carcass. Someone has been 'farming' these.",
+          "sign": "A bloated smell of rot drifts from a puddle ahead, and the water there trembles."
         },
         {
           "id": "f1-giant-fly",
@@ -70,7 +73,8 @@
           "why_here": "A maggot has matured into a fly, and it has no idea it was ever meant to be a war steed.",
           "description": "A droning buzz grows into a roar. A giant fly with a green-and-blue sheen drops through a hole in the roof, taking you for food.",
           "tactics": "It darts in and out, using its reaction to fly off when an attack misses it. If two flies meet, they may turn on each other.",
-          "lore_hook": "Any mitflit that sees the flies fight is horrified. These were supposed to be Skrawng's cavalry."
+          "lore_hook": "Any mitflit that sees the flies fight is horrified. These were supposed to be Skrawng's cavalry.",
+          "sign": "A low drone hums somewhere above the broken roof, rising and falling like a saw."
         },
         {
           "id": "f1-slurk-night-hunt",
@@ -83,7 +87,8 @@
           "why_here": "By day the slurk sleeps in the middle of its pond. At night it flops out to hunt, and loud noises or splashing wake it.",
           "description": "A wet slap, then another. A bloated, tusked amphibian hauls itself out of the dark water and spits a rope of slime across the path.",
           "tactics": "It opens with slime squirt to entangle, then gores with its tusks. It never leaves sight of its pond, so pulling back past the water's edge ends the fight. It fights to the death.",
-          "lore_hook": "Mitflits play 'Dodge the Squirt' across the vine over this pond. It's how several of them died."
+          "lore_hook": "Mitflits play 'Dodge the Squirt' across the vine over this pond. It's how several of them died.",
+          "sign": "Strings of clear slime hang from the stones at the water's edge, still dripping."
         },
         {
           "id": "f1-giant-scorpion",
@@ -96,7 +101,8 @@
           "why_here": "It crosses rubble without slowing and has been driven from its nook by the noise.",
           "description": "Stones shift and slide. A giant scorpion as long as a cart rises out of the collapse, stinger arched, pincers clicking.",
           "tactics": "Pincer to Grab and Constrict, then sting (giant scorpion venom). The book warns it is very dangerous to 1st-level heroes, so let them retreat; it falls back rather than giving chase.",
-          "lore_hook": "Its nook in A14 is littered with the shells of things it has eaten, mitflit gear among them."
+          "lore_hook": "Its nook in A14 is littered with the shells of things it has eaten, mitflit gear among them.",
+          "sign": "A pebble skitters down the rubble pile ahead, then another, though nothing is climbing it."
         },
         {
           "id": "f1-corpselight",
@@ -109,7 +115,8 @@
           "why_here": "When a corpselight is forced out of its host it goes looking for another corpse. The dead thief at the A15 secret door will do, or a dead hero.",
           "description": "A greenish light bobs low along the floor. It hesitates over a mossy skeleton, sinks into its ribs, and the bones stand up.",
           "tactics": "When forced back into wisp form, it uses Claim Corpse on the nearest Small or Medium corpse to return to the fight. Destroy the light, not just the bones.",
-          "lore_hook": "The skeletons it rides wear the rotted robes of Nhimbaloth's acolytes."
+          "lore_hook": "The skeletons it rides wear the rotted robes of Nhimbaloth's acolytes.",
+          "sign": "A greenish glow bobs low along the floor in the distance, pausing over each pile of bones it passes."
         },
         {
           "id": "f1-flickerwisp",
@@ -122,7 +129,8 @@
           "why_here": "It feeds on frustration and confusion and drifts toward whoever is having a bad time.",
           "description": "A rippling ribbon of light, like a cloud of fireflies, dances over rotten boards. The boards don't look as solid as they did a moment ago.",
           "tactics": "It lures heroes onto weak footing, attacks anyone stuck in mud or fallen through, and uses Consume Confusion. It doesn't retreat even when outmatched.",
-          "lore_hook": "Wisps like this are the eyes of Nhimbaloth, the Empty Death. Belcorra's acolytes revered them."
+          "lore_hook": "Wisps like this are the eyes of Nhimbaloth, the Empty Death. Belcorra's acolytes revered them.",
+          "sign": "Tiny sparks drift through the air like fireflies, though no fireflies live this far underground."
         },
         {
           "id": "f1-vampiric-mist",
@@ -135,7 +143,8 @@
           "why_here": "Night only. Once the Blood of Belcorra haunt (A11) has been triggered and beaten, its blood flows down to the lantern and rises as a mist.",
           "description": "A slick of blood on the stones begins to steam. It lifts into a red fog that smells of copper and reaches for you with wet tendrils.",
           "tactics": "Its misty tendrils cause persistent bleed and Blood Siphon (DC 20 Fortitude). It attacks at once and fights to the death.",
-          "lore_hook": "This only happens at night, and only after the heroes have faced the Blood of Belcorra haunt."
+          "lore_hook": "This only happens at night, and only after the heroes have faced the Blood of Belcorra haunt.",
+          "sign": "The air ahead tastes of copper, and a fine red dew beads on your lantern glass."
         },
         {
           "id": "f1-rat-swarm",
@@ -148,7 +157,8 @@
           "why_here": "The ruins crawl with vermin, and something bigger below has spooked them upward.",
           "description": "The floor ripples. A carpet of rats pours out of a crack in the wall and flows over your boots in a squealing wave.",
           "tactics": "A swarm takes area damage poorly and splash and area effects break it up. It flows around blockers and harasses whoever falls behind.",
-          "lore_hook": "Rats this scared are running from something. What is moving down there?"
+          "lore_hook": "Rats this scared are running from something. What is moving down there?",
+          "sign": "A distant squeaking swells, and a single rat bolts past your feet, running from something or toward you."
         },
         {
           "id": "f1-giant-centipede",
@@ -161,7 +171,8 @@
           "why_here": "The Mud Lickers tried to befriend the local vermin. Some of those vermin are still hungry.",
           "description": "Glossy, many-legged shapes boil out of a mitflit nest of sticks and mud, mandibles dripping.",
           "tactics": "Swarm the weakest-looking hero. Giant centipede venom: DC 14 Fortitude.",
-          "lore_hook": "A torn mitflit hat sits in the nest. Not every Mud Licker death was the slurk's fault."
+          "lore_hook": "A torn mitflit hat sits in the nest. Not every Mud Licker death was the slurk's fault.",
+          "sign": "A heap of sticks and mud against the wall shivers, and something glossy pulls back inside it."
         },
         {
           "id": "f1-hz-mudlicker-snare",
@@ -179,7 +190,8 @@
             "Perception",
             "Thievery",
             "Reflex"
-          ]
+          ],
+          "sign": "Small muddy handprints stop at a spot on the path, as if whoever made them stepped very carefully over something."
         },
         {
           "id": "f1-ev-pixie-voice",
@@ -196,7 +208,8 @@
             "Perception",
             "Intimidation",
             "Stealth"
-          ]
+          ],
+          "sign": "High-pitched giggling drifts down from the rafters, then a loud \"shhh!\""
         },
         {
           "id": "f1-hz-rotten-timbers",
@@ -214,7 +227,8 @@
             "Perception",
             "Reflex",
             "Athletics"
-          ]
+          ],
+          "sign": "Fresh sawdust floats on the black water ahead, and nothing down here should be making sawdust."
         },
         {
           "id": "f1-ev-kobold-howl",
@@ -231,7 +245,8 @@
             "Will",
             "Religion",
             "Society"
-          ]
+          ],
+          "sign": "Far off, something small yips once, then falls silent. A cold draft follows it."
         }
       ]
     },
@@ -691,7 +706,8 @@
           "why_here": "Belcorra's poisoned guests and murdered servants are havens for corpselights. Whenever one is forced into wisp form, it goes looking for another corpse.",
           "description": "Skeletons in tattered finery, some still clutching their own throats, lurch out of a doorway. Green light glows behind their ribs.",
           "tactics": "Destroy a host and the light flees to Claim Corpse on another nearby body and comes back. Smash or consecrate spare corpses to end the cycle.",
-          "lore_hook": "These were guests from an extinct Absalom thieves' guild. Belcorra had her chef poison them all when the Roseguard broke in."
+          "lore_hook": "These were guests from an extinct Absalom thieves' guild. Belcorra had her chef poison them all when the Roseguard broke in.",
+          "sign": "Faint clinking drifts from somewhere ahead, like glasses raised in a toast, and a green glow shows under a door."
         },
         {
           "id": "f4-flickerwisps",
@@ -704,7 +720,8 @@
           "why_here": "Like the Voidglutton, the flickerwisps gorge on the floor's latent terror and confusion.",
           "description": "Pale lights slither out of cracks in the plaster like eels and drift toward you, pulsing faster as your heartbeat rises.",
           "tactics": "Consume Confusion. They gang up on whoever is most rattled and harass anyone separated from the group.",
-          "lore_hook": "Otari's ghost (D18) warns of 'the eyes of the Empty Death'. These are those eyes."
+          "lore_hook": "Otari's ghost (D18) warns of 'the eyes of the Empty Death'. These are those eyes.",
+          "sign": "The plaster on the walls ahead is cracked in thin, branching lines, and light seeps through the cracks."
         },
         {
           "id": "f4-will-o-wisp",
@@ -717,7 +734,8 @@
           "why_here": "Will-o'-wisps are Nhimbaloth's servants. They drift wherever fear runs thickest.",
           "description": "For a moment there is nothing, then an angry blue light flares a foot from your face.",
           "tactics": "It starts invisible, uses Feed on Fear, pursues fleeing foes, and fights to the death.",
-          "lore_hook": "Somewhere on this floor (D9), a man named Lasda is being kept terrified to feed one of these."
+          "lore_hook": "Somewhere on this floor (D9), a man named Lasda is being kept terrified to feed one of these.",
+          "sign": "Your torch gutters for no reason, and your heart is suddenly pounding."
         },
         {
           "id": "f4-wisp-pack",
@@ -738,7 +756,8 @@
           "why_here": "The wisps that torment Otari Ilvashi's ghost hunt as a pack when they leave him.",
           "description": "Three lights circle you, one blue and steady, two flickering, and the temperature drops with every pass.",
           "tactics": "The flickerwisps spread confusion and the will-o'-wisp feeds on the fear. Kill the big one first.",
-          "lore_hook": "The ghost of Otari Ilvashi, the hero who named the town, has been their 'fading victim' for years."
+          "lore_hook": "The ghost of Otari Ilvashi, the hero who named the town, has been their 'fading victim' for years.",
+          "sign": "Your breath fogs, and three faint points of light reflect in a dusty mirror where nothing stands."
         },
         {
           "id": "f4-scalathrax",
@@ -751,7 +770,8 @@
           "why_here": "Poorly fed and relentless, they range out of their room looking for anything warm.",
           "description": "Quills rattle like dry reeds. A spider-like aberration drops from the ceiling, too thin, mouth working.",
           "tactics": "They attack on sight and chase relentlessly. Leg quills, then jaws with scalathrax venom (DC 21 Fortitude).",
-          "lore_hook": "Aberrations like these were dragged across space by the Gauntlight's test-fire."
+          "lore_hook": "Aberrations like these were dragged across space by the Gauntlight's test-fire.",
+          "sign": "A dry rattling, like reeds in the wind, passes overhead along the ceiling."
         },
         {
           "id": "f4-brood-leeches",
@@ -764,7 +784,8 @@
           "why_here": "Volluk's leech stock escapes his vats and slithers through the retreat.",
           "description": "Glistening trails cross the carpet. At the end of one, the rug heaves, and a mass of fat black leeches spills out from under it.",
           "tactics": "The swarm flows over the front line. Area damage and fire disperse it.",
-          "lore_hook": "Volluk Azrinae is now a worm-that-walks: thousands of leeches in a roughly drow shape (D8)."
+          "lore_hook": "Volluk Azrinae is now a worm-that-walks: thousands of leeches in a roughly drow shape (D8).",
+          "sign": "Glistening trails cross the carpet ahead and disappear beneath a rug."
         },
         {
           "id": "f4-giant-leech",
@@ -777,7 +798,8 @@
           "why_here": "Volluk breeds his leeches big.",
           "description": "Something as long as your arm drops off a chandelier onto a shoulder, and then you see the others.",
           "tactics": "Grab, then Blood Drain. They're slow out of water.",
-          "lore_hook": "Each is tagged with a tiny brass ring stamped with Volluk's initials."
+          "lore_hook": "Each is tagged with a tiny brass ring stamped with Volluk's initials.",
+          "sign": "A chandelier ahead sways slightly, though there is no draft, and something drips from it."
         },
         {
           "id": "f4-cairn-wights",
@@ -790,7 +812,8 @@
           "why_here": "Once their lids pop open, they hunt intruders anywhere on the level.",
           "description": "Two armored dead in rotted apprentice robes stride toward you, longswords drawn, eyes burning.",
           "tactics": "Drain life on every hit. Anyone they slay with weapon or claw rises as cairn wight spawn. They never stop pursuing.",
-          "lore_hook": "Belcorra punished these apprentices for betraying her. Their sarcophagi in D12 are carved with the charges."
+          "lore_hook": "Belcorra punished these apprentices for betraying her. Their sarcophagi in D12 are carved with the charges.",
+          "sign": "Heavy, measured footsteps in armor, two pairs, keep pace somewhere nearby."
         },
         {
           "id": "f4-poltergeist",
@@ -803,7 +826,8 @@
           "why_here": "Belcorra ordered every servant killed the night the Roseguard came. Some of them are still angry.",
           "description": "A serving tray sails out of the dark and clangs off the wall beside your head. Then the cutlery comes.",
           "tactics": "It stays invisible and hurls objects with telekinetic maneuvers. It can be put to rest by respectfully disposing of its remains.",
-          "lore_hook": "'She said finish your meal.' The servants remember Belcorra's last courtesy."
+          "lore_hook": "'She said finish your meal.' The servants remember Belcorra's last courtesy.",
+          "sign": "Silverware rattles in a drawer you pass, all on its own."
         },
         {
           "id": "f4-servant-ghost",
@@ -816,7 +840,8 @@
           "why_here": "The spirits that shut the doors were servants once. One hasn't settled.",
           "description": "The door you propped open swings quietly shut. Behind it stands a translucent maid, wringing her apron, and she screams.",
           "tactics": "Frightful Moan (DC 21 Will). It's a ghost, so lay it to rest for good.",
-          "lore_hook": "She's still waiting for the mistress to ring."
+          "lore_hook": "She's still waiting for the mistress to ring.",
+          "sign": "Somewhere ahead, a door clicks shut softly, and a woman sighs."
         },
         {
           "id": "f4-crawling-hands",
@@ -829,7 +854,8 @@
           "why_here": "The hands return to the altar when no foes are near. Sometimes they wander out to look for some.",
           "description": "A dry skittering, like crabs on stone. A carpet of severed hands drags itself across the floor toward you.",
           "tactics": "The swarm surrounds and strangles. Area damage works well.",
-          "lore_hook": "They come from the upper temple of Nhimbaloth, where the Roseguard icons must go (D13)."
+          "lore_hook": "They come from the upper temple of Nhimbaloth, where the Roseguard icons must go (D13).",
+          "sign": "A dry skittering, like many fingers drumming on stone, comes from just around the corner."
         },
         {
           "id": "f4-slime-mold",
@@ -842,7 +868,8 @@
           "why_here": "Fungi are taking over the retreat's luxurious rooms.",
           "description": "A velvet chaise is furred over with gray-green mold. As you pass, the mold slides off it and onto the floor toward you.",
           "tactics": "Its pseudopod inflicts slime rot (DC 18 Fortitude). It's slow, so fight it or walk away.",
-          "lore_hook": "The rot has spared one portrait, Belcorra's own."
+          "lore_hook": "The rot has spared one portrait, Belcorra's own.",
+          "sign": "A velvet chair ahead is furred over with gray-green mold, and the mold looks wetter than it should."
         },
         {
           "id": "f4-ev-voidglutton-hunger",
@@ -859,7 +886,8 @@
             "Will",
             "Occultism"
           ],
-          "consequence": "Nothing pursues. Canon: the Voidglutton in Belcorra's suite (D20) basks in the level's fears. If it's already dead, this is the dread it soaked into the walls: drop the DC to 22."
+          "consequence": "Nothing pursues. Canon: the Voidglutton in Belcorra's suite (D20) basks in the level's fears. If it's already dead, this is the dread it soaked into the walls: drop the DC to 22.",
+          "sign": "Every flame in the party shrinks by half at once, then slowly recovers."
         },
         {
           "id": "f4-ev-spectral-replay",
@@ -875,7 +903,8 @@
           "skills": [
             "Society",
             "Occultism"
-          ]
+          ],
+          "sign": "For a heartbeat you smell candle wax and fresh wine, though everything here is dust."
         },
         {
           "id": "f4-ev-doors-close",
@@ -891,7 +920,8 @@
           "skills": [
             "Athletics",
             "Religion"
-          ]
+          ],
+          "sign": "Somewhere behind you, a hinge creaks slowly, then stops."
         }
       ]
     },
@@ -1416,7 +1446,8 @@
           "why_here": "Urevian's soldiers enforce his law across the level.",
           "description": "Bearded devils with glaives step into your path. 'Name, purpose, and contract number,' the lead one growls.",
           "tactics": "Infernal wound with the glaive, Avernal fever from the beard. Devils respect authority: DC 23 Diplomacy or Deception, citing Urevian or a contract, may get the party escorted to him instead of attacked.",
-          "lore_hook": "'Urevian's law is absolute!' Urevian prefers to deal, not fight."
+          "lore_hook": "'Urevian's law is absolute!' Urevian prefers to deal, not fight.",
+          "sign": "The tramp of marching boots, in step, and a gruff voice counting cadence in Infernal."
         },
         {
           "id": "f7-grothlut-drill",
@@ -1437,7 +1468,8 @@
           "why_here": "The devils are slowly training mindless grothluts with magical bracers that enforce compliance.",
           "description": "A barbazu barks orders, its bracers glowing, as a squad of grothluts lurches through a ragged drill and turns, as one, to face you.",
           "tactics": "The devil is immune to the grothluts' moan. They attack as soon as they see intruders. Kill the barbazu and the grothluts lose direction (they wander or turn on each other).",
-          "lore_hook": "Jafaki thinks the devils killed these grothluts. They're being trained to fight the seugathi."
+          "lore_hook": "Jafaki thinks the devils killed these grothluts. They're being trained to fight the seugathi.",
+          "sign": "Shouted orders echo ahead, answered by a ragged chorus of moans and stumbling feet."
         },
         {
           "id": "f7-zebub-runners",
@@ -1450,7 +1482,8 @@
           "why_here": "Zebubs carry inventories and reports all over the level.",
           "description": "A pair of fat, fly-bodied devils buzz past carrying a ledger, arguing about a miscount. They stop dead when they see you.",
           "tactics": "They go invisible and dimension door to report: if they escape, the next COMBAT roll is barbazu. They're bad fighters but good tattletales.",
-          "lore_hook": "The ledger lists equipment for an invasion of Otari."
+          "lore_hook": "The ledger lists equipment for an invasion of Otari.",
+          "sign": "A furious buzzing, and two voices bickering about a number that \"doesn't add up.\""
         },
         {
           "id": "f7-drider-laborers",
@@ -1463,7 +1496,8 @@
           "why_here": "Urevian uses fleshwarps for labor and muscle.",
           "description": "Driders hauling crates of hellforged weapons set them down, slowly, and reach for their glaives.",
           "tactics": "Longbow volleys, then glaive and venom. They defend the cargo.",
-          "lore_hook": "The crates are stamped with an infernal seal. Weapons for the attack on Otari."
+          "lore_hook": "The crates are stamped with an infernal seal. Weapons for the attack on Otari.",
+          "sign": "Heavy crates scrape over stone, and the steel inside them clinks."
         },
         {
           "id": "f7-mulventok-soldiers",
@@ -1476,7 +1510,8 @@
           "why_here": "When not drilling, the devils' fleshwarp soldiers roam the level.",
           "description": "Mulventoks with chakram blades lounge against a cell wall, then uncoil. Off-duty or not, they've been trained to fight intruders.",
           "tactics": "Chakram strikes with mental damage. They fight to the death.",
-          "lore_hook": "Jafaki made them. Urevian owns them now."
+          "lore_hook": "Jafaki made them. Urevian owns them now.",
+          "sign": "Low, idle laughter drifts from ahead, and a blade is being sharpened slowly."
         },
         {
           "id": "f7-erinys-gate-forger",
@@ -1489,7 +1524,8 @@
           "why_here": "The erinyes leave their forge to fetch notes and argue theory.",
           "description": "A winged devil with a flaming longsword stalks the hall, muttering about summoning-circle geometry. She whirls on you, furious at the interruption.",
           "tactics": "Flaming longsword and bow. If she sees a hero summon a creature, she offers to stop and discuss the finer points of extraplanar law.",
-          "lore_hook": "The sisters are trying to turn a summoning circle into a permanent gate to Hell."
+          "lore_hook": "The sisters are trying to turn a summoning circle into a permanent gate to Hell.",
+          "sign": "A faint orange light flickers around the corner, and an irritated voice mutters about angles and circles."
         },
         {
           "id": "f7-bone-devil",
@@ -1502,7 +1538,8 @@
           "why_here": "Bone devils walk the rounds Urevian assigns them.",
           "description": "A skeletal devil with a scorpion's tail clacks down the corridor, glaring as if you've ruined its day. You have.",
           "tactics": "Jaws, claws and stinger. It's bound by contract terms, so a clever reading of its orders (DC 26 Society or Diplomacy) might make you 'not its problem'.",
-          "lore_hook": "It complains that Urevian wastes a bone devil on guard duty."
+          "lore_hook": "It complains that Urevian wastes a bone devil on guard duty.",
+          "sign": "A slow clack of bone on stone, coming down the corridor, and a long-suffering sigh."
         },
         {
           "id": "f7-wisp-patrol",
@@ -1515,7 +1552,8 @@
           "why_here": "Urevian assigned them to keep watch. The book says outright that they patrol.",
           "description": "Two lights bob along the cell block at head height, sweeping each cell like lanterns, then turn toward you.",
           "tactics": "They're invisible at will, use Feed on Fear, and hunt anything unfriendly to the devils.",
-          "lore_hook": "The devils assume they serve Belcorra. The wisps simply agreed; they've never met her."
+          "lore_hook": "The devils assume they serve Belcorra. The wisps simply agreed; they've never met her.",
+          "sign": "Pale lights sweep slowly across the bars of the cells ahead, one cell at a time."
         },
         {
           "id": "f7-stasis-chuul",
@@ -1528,7 +1566,8 @@
           "why_here": "Urevian keeps trying to free the stasis monsters reliably. This time one came loose and got away.",
           "description": "Water still dripping from its stasis tank, a chuul skitters out of the dark, claws snapping.",
           "tactics": "Claws to Grab and Constrict, then paralyzing tentacles and mandibles. It's disoriented: it attacks whatever moves.",
-          "lore_hook": "Its shell still glows faintly with stasis magic from G17."
+          "lore_hook": "Its shell still glows faintly with stasis magic from G17.",
+          "sign": "Water drips steadily somewhere it shouldn't, and a wet clicking echoes from the dark."
         },
         {
           "id": "f7-stasis-gibtas",
@@ -1541,7 +1580,8 @@
           "why_here": "Another of the witchfire's stasis prisoners is loose.",
           "description": "A rubbery aberration caroms off the walls, spitting acid, maddened after centuries frozen.",
           "tactics": "Bouncing Slam and acid spit.",
-          "lore_hook": "The witchfire won't bargain with Urevian, so he's been testing ways to free them."
+          "lore_hook": "The witchfire won't bargain with Urevian, so he's been testing ways to free them.",
+          "sign": "A rubbery thump, then another from a different wall, then a hiss of acid on stone."
         },
         {
           "id": "f7-stasis-gug",
@@ -1554,7 +1594,8 @@
           "why_here": "Gugs are kin to the Farm level's Urthagul, and one of the stasis gugs is loose.",
           "description": "Something enormous folds itself through a doorway far too small for it. A vertical mouth opens down the middle of its head.",
           "tactics": "Its jaws and reach-15 claws. Eerie Flexibility lets it follow you through tight spaces. This is deadly, so run.",
-          "lore_hook": "Gugs serve Belcorra. Another one is here demanding an audience with Urevian (G8)."
+          "lore_hook": "Gugs serve Belcorra. Another one is here demanding an audience with Urevian (G8).",
+          "sign": "A doorframe ahead is cracked from the inside, its stones pushed outward."
         },
         {
           "id": "f7-hz-paralyzing-light",
@@ -1572,7 +1613,8 @@
             "Perception",
             "Thievery",
             "Arcana"
-          ]
+          ],
+          "sign": "A faint red sheen glows on the floor ahead, cast from somewhere in the ceiling."
         },
         {
           "id": "f7-hz-painful-suggestion",
@@ -1589,7 +1631,8 @@
           "skills": [
             "Perception",
             "Thievery"
-          ]
+          ],
+          "sign": "The filth caked on the floor ahead has been swept aside in one small patch, then smeared back over."
         },
         {
           "id": "f7-hz-forge-heat",
@@ -1606,7 +1649,8 @@
           "skills": [
             "Fortitude",
             "Survival"
-          ]
+          ],
+          "sign": "The stone underfoot grows warm, and the air ahead begins to shimmer."
         },
         {
           "id": "f7-ev-contract-checkpoint",
@@ -1624,7 +1668,8 @@
             "Society",
             "Diplomacy"
           ],
-          "consequence": "Signing your true name means Urevian will expect a meeting (G10)."
+          "consequence": "Signing your true name means Urevian will expect a meeting (G10).",
+          "sign": "A sign is nailed to the wall with an arrow pointing ahead: \"REGISTRATION.\""
         }
       ]
     },
@@ -1644,7 +1689,8 @@
           "why_here": "Chuuls hunt the whole lake, ambushing prey at the shoreline.",
           "description": "The mist on the water parts around a pair of claws. A chuul surges up beside the dock, mandibles clicking.",
           "tactics": "It sneaks up so prey can only flee into the water. Claws Grab and Constrict, then paralyzing tentacles. It flees below 20 HP and doesn't return.",
-          "lore_hook": "Their nest (H14) holds six chuul eggs, which the Children would love to cage."
+          "lore_hook": "Their nest (H14) holds six chuul eggs, which the Children would love to cage.",
+          "sign": "Bubbles rise in a slow line along the water beside the dock, moving toward you."
         },
         {
           "id": "f8-children-skiff",
@@ -1661,7 +1707,8 @@
           "why_here": "The Children patrol the lake by skiff, rounding up monsters for Belcorra's army.",
           "description": "A skiff slides out of the mist, poled by four small, mud-caked mummies with the faces of deep gnomes. They stop poling and stare.",
           "tactics": "Bog rot curse on their fists. They count bogs and mud as home terrain. They're loyal to Belcorra but resent their overseer, so DC 26 Diplomacy invoking 'the Ghost Queen' may make them pause.",
-          "lore_hook": "Belcorra told them to round up the level's dangerous creatures. Their naga overseer was supposed to supervise and hasn't."
+          "lore_hook": "Belcorra told them to round up the level's dangerous creatures. Their naga overseer was supposed to supervise and hasn't.",
+          "sign": "Out in the mist, a pole splashes softly, and a child's voice hums a tune with no words."
         },
         {
           "id": "f8-krooth",
@@ -1674,7 +1721,8 @@
           "why_here": "A lake predator the Children are trying, and failing, to cage.",
           "description": "A long, toothy amphibian bursts from the shallows, poison dripping from a jutting tooth.",
           "tactics": "Aquatic Ambush and Poison Tooth. It retreats to deep water when hurt.",
-          "lore_hook": "A broken cage lid floats nearby, from H16."
+          "lore_hook": "A broken cage lid floats nearby, from H16.",
+          "sign": "A dead fish floats belly-up in the shallows, its flesh blackened around a single puncture."
         },
         {
           "id": "f8-brood-leeches",
@@ -1687,7 +1735,8 @@
           "why_here": "The foul lake breeds leeches.",
           "description": "The reeds you're wading through are suddenly alive and writhing, and then they're on you.",
           "tactics": "The swarms engulf anyone in the water. Get out of the water and burn them.",
-          "lore_hook": "The lake's creatures have built a tolerance to the sewer haze. You haven't."
+          "lore_hook": "The lake's creatures have built a tolerance to the sewer haze. You haven't.",
+          "sign": "The reeds ahead are swaying, but there is no wind."
         },
         {
           "id": "f8-wisp-spies",
@@ -1700,7 +1749,8 @@
           "why_here": "Wisps fed by the Empty Vault's swamp keep tabs on the farm for Belcorra.",
           "description": "Soft lights hover over a brackish basin like decorative lanterns. One drifts closer, and you feel a mind brush yours and move on.",
           "tactics": "They telepathically report your actions until attacked or until you try to leave, then fight until destroyed.",
-          "lore_hook": "GM: if they report back, run 'Belcorra Attacks!' shortly afterward."
+          "lore_hook": "GM: if they report back, run 'Belcorra Attacks!' shortly afterward.",
+          "sign": "Soft lights hang over the water like lanterns at a party, and you feel, briefly, that someone is reading your thoughts."
         },
         {
           "id": "f8-dread-wisp",
@@ -1713,7 +1763,8 @@
           "why_here": "Dread wisps can speak with the Empty Vault directly.",
           "description": "A light the color of a bruise hangs over the swamp water, and your strength drains toward it.",
           "tactics": "Draining touch that wearies, and Feed on Despair. It attacks anyone but Belcorra and the Children.",
-          "lore_hook": "Destroying it is a message Belcorra will hear."
+          "lore_hook": "Destroying it is a message Belcorra will hear.",
+          "sign": "A bruise-colored glow hangs over the swamp ahead, and your arms feel heavy."
         },
         {
           "id": "f8-caligni-cultists",
@@ -1726,7 +1777,8 @@
           "why_here": "Caligni cultists travel between their temple and the gug's island.",
           "description": "Darkness rolls down the path ahead, and gray, gaunt figures move inside it, chanting the praises of the great gug.",
           "tactics": "Darkness and obscuring mist at will, then double slices with black smear poison. They fight to the death.",
-          "lore_hook": "Urthagul the gug holds the Crimson Fulcrum Lens (H12)."
+          "lore_hook": "Urthagul the gug holds the Crimson Fulcrum Lens (H12).",
+          "sign": "A patch of darkness ahead is thicker than the rest, and something in it is chanting softly."
         },
         {
           "id": "f8-dread-wraith",
@@ -1739,7 +1791,8 @@
           "why_here": "Vthis told it to 'handle the problem', so it hunts you.",
           "description": "The shadows on the water aren't a trick of the mist. One rises, takes shape, and comes for you.",
           "tactics": "Spectral hand and drain life. It's incorporeal and flies through walls.",
-          "lore_hook": "It serves Vthis, the naga Belcorra trusted to run the farm."
+          "lore_hook": "It serves Vthis, the naga Belcorra trusted to run the farm.",
+          "sign": "A shadow on the water ahead does not match anything above it."
         },
         {
           "id": "f8-puffballs",
@@ -1752,7 +1805,8 @@
           "why_here": "Puffballs detach and drift through the fungus gardens.",
           "description": "A pair of huge red 'flowers' lift off their stalks and float toward you on no wind.",
           "tactics": "Bloom and spore jet (poison). They follow fleeing heroes and burst explosively when destroyed.",
-          "lore_hook": "Spores drift through the whole garden from these."
+          "lore_hook": "Spores drift through the whole garden from these.",
+          "sign": "A drift of red spores floats past on no wind, and the stalks along the path are swaying."
         },
         {
           "id": "f8-goliath-spider",
@@ -1765,7 +1819,8 @@
           "why_here": "It hunts the crossroads from above.",
           "description": "A strand of silk as thick as a rope sways in front of your face. Then the spider drops on it.",
           "tactics": "Descend on a Web to open, fangs with goliath spider venom. It retreats to the crevasse below 40 HP.",
-          "lore_hook": "The drow at H45 are arguing about whether to fight it."
+          "lore_hook": "The drow at H45 are arguing about whether to fight it.",
+          "sign": "A strand of silk as thick as a rope sways across the path ahead."
         },
         {
           "id": "f8-drakauthix",
@@ -1778,7 +1833,8 @@
           "why_here": "It drifts through the fungus garden on the spore currents.",
           "description": "A green, bulbous growth rises off the ground on a cloud of spores, unfurling hooked tentacles.",
           "tactics": "Grab with its tentacles, Reel In, then spore tendrils. It floats away when hurt.",
-          "lore_hook": "If it drifts under the goliath spider's crevasse, the spider kills it."
+          "lore_hook": "If it drifts under the goliath spider's crevasse, the spider kills it.",
+          "sign": "A green haze of spores hangs over the ground ahead, and something inside it rustles."
         },
         {
           "id": "f8-drow-scouts",
@@ -1799,7 +1855,8 @@
           "why_here": "Drow from Floor 9 scout the farm, hunting caligni and urdefhan.",
           "description": "Bowstrings creak in the dark. Drow form a firing line and call out in Undercommon: 'Why do you trespass in Yldaris territory?'",
           "tactics": "Wardens use hampering slashes and lethargy poison, the hunter a longbow. If the heroes don't attack first, the drow talk: they're intrigued by surface folk.",
-          "lore_hook": "Their leader Quara might use surface dwellers. That's an ally on Floor 9."
+          "lore_hook": "Their leader Quara might use surface dwellers. That's an ally on Floor 9.",
+          "sign": "A fletched arrow is stuck in a fungus stalk beside the path, pointing the way you came."
         },
         {
           "id": "f8-caged-hulk",
@@ -1812,7 +1869,8 @@
           "why_here": "One of the Children's catches broke out of the H16 cages.",
           "description": "A towering skeleton, once a huge reptilian humanoid, stalks out of the mist still dragging a length of cage bar.",
           "tactics": "Broad Swipe hits two foes at once. It's furious at its imprisonment and flees below half HP.",
-          "lore_hook": "The Children will want it back, alive or whatever it is."
+          "lore_hook": "The Children will want it back, alive or whatever it is.",
+          "sign": "A bent iron bar lies in the mud, wrenched free from a cage, with huge clawed footprints leading away."
         },
         {
           "id": "f8-ev-mist-bank",
@@ -1828,7 +1886,8 @@
           "skills": [
             "Survival",
             "Perception"
-          ]
+          ],
+          "sign": "The far shore blurs, and the water is suddenly very still."
         },
         {
           "id": "f8-ev-foul-water",
@@ -1845,7 +1904,8 @@
             "Survival",
             "Medicine",
             "Nature"
-          ]
+          ],
+          "sign": "Your waterskins slosh lighter than they should. The shallows ahead look clear and inviting."
         },
         {
           "id": "f8-ev-soporific-pollen",
@@ -1861,7 +1921,8 @@
           "skills": [
             "Fortitude",
             "Nature"
-          ]
+          ],
+          "sign": "Vines along the path have bloomed overnight, and a heavy, sweet smell drifts toward you."
         }
       ]
     },
@@ -1881,7 +1942,8 @@
           "why_here": "Yldaris's hunters range across the whole cavern.",
           "description": "Arrows hiss into the fungus beside you, a warning, not a hit. Drow hunters step out with bows drawn: 'You're a long way from the sun.'",
           "tactics": "Longbow volleys from cover. With Yldaris's trust or an escort, they don't fight. Otherwise they test you, and badly hurt drow flee home.",
-          "lore_hook": "Quara Orshendiel leads Yldaris and might want surface allies against the urdefhan."
+          "lore_hook": "Quara Orshendiel leads Yldaris and might want surface allies against the urdefhan.",
+          "sign": "A black-fletched arrow is buried in a fungus stalk at eye level, left there as a warning."
         },
         {
           "id": "f9-drow-shootists",
@@ -1894,7 +1956,8 @@
           "why_here": "Shootists practice and hunt in pairs.",
           "description": "Two drow with repeating hand crossbows drop from a fungus cap, competitive grins on their faces.",
           "tactics": "Distracting Shot and stupor poison. They're fiercely competitive and try to outscore each other.",
-          "lore_hook": "Their bolts are fletched with fungus 'feathers' grown in Yldaris."
+          "lore_hook": "Their bolts are fletched with fungus 'feathers' grown in Yldaris.",
+          "sign": "A spent crossbow bolt lies on the path, and someone on high laughs quietly."
         },
         {
           "id": "f9-caligni-defenders",
@@ -1907,7 +1970,8 @@
           "why_here": "The caligni lodge's defenders scout for food and threats.",
           "description": "The light dies around you. Out of the darkness two caligni defenders appear, shortbows drawn, poison on the arrowheads.",
           "tactics": "Darkness, then black smear poison. They want to contain intruders, not chase them deep.",
-          "lore_hook": "Their mage Galudu feeds the lodge with conjured food. They're desperate."
+          "lore_hook": "Their mage Galudu feeds the lodge with conjured food. They're desperate.",
+          "sign": "Your torchlight shrinks, as if the dark ahead is pushing back against it."
         },
         {
           "id": "f9-urdefhan-warband",
@@ -1928,7 +1992,8 @@
           "why_here": "Khurfel's warbands hunt the cavern for glory and sacrifices.",
           "description": "Translucent-skinned warriors lope out of the fungus with lashes and bleeding blades. 'For the champion! For glory!'",
           "tactics": "Wicked Bite. Lashers Grab with their lashes. Death scouts throw necrotic bombs. Ferocity: they don't drop at 0 HP easily.",
-          "lore_hook": "Their war champion carries the Emerald Fulcrum Lens."
+          "lore_hook": "Their war champion carries the Emerald Fulcrum Lens.",
+          "sign": "Distant war cries ring through the fungus forest, followed by cheering."
         },
         {
           "id": "f9-khurfel-war-party",
@@ -1953,7 +2018,8 @@
           "why_here": "The war camp sends hunting parties out at random, and after a failed raid on the camp it sends them after the raiders.",
           "description": "Whooping war cries echo across the cavern as a hunting party fans out to cut off your retreat.",
           "tactics": "The warriors charge, the lasher drags victims, the scout bombs. The warriors break and flee together if their leaders fall.",
-          "lore_hook": "GM: canon has Khurfel lead this group after the party retreats from the camp. Don't add him to a random roll; the party meets him at the camp."
+          "lore_hook": "GM: canon has Khurfel lead this group after the party retreats from the camp. Don't add him to a random roll; the party meets him at the camp.",
+          "sign": "Whoops and calls echo from two sides of the cavern at once, answering each other."
         },
         {
           "id": "f9-urdefhan-sacrifice",
@@ -1974,7 +2040,8 @@
           "why_here": "They need living sacrifices to call a more powerful demon.",
           "description": "Chanting rolls through the fungus. A scarred blood mage leads three tormentors. They've been looking for someone exactly like you.",
           "tactics": "Spells (harm, grim tendrils, ray of enfeeblement), Wicked Bite. They try to take a hero alive.",
-          "lore_hook": "Their rite at I35 is meant to summon a greater demon. Whether it works is the GM's call."
+          "lore_hook": "Their rite at I35 is meant to summon a greater demon. Whether it works is the GM's call.",
+          "sign": "A low chant rolls through the fungus, and a fresh trail of blood drops crosses the path."
         },
         {
           "id": "f9-dread-wisps",
@@ -1987,7 +2054,8 @@
           "why_here": "The Lady's Whisper's wisps roam the Gauntlight's depths.",
           "description": "A bruise-colored light hangs in the dark ahead, pulsing hungrily.",
           "tactics": "Draining, wearying touch, and Feed on Despair.",
-          "lore_hook": "They serve the Lady's Whisper, a unique undead tied to Nhimbaloth."
+          "lore_hook": "They serve the Lady's Whisper, a unique undead tied to Nhimbaloth.",
+          "sign": "A bruise-colored glow pulses in the dark ahead, and you feel suddenly hungry and tired."
         },
         {
           "id": "f9-bright-walker",
@@ -2000,7 +2068,8 @@
           "why_here": "When the lodge's mage is away, the restless walkers drift out of the lodge.",
           "description": "A burning figure walks an inch above the ground, radiant and furious, lighting the fungus forest gold.",
           "tactics": "Radiant touch and ray (fire, light). Landbound. It assumes any non-caligni means the lodge is under attack.",
-          "lore_hook": "The caligni refugees' mage can calm it. Bring her, or invoke her (DC 26 Diplomacy)."
+          "lore_hook": "The caligni refugees' mage can calm it. Bring her, or invoke her (DC 26 Diplomacy).",
+          "sign": "A golden glow rises over the fungus forest ahead, and the caps nearest to it are smoking."
         },
         {
           "id": "f9-gogiteth",
@@ -2013,7 +2082,8 @@
           "why_here": "It lurks along its feeding trail.",
           "description": "Bones and torn viscera are strewn across the cave as if a battle just ended. Then something many-legged drops the urdefhan corpse it was eating.",
           "tactics": "Its jaws give Improved Grab, and Carry Off Prey drags a victim away. Deadly.",
-          "lore_hook": "Even the black dragon Ravirex learned to avoid this thing."
+          "lore_hook": "Even the black dragon Ravirex learned to avoid this thing.",
+          "sign": "Torn scraps of armor and bone are scattered along the trail, and something is chewing nearby."
         },
         {
           "id": "f9-puffballs",
@@ -2026,7 +2096,8 @@
           "why_here": "Puffballs grow throughout the fungus forests.",
           "description": "A puffball with a skull-shaped cap turns toward you, and tendrils uncurl from its base.",
           "tactics": "Paralyzing tendrils and a spore cloud (DC 28 basic Fortitude, 4d8 poison).",
-          "lore_hook": "Drow hunters avoid this patch. That's why it's untouched."
+          "lore_hook": "Drow hunters avoid this patch. That's why it's untouched.",
+          "sign": "A fungus cap ahead is shaped strangely like a skull, and it seems to be turned toward you."
         },
         {
           "id": "f9-derghodaemon",
@@ -2039,7 +2110,8 @@
           "why_here": "Noise carries to the fog bank at the south end.",
           "description": "A fog bank rolls out of the south cave, and inside it something with too many arms clicks and scuttles toward the noise.",
           "tactics": "Claws, swarm spit and divine spells. Its fog's mouths drain life. Deadly.",
-          "lore_hook": "It's one of the two things blocking the caligni's escape routes."
+          "lore_hook": "It's one of the two things blocking the caligni's escape routes.",
+          "sign": "A bank of fog drifts out of a side cave, and from inside it comes a dry, rapid clicking."
         },
         {
           "id": "f9-hz-ribbon",
@@ -2056,7 +2128,8 @@
           "skills": [
             "Reflex",
             "Occultism"
-          ]
+          ],
+          "sign": "The air hums like a struck bell, faintly at first, then louder."
         },
         {
           "id": "f9-ev-crystal-chime",
@@ -2073,7 +2146,8 @@
             "Acrobatics",
             "Thievery",
             "Stealth"
-          ]
+          ],
+          "sign": "Strands of pale green crystal hang low across the path ahead, tinkling faintly in the still air."
         },
         {
           "id": "f9-ev-bat-cloud",
@@ -2089,7 +2163,8 @@
           "skills": [
             "Stealth",
             "Nature"
-          ]
+          ],
+          "sign": "A high, chittering pressure builds in your ears from a cave mouth ahead."
         }
       ]
     },
@@ -2109,7 +2184,8 @@
           "why_here": "The soul feeders can't return to the Empty Vault without more souls, and you have souls.",
           "description": "Bruise-colored lights rise from the floor in silence and drift toward you like moths to a flame. You feel your soul lean toward them.",
           "tactics": "Draining, wearying touch, and Feed on Despair. They focus whoever is most despairing.",
-          "lore_hook": "Souls released here flow into the Empty Vault (J20), where Belcorra waits."
+          "lore_hook": "Souls released here flow into the Empty Vault (J20), where Belcorra waits.",
+          "sign": "Faint bruise-colored lights flicker under the floor stones, and you feel strangely drawn toward them."
         },
         {
           "id": "f10-cultist-specters",
@@ -2122,7 +2198,8 @@
           "why_here": "Nhimbaloth's long-dead initiates still haunt the temple's galleries.",
           "description": "Robed figures seep out of the walls with blowguns raised and fire darts made of their own ghostly substance.",
           "tactics": "Ranged ethereal darts and vile touch (Spectral Corruption). They pass through walls to keep their distance.",
-          "lore_hook": "They failed the Lady's Whisper's initiation. Its trial is still running."
+          "lore_hook": "They failed the Lady's Whisper's initiation. Its trial is still running.",
+          "sign": "A hollow piping sound, like breath through a reed, drifts from inside the walls."
         },
         {
           "id": "f10-voidbracken-chuuls",
@@ -2135,7 +2212,8 @@
           "why_here": "The temple swamp's void-touched chuuls hunt beyond it.",
           "description": "A chuul with a shell veined in lightless black rises from fetid water, and its tentacles drip something worse than poison.",
           "tactics": "Claws to Grab, then draining venom (DC 28 Fortitude). They fight until destroyed.",
-          "lore_hook": "Nhimbaloth's touch has warped even the Darklands' predators."
+          "lore_hook": "Nhimbaloth's touch has warped even the Darklands' predators.",
+          "sign": "The water ahead is veined with black streaks that do not reflect your light."
         },
         {
           "id": "f10-isqulug",
@@ -2148,7 +2226,8 @@
           "why_here": "It's malevolent but has nothing to do with Nhimbaloth. It's just here, and hungry.",
           "description": "The reeds ahead writhe, and something huge and many-tentacled heaves itself out of them.",
           "tactics": "Its tentacles inflict isqulugia (larval infestation). Primal spells: entangle, control water.",
-          "lore_hook": "It remembers little about how its larvae came here. The book's caption calls it an 'isalo' (floor doc flag F1)."
+          "lore_hook": "It remembers little about how its larvae came here. The book's caption calls it an 'isalo' (floor doc flag F1).",
+          "sign": "The reeds ahead lean all one way, then slowly all the other way."
         },
         {
           "id": "f10-bodaks",
@@ -2161,7 +2240,8 @@
           "why_here": "Anyone who looks too closely at Nhimbaloth here risks becoming one of these.",
           "description": "Gray, hairless figures with empty eye sockets turn toward you, and their gaze is death.",
           "tactics": "Death Gaze. Bodak Spawn: humanoids who die while drained or doomed by one rise as bodaks.",
-          "lore_hook": "This is what Nhimbaloth's uncaring gaze does to mortals."
+          "lore_hook": "This is what Nhimbaloth's uncaring gaze does to mortals.",
+          "sign": "A gray figure stands motionless at the far edge of your light, facing you. When you look again it is gone."
         },
         {
           "id": "f10-wisp-swarm",
@@ -2174,7 +2254,8 @@
           "why_here": "The temple of the Empty Death draws wisps the way a lighthouse draws moths.",
           "description": "A constellation of blue lights opens in the dark like eyes, all at once.",
           "tactics": "Feed on Fear. Individually weak at this depth; dangerous in numbers.",
-          "lore_hook": "Wisps are Nhimbaloth's eyes. You're being watched."
+          "lore_hook": "Wisps are Nhimbaloth's eyes. You're being watched.",
+          "sign": "One blue light opens in the dark ahead, then another, then another."
         },
         {
           "id": "f10-ev-baleful-glare",
@@ -2191,7 +2272,8 @@
             "Will",
             "Occultism",
             "Religion"
-          ]
+          ],
+          "sign": "The darkness ahead feels like it is looking back at you."
         },
         {
           "id": "f10-hz-magma-heat",
@@ -2208,7 +2290,8 @@
           "skills": [
             "Fortitude",
             "Survival"
-          ]
+          ],
+          "sign": "The walls are warm to the touch, and a red glow seeps from somewhere close."
         },
         {
           "id": "f10-hz-stolen-soul-glass",
@@ -2226,7 +2309,8 @@
             "Perception",
             "Occultism",
             "Acrobatics"
-          ]
+          ],
+          "sign": "Something crunches underfoot, and dark glittering shards catch no light at all."
         },
         {
           "id": "f10-hz-toxic-swamp",
@@ -2244,7 +2328,8 @@
             "Athletics",
             "Acrobatics",
             "Fortitude"
-          ]
+          ],
+          "sign": "Black water spreads across the passage ahead. You can't smell it at all, which is worse."
         },
         {
           "id": "f10-ev-sunless-garden",
@@ -2261,7 +2346,8 @@
             "Will",
             "Perception",
             "Religion"
-          ]
+          ],
+          "sign": "A sudden heavy weariness settles on you, and for a moment you think you hear your name, gently."
         }
       ]
     }

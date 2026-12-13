@@ -146,9 +146,12 @@ An alternative to the dice jar, run on phones; the jar still works alongside it.
   the templates. A shuffle bag per floor and type (`state['used']`) deals each once
   before any repeat; templates and hazards more than `LEVEL_REACH` (3) levels above
   the party are left out. The GM tiles show the pile size and how many are unseen.
-- A played card is INCOMING first: players see its kind and its Sign (the floor
-  entry's `sign` in `floor_ecology.json`; floors 2, 3, 5, 6 written so far, the
-  rest and all templates get a generic clue). Then the GM reveals it, then marks it done.
+- A played card is INCOMING first: players see its kind and its Sign, a clue to what
+  this particular event is (the floor entry's `sign` in `floor_ecology.json`, or the
+  template's `sign` in `dungeon_turn_events.json`). Every floor entry and every live
+  complication, dilemma and threat template has its own; new events need one
+  (`tests/test_threat.py`). A sign is a sound, track or smell, never the thing itself or
+  the title. Then the GM reveals it, then marks it done.
 - Prepared tokens buy `TOKEN_USES`, one list rendered on both screens: remove a
   bead (1); sneak past an incoming card (ALL the party's tokens, at least `SNEAK_MIN` = 4:
   the counterspell); downgrade an incoming card (2, once per card: it becomes the

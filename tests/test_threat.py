@@ -5,7 +5,7 @@ import random
 import pytest
 
 from avtools import threat
-from avtools.data import floor_ecology
+from avtools.data import events, floor_ecology
 
 
 def table(**kw):
@@ -37,21 +37,38 @@ def test_every_ability_rolls_an_event_of_its_type_from_the_floor(ability, catego
         card = s['card']
         assert card['status'] == 'incoming' and card['event']['category'] == category
         assert card['event']['floor'] == floor and card['sign']
+        assert card['sign'] not in threat.GENERIC_SIGNS.values(), f"{card['event']['title']} has no sign of its own"
         assert s['bowl'] == 12 - threat.ABILITY[ability]['cost']
 
 
 def test_fights_use_the_floor_ecology_and_its_written_signs():
     s = play(fresh(bowl=8), 'fight')
     entry = next(e for e in floor_ecology()[5]['entries'] if e['id'] == s['card']['event']['ecology_id'])
-    assert s['card']['sign'] == entry.get('sign', threat.GENERIC_SIGNS['fight'])
+    assert s['card']['sign'] == entry['sign']
     assert s['card']['event']['roster']
 
 
-def test_written_signs_are_ascii_and_never_the_title():
-    for floor in floor_ecology().values():
-        for entry in floor['entries']:
-            if 'sign' in entry:
-                assert entry['sign'].isascii() and entry['title'] not in entry['sign']
+def test_template_cards_show_their_own_sign():
+    s = play(fresh(bowl=3), 'dilemma')
+    template = next(t for t in events()['DILEMMA'] if t['title'] == s['card']['event']['title'])
+    assert s['card']['sign'] == template['sign']
+
+
+def _signed():
+    """Everything the bowl can deal as a warning: floor entries and live non-opportunity templates."""
+    entries = [e for floor in floor_ecology().values() for e in floor['entries']]
+    templates = [t for cat in ('COMPLICATION', 'DILEMMA', 'ACTIVE_THREAT') for t in events()[cat] if not t.get('retired')]
+    return entries + templates
+
+
+def test_every_event_has_its_own_ascii_sign_that_isnt_its_title():
+    signed = _signed()
+    missing = [e['title'] for e in signed if not e.get('sign')]
+    assert not missing, missing
+    for e in signed:
+        assert e['sign'].isascii() and e['title'] not in e['sign']
+    signs = [e['sign'] for e in signed]
+    assert len(set(signs)) == len(signs), 'two events share a sign'
 
 
 def test_not_enough_beads_or_a_card_already_in_play():

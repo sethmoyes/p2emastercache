@@ -83,7 +83,8 @@ PLAYER_OPS = set(TOKEN_COST) | {'earn'}
 CATEGORY = {'fight': 'COMBAT', 'threat': 'ACTIVE_THREAT', 'complication': 'COMPLICATION', 'dilemma': 'DILEMMA',
             'opportunity': 'OPPORTUNITY'}
 
-# For events whose floor entry has no written Sign (and every template event)
+# Every floor entry and live template has its own `sign`; these only cover the
+# no-residents fallback fight and anything added later without one
 GENERIC_SIGNS = {
     'fight': 'Something that lives down here is moving your way.',
     'threat': 'Something about the way ahead feels wrong.',
@@ -223,14 +224,14 @@ def deal(state, kind, table, tier=None):
 
 
 def sign_for(event, kind):
-    """The floor entry's written Sign, or a generic one for its kind."""
+    """The event's own written Sign (its floor entry's, or its template's), else a generic one."""
     entry_id = event.get('ecology_id')
     if entry_id:
         for floor in data.floor_ecology().values():
             for entry in floor['entries']:
                 if entry['id'] == entry_id and entry.get('sign'):
                     return entry['sign']
-    return GENERIC_SIGNS[kind]
+    return event.get('sign') or GENERIC_SIGNS[kind]
 
 
 # ------------------------------------------------------------------- state
