@@ -18,7 +18,7 @@ import time
 
 from flask import Blueprint, jsonify, render_template
 
-from avtools import threat
+from avtools import data, threat
 from avtools.web.core import DATA_DIR, gm_write, json_body, write_json_atomic
 from avtools.web.table import creature_stats_for, load_session, update_session
 
@@ -111,6 +111,26 @@ def get_threat():
 def change_threat():
     """Body: {"op": ...}; see avtools.threat.OPS."""
     return _run(json_body(), gm=True)
+
+
+@bp.route('/gm/events')
+def events_page():
+    """Every card the bowl can deal: search, filter, sort and read them"""
+    return render_template('events_gm.html')
+
+
+@bp.route('/api/threat/events', methods=['GET'])
+@gm_write
+def event_catalog():
+    """The whole pool (GM notes included, hence the login), plus the session's
+    floor and party level so the page opens on where the party is."""
+    with lock:
+        state = load_threat()
+    session = load_session()
+    return jsonify({'events': threat.catalog(state), 'floor': session['floor'],
+                    'party_level': session['party_level'], 'reach': threat.LEVEL_REACH,
+                    'abilities': threat.ABILITIES,
+                    'floors': {n: f['name'] for n, f in sorted(data.floor_ecology().items())}})
 
 
 @bp.route('/players/dungeon')

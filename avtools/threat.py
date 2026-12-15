@@ -136,6 +136,67 @@ def candidates(kind, table):
     return found
 
 
+ECOLOGY_KIND = {'creature': 'fight', 'hazard': 'threat', 'event': 'threat'}
+_META = {'id', 'kind', 'title', 'floor', 'level', 'weight', 'retired', 'creature', 'max_count', 'group',
+         'creature_reference'}
+
+
+def _creature_line(name, count=None):
+    stats = data.find_creature(data.creatures(), name) or {}
+    url = stats.get('url')
+    return {'name': name, 'count': count, 'level': stats.get('level'), 'hp': stats.get('hp'),
+            'ac': stats.get('ac'), 'url': data.AON_BASE + url if url and url.startswith('/') else url}
+
+
+def catalog(state=None):
+    """Every card the bowl can deal, for the GM's event viewer: floor ecology entries
+    and live templates, each with the id its shuffle bag uses (`dealt` lists the floors
+    where it has been dealt since that bag last refilled)."""
+    used = (state or {}).get('used', {})
+    out = []
+
+    def add(item_id, source, kind, floor, record, level, creatures):
+        dealt = sorted(int(key.split(':')[0]) for key, ids in used.items()
+                       if key.endswith(f':{kind}') and item_id in ids)
+        out.append({'id': item_id, 'source': source, 'kind': kind, 'floor': floor,
+                    'floor_name': _floor_name(floor) if floor else 'Any floor',
+                    'title': record['title'], 'level': level, 'weight': record.get('weight'),
+                    # Ecology fights are sized to the party, so only the rest can be out of reach
+                    'reach_applies': not (source == 'ecology' and kind == 'fight'),
+                    'creatures': creatures, 'dealt': dealt,
+                    'fields': {k: v for k, v in record.items() if k not in _META}})
+
+    for floor, info in sorted(data.floor_ecology().items()):
+        for entry in info['entries']:
+            kind = ECOLOGY_KIND.get(entry['kind'])
+            if not kind:
+                continue
+            if entry.get('group'):
+                creatures = [_creature_line(g['creature'], g.get('count')) for g in entry['group']]
+            elif entry.get('creature'):
+                creatures = [_creature_line(entry['creature'], f"1-{entry['max_count']}" if entry.get('max_count') else None)]
+            else:
+                creatures = []
+            levels = [c['level'] for c in creatures if isinstance(c['level'], int)]
+            level = entry.get('level', max(levels) if levels else None)
+            add(entry['id'], 'ecology', kind, floor, entry, level, creatures)
+
+    by_category = {category: kind for kind, category in CATEGORY.items()}
+    for category, templates in data.events().items():
+        kind = by_category.get(category)
+        if not kind or kind == 'fight':
+            continue
+        for template in templates:
+            if template.get('retired'):
+                continue
+            creatures = [{'name': name, 'count': None, 'level': ref.get('level'), 'hp': ref.get('hp'),
+                          'ac': ref.get('ac'), 'url': ref.get('aon_url')}
+                         for name, ref in (template.get('creature_reference') or {}).items() if isinstance(ref, dict)]
+            add(f"t:{template['title']}", 'template', kind, template.get('floor', 0), template,
+                _template_level(template), creatures)
+    return out
+
+
 def _bag_key(kind, table):
     return f"{table['floor']}:{kind}"
 

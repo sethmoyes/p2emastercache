@@ -341,3 +341,28 @@ def test_the_old_guide_address_goes_to_the_rules(client):
     assert response.status_code == 301 and response.headers['Location'].endswith('/players/rules')
     hub = client.get('/players').get_data(as_text=True)
     assert '/players/rules' in hub and '/players/guide' not in hub
+
+
+def test_the_event_viewer_lists_exactly_what_the_bowl_can_deal():
+    listed = {(e['kind'], e['id']) for e in threat.catalog()}
+    for floor in floor_ecology():
+        t = table(floor=floor, party_level=20)
+        for kind in ('complication', 'dilemma', 'threat', 'fight', 'opportunity'):
+            assert {(kind, i) for i, _ in threat.candidates(kind, t)} <= listed
+    assert len(listed) == len(threat.catalog())
+
+
+def test_the_event_viewer_shows_what_has_been_dealt():
+    t = table(floor=5)
+    s = play(fresh(bowl=3), 'complication', t)
+    dealt = [e for e in threat.catalog(s) if e['dealt']]
+    assert [(e['title'], e['dealt']) for e in dealt] == [(s['card']['event']['title'], [5])]
+
+
+def test_the_event_viewer_needs_the_gm(client, clean, monkeypatch):
+    from avtools.web import core
+    assert client.get('/gm/events').status_code == 200
+    body = client.get('/api/threat/events').get_json()
+    assert body['events'] and body['floors'] and 'gm_notes' in body['events'][-1]['fields']
+    monkeypatch.setattr(core, 'GM_PASSWORD', 'sekrit')
+    assert client.get('/api/threat/events').status_code == 401

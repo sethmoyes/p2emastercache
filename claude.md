@@ -169,6 +169,11 @@ An alternative to the dice jar, run on phones; the jar still works alongside it.
   (what beads buy).
 - The player page is picture-first (a ring of beads, big icon alerts, big buttons);
   see the `ui-ux` skill before restyling it.
+- `/gm/events` (`events_gm.html`, `static/js/events_gm.js`): the event viewer. Every card
+  the bowl can deal (`threat.catalog()`: ecology entries and live templates, with the
+  shuffle-bag ids, so it shows what's been dealt) from `GET /api/threat/events` (GM login:
+  it carries GM notes). Search, filter and sort run in the browser; filters live in the URL.
+  `tests/test_threat.py` keeps the catalog equal to what `candidates()` can deal.
 
 ## Important Rules
 

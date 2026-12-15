@@ -14,7 +14,7 @@ def test_pages_load(client, url):
     assert client.get(url).status_code == 200
 
 
-@pytest.mark.parametrize('url', ['/gm', '/gm/threat', '/gm/combat', '/gm/admin', '/players', '/players/dungeon',
+@pytest.mark.parametrize('url', ['/gm', '/gm/threat', '/gm/events', '/gm/combat', '/gm/admin', '/players', '/players/dungeon',
                                  '/players/table', '/players/search', '/players/conditions', '/players/people',
                                  '/players/rules', '/players/pathbuilder', '/players/shop/wrins_wonders', '/atlas'])
 def test_every_page_links_back_to_the_main_menu(client, url):
